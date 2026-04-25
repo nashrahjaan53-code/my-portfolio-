@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - KashHydrabad</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a3a;
+            --secondary: #2d5856;
+            --accent: #c41e3a;
+            --gold: #d4af37;
+            --light: #f8f6f1;
+            --white: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #666666;
+            --border: #e8e8e8;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            height: auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-icon {
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--text);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-icon:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--accent);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* ========== HERO BANNER ========== */
+        .page-hero {
+            margin-top: 70px;
+            padding: 60px 20px;
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .page-hero p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ========== FILTERS ========== */
+        .filters-section {
+            padding: 40px 20px;
+            background: var(--white);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: var(--light);
+            color: var(--text);
+            border: 2px solid transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            color: var(--white);
+            border-color: var(--accent);
+        }
+
+        /* ========== COLLECTION SECTIONS ========== */
+        .collection-section {
+            padding: 60px 20px;
+            border-bottom: 3px solid var(--border);
+        }
+
+        .collection-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .collection-icon {
+            font-size: 40px;
+            color: var(--accent);
+        }
+
+        .collection-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .collection-header p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin: 0;
+            flex: 1;
+            text-align: right;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .product-rating {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .product-rating i {
+            color: var(--accent);
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 11px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 13px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 60px 20px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-section h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 15px;
+                font-size: 12px;
+            }
+
+            .page-hero h1 {
+                font-size: 32px;
+            }
+
+            .collection-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .collection-header p {
+                text-align: center;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="KASHMIR_index.html" class="logo">
+                    <i class="fas fa-crown"></i> KashHydrabad
+                </a>
+                <ul>
+                    <li><a href="KASHMIR_index.html">Home</a></li>
+                    <li><a href="KASHMIR_collections_new.html">Collections</a></li>
+                    <li><a href="KASHMIR_about.html">About</a></li>
+                    <li><a href="KASHMIR_contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <i class="fas fa-search nav-icon" title="Search"></i>
+                    <i class="fas fa-user nav-icon" id="loginIcon" title="Login"></i>
+                    <i class="fas fa-shopping-cart nav-icon" id="cartIcon" title="Cart">
+                        <span class="cart-count">0</span>
+                    </i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <h1>Our Collections</h1>
+        <p>Authentic Kashmiri crafts carefully curated from Hyderabad's finest artisans</p>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterCollection('all')">All Products</button>
+                <button class="filter-btn" onclick="filterCollection('sale')"><i class="fas fa-fire"></i> On Sale</button>
+                <button class="filter-btn" onclick="filterCollection('limited')"><i class="fas fa-hourglass-half"></i> Limited Stock</button>
+                <button class="filter-btn" onclick="filterCollection('fresh')"><i class="fas fa-star"></i> Fresh Arrival</button>
+                <button class="filter-btn" onclick="filterCollection('normal')"><i class="fas fa-box"></i> Normal</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <main class="container">
+        <!-- ON SALE SECTION -->
+        <section class="collection-section" id="sale-section">
+            <div class="collection-header">
+                <i class="fas fa-fire collection-icon"></i>
+                <h2>On Sale - Limited Offers</h2>
+                <p>Upto 40% Discount</p>
+            </div>
+            <div class="products-grid" id="sale-products">
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-shawl" style="font-size: 80px;"></i>
+                        <span class="product-badge">-30%</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Premium Pashmina Shawl</div>
+                        <div class="product-price">₹4,199 <strike style="font-size: 14px; color: var(--text-light);">₹5,999</strike></div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Authentic hand-woven Pashmina shawl with traditional embroidery</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(1, 'Premium Pashmina Shawl', 4199)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-square" style="font-size: 80px;"></i>
+                        <span class="product-badge">-25%</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Traditional Silk Scarf</div>
+                        <div class="product-price">₹2,249 <strike style="font-size: 14px; color: var(--text-light);">₹2,999</strike></div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-desc">Handwoven silk with vibrant traditional patterns</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(2, 'Traditional Silk Scarf', 2249)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-rug" style="font-size: 80px;"></i>
+                        <span class="product-badge">-40%</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Mini Kashmiri Carpet</div>
+                        <div class="product-price">₹7,499 <strike style="font-size: 14px; color: var(--text-light);">₹12,499</strike></div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Intricately woven carpet with 100% wool</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(3, 'Mini Kashmiri Carpet', 7499)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-jewelry" style="font-size: 80px;"></i>
+                        <span class="product-badge">-20%</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Gold-Plated Jewelry Set</div>
+                        <div class="product-price">₹1,999 <strike style="font-size: 14px; color: var(--text-light);">₹2,499</strike></div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Traditional Kashmiri-style jewelry with gold plating</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(4, 'Gold-Plated Jewelry Set', 1999)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIMITED STOCK SECTION -->
+        <section class="collection-section" id="limited-section">
+            <div class="collection-header">
+                <i class="fas fa-hourglass-half collection-icon"></i>
+                <h2>Limited Stock - Grab Now</h2>
+                <p>Only 2-5 pieces available</p>
+            </div>
+            <div class="products-grid" id="limited-products">
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-book" style="font-size: 80px;"></i>
+                        <span class="product-badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Handmade Papier-Mâché Box</div>
+                        <div class="product-price">₹3,499</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Only 3 pieces left! Traditional Kashmir craft</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(5, 'Handmade Papier-Mâché Box', 3499)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-palette" style="font-size: 80px;"></i>
+                        <span class="product-badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Crewel Embroidered Cushion</div>
+                        <div class="product-price">₹2,899</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-desc">Hand-embroidered with natural dyes - Only 5 left</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(6, 'Crewel Embroidered Cushion', 2899)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-crown" style="font-size: 80px;"></i>
+                        <span class="product-badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Royal Kashmir Zardosi Dupatta</div>
+                        <div class="product-price">₹8,999</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Pure silk with gold zari work - Only 2 pieces</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(7, 'Royal Kashmir Zardosi Dupatta', 8999)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-vial" style="font-size: 80px;"></i>
+                        <span class="product-badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Traditional Kashmiri Perfume</div>
+                        <div class="product-price">₹1,499</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Authentic attar with rare ingredients - Only 4 bottles</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(8, 'Traditional Kashmiri Perfume', 1499)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRESH ARRIVAL SECTION -->
+        <section class="collection-section" id="fresh-section">
+            <div class="collection-header">
+                <i class="fas fa-star collection-icon"></i>
+                <h2>Fresh Arrivals - This Month</h2>
+                <p>New & Exclusive Designs</p>
+            </div>
+            <div class="products-grid" id="fresh-products">
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-dumbbell" style="font-size: 80px;"></i>
+                        <span class="product-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Kashmiri Wooden Carved Box</div>
+                        <div class="product-price">₹4,299</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Intricately carved walnut wood with detailed designs</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(9, 'Kashmiri Wooden Carved Box', 4299)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-vest" style="font-size: 80px;"></i>
+                        <span class="product-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Embroidered Wool Shawl</div>
+                        <div class="product-price">₹5,999</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-desc">100% wool with hand-embroidered patterns</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(10, 'Embroidered Wool Shawl', 5999)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-ring" style="font-size: 80px;"></i>
+                        <span class="product-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Kashmiri Sapphire Ring</div>
+                        <div class="product-price">₹6,999</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Natural gemstone with traditional setting</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(11, 'Kashmiri Sapphire Ring', 6999)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-flask" style="font-size: 80px;"></i>
+                        <span class="product-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Premium Saffron Collection</div>
+                        <div class="product-price">₹3,599</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Grade A Kashmiri saffron - 5 grams</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(12, 'Premium Saffron Collection', 3599)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NORMAL COLLECTION SECTION -->
+        <section class="collection-section" id="normal-section">
+            <div class="collection-header">
+                <i class="fas fa-box collection-icon"></i>
+                <h2>Regular Collection</h2>
+                <p>All-time Best Sellers & Favorites</p>
+            </div>
+            <div class="products-grid" id="normal-products">
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-scroll" style="font-size: 80px;"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Pashmina Wool Blanket</div>
+                        <div class="product-price">₹6,999</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Lightweight yet warm Pashmina blend blanket</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(13, 'Pashmina Wool Blanket', 6999)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-fan" style="font-size: 80px;"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Hand-Woven Kashida Shawl</div>
+                        <div class="product-price">₹4,999</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-desc">Traditional Kashida embroidery technique</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(14, 'Hand-Woven Kashida Shawl', 4999)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-wine-glass" style="font-size: 80px;"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Kashmiri Tea Set</div>
+                        <div class="product-price">₹2,499</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Traditional copper and brass tea service</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(15, 'Kashmiri Tea Set', 2499)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-lamp" style="font-size: 80px;"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Papier-Mâché Lamp</div>
+                        <div class="product-price">₹1,899</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-desc">Hand-painted papier-mâché with intricate designs</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(16, 'Papier-Mâché Lamp', 1899)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-hat-cowboy" style="font-size: 80px;"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Traditional Kashmiri Cap</div>
+                        <div class="product-price">₹899</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Woolen cap with traditional embroidery</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(17, 'Traditional Kashmiri Cap', 899)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <i class="fas fa-folder" style="font-size: 80px;"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Embroidered Photo Frame</div>
+                        <div class="product-price">₹1,299</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-desc">Wooden frame with embroidered borders</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(18, 'Embroidered Photo Frame', 1299)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h4>About KashHydrabad</h4>
+                <ul>
+                    <li><a href="KASHMIR_about.html">About Us</a></li>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="KASHMIR_contact.html">Contact Us</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="KASHMIR_collections_new.html">Shop All</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">On Sale</a></li>
+                    <li><a href="#">Limited Edition</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-divider">
+            <p>&copy; 2024 KashHydrabad. All rights reserved. Premium Kashmir Crafts from Hyderabad.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function addToCart(id, name, price) {
+            const item = { id, name, price, quantity: 1 };
+            const existing = cart.find(p => p.id === id);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push(item);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert('✓ Added to cart!');
+        }
+
+        function updateCartCount() {
+            document.querySelector('.cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        function filterCollection(type) {
+            const sections = document.querySelectorAll('.collection-section');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            sections.forEach(section => {
+                if (type === 'all') {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = section.id === type + '-section' ? 'block' : 'none';
+                }
+            });
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = 'var(--shadow)';
+            } else {
+                header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.05)';
+            }
+        });
+
+        // Initialize cart count
+        updateCartCount();
+
+        // Cart icon functionality
+        document.getElementById('cartIcon').addEventListener('click', () => {
+            alert('Cart items: ' + cart.length);
+        });
+    </script>
+</body>
+</html>

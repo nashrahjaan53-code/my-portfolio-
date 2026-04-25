@@ -1,0 +1,21 @@
+#three-container {
+  width: 400px;
+  height: 400px;
+  perspective: 800px;
+}
+
+.orb {
+  width: 250px;
+  height: 250px;
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #a855f7, #1e003e);
+  transform-style: preserve-3d;
+  animation: spin 10s linear infinite;
+  box-shadow: 0 0 80px rgba(168,85,247,0.6);
+}
+
+@keyframes spin {
+  from { transform: rotateY(0deg) rotateX(0deg); }
+  to { transform: rotateY(360deg) rotateX(360deg); }
+}

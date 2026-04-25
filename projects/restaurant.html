@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Futuristic Dining Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            overflow-x: hidden;
+            background: #0a0a16;
+            color: #fff;
+        }
+        
+        #three-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* Main Navigation */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10, 10, 22, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 3rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            background: rgba(10, 10, 22, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            color: #ddd;
+        }
+        
+        .tagline {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #ffd700;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            color: #0a0a16;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 200px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 140, 0, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+        }
+        
+        /* Pages */
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 22, 0.98);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+        
+        .page.active {
+            display: flex;
+            animation: pageFadeIn 0.5s ease;
+        }
+        
+        @keyframes pageFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .page-header h2 {
+            font-size: 3.5rem;
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .close-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        /* Menu Page */
+        .menu-categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #ddd;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn.active {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #ffd700;
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.1);
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .item-name {
+            font-size: 1.8rem;
+            color: #ffd700;
+        }
+        
+        .item-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        .item-description {
+            color: #aaa;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: rgba(255, 215, 0, 0.1);
+            color: #ffd700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .order-btn {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border: 1px solid #ffd700;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .order-btn:hover {
+            background: rgba(255, 215, 0, 0.4);
+            transform: scale(1.05);
+        }
+        
+        /* Booking Page */
+        .booking-container {
+            display: flex;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .booking-form {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ffd700;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ffd700;
+        }
+        
+        .booking-visual {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #ffd700;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .booking-visual::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, rgba(255,215,0,0) 70%);
+        }
+        
+        /* About Page */
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+        
+        .about-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .about-section h3 {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .about-section h3 i {
+            font-size: 1.8rem;
+        }
+        
+        .about-section p {
+            color: #ddd;
+            line-height: 1.7;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature {
+            background: rgba(255, 215, 0, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #ffd700;
+        }
+        
+        .feature h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+        
+        .feature p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-icons a {
+            color: #ffd700;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            color: #ff8c00;
+        }
+        
+        /* Three.js info */
+        .three-info {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: #ffd700;
+            z-index: 5;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .booking-container {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 0 1.5rem;
+            }
+            
+            .hero-content {
+                padding: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Three.js Container -->
+    <div id="three-container"></div>
+    
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <a href="#" class="logo">
+            <i class="fas fa-utensils"></i>
+            NEXUS
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" id="home-btn"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#" id="menu-btn"><i class="fas fa-book-open"></i> Menu</a></li>
+            <li><a href="#" id="booking-btn"><i class="fas fa-calendar-alt"></i> Book Table</a></li>
+            <li><a href="#" id="about-btn"><i class="fas fa-info-circle"></i> About</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tagline">
+                <i class="fas fa-star"></i> Futuristic Dining Experience
+            </span>
+            <h1>Welcome to NEXUS</h1>
+            <p>Where culinary art meets cutting-edge technology. Experience gourmet cuisine in a fully immersive 3D environment with interactive menus, holographic chefs, and molecular gastronomy that will redefine your dining experience.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn" id="view-menu-btn">
+                    <i class="fas fa-book-open"></i> View Our Menu
+                </a>
+                <a href="#" class="btn btn-outline" id="book-table-btn">
+                    <i class="fas fa-calendar-alt"></i> Book A Table
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Menu Page -->
+    <div class="page" id="menu-page">
+        <div class="page-header">
+            <h2><i class="fas fa-book-open"></i> NEXUS Menu</h2>
+            <button class="close-btn" id="close-menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="page-content">
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">All Items</button>
+                <button class="category-btn" data-category="starters">Starters</button>
+                <button class="category-btn" data-category="mains">Main Courses</button>
+                <button class="category-btn" data-category="desserts">Desserts</button>
+                <button class="category-btn" data-category="drinks">Drinks</button>
+            </div>
+            
+            <div class="menu-items">
+                <!-- Menu items will be dynamically generated -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Booking Page -->
+    <div class="page" id="booking-page">
+        <div class="page-header">
+            <h2><i class="fas fa-calendar-alt"></i> Book Your Experience</h2>
+            <button class="close-btn" id="close-booking">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="page-content">
+            <div class="booking-container">
+                <div class="booking-form">
+                    <h3 style="color: #ffd700; margin-bottom: 1.5rem;">Reservation Details</h3>
+                    <form id="reservation-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time</label>
+                            <select id="time" required>
+                                <option value="">Select a time</option>
+                                <option value="18:00">6:00 PM</option>
+                                <option value="18:30">6:30 PM</option>
+                                <option value="19:00">7:00 PM</option>
+                                <option value="19:30">7:30 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                                <option value="20:30">8:30 PM</option>
+                                <option value="21:00">9:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <select id="guests" required>
+                                <option value="1">1 Person</option>
+                                <option value="2">2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5 People</option>
+                                <option value="6">6 People</option>
+                                <option value="7">7 People</option>
+                                <option value="8">8 People</option>
+                                <option value="9">9+ People</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="special-requests">Special Requests</label>
+                            <textarea id="special-requests" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">
+                            <i class="fas fa-check-circle"></i> Confirm Reservation
+                        </button>
+                    </form>
+                </div>
+                <div class="booking-visual">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About Page -->
+    <div class="page" id="about-page">
+        <div class="page-header">
+            <h2><i class="fas fa-info-circle"></i> About NEXUS</h2>
+            <button class="close-btn" id="close-about">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="page-content">
+            <div class="about-content">
+                <div class="about-section">
+                    <h3><i class="fas fa-lightbulb"></i> Our Vision</h3>
+                    <p>NEXUS represents the future of dining, where technology enhances every aspect of the culinary experience. We've created a space where molecular gastronomy meets immersive digital environments, resulting in a dining journey unlike any other.</p>
+                    <p>Our chefs work alongside AI systems to create dishes that push the boundaries of flavor and presentation, while our interactive 3D environment transforms the traditional restaurant setting into a dynamic, ever-changing experience.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h3><i class="fas fa-gem"></i> The Experience</h3>
+                    <p>From the moment you enter NEXUS, you're transported to a world where food becomes an interactive art form. Each table features holographic menus that allow you to explore ingredients in 3D, watch preparation techniques, and even customize dishes in real-time.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <h4>Holographic Chefs</h4>
+                            <p>Watch master chefs prepare your meal through interactive holograms at your table, explaining techniques and ingredients.</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Interactive Menus</h4>
+                            <p>Explore dishes in 3D, rotate ingredients, view nutritional information, and customize every element of your meal.</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Ambient Environment</h4>
+                            <p>The dining room adapts to your preferences with dynamic lighting, soundscapes, and visual projections that complement each course.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-section">
+                    <h3><i class="fas fa-leaf"></i> Sustainability</h3>
+                    <p>At NEXUS, we believe the future of food must be sustainable. We source ingredients from vertical farms, use biodegradable packaging, and employ energy-efficient technology throughout our facility. Our waste management system recycles 95% of all materials, and we're powered entirely by renewable energy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p>© 2025 NEXUS Futuristic Dining Experience | All Rights Reserved</p>
+        <p>123 Future Avenue, Tech District, CA 90210 | Contact: info@nexus-dining.com</p>
+    </footer>
+    
+    <div class="three-info">
+        <i class="fas fa-cube"></i> Powered by Mr.Chinko
+    </div>
+
+    <script>
+        // Three.js Scene Setup
+        let scene, camera, renderer, controls;
+        let particles = [];
+        let foodModels = [];
+        
+        function initThreeJS() {
+            // Create scene
+            scene = new THREE.Scene();
+            scene.fog = new THREE.Fog(0x0a0a16, 10, 50);
+            
+            // Create camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 15;
+            camera.position.y = 5;
+            
+            // Create renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            document.getElementById('three-container').appendChild(renderer.domElement);
+            
+            // Add controls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.minDistance = 5;
+            controls.maxDistance = 30;
+            controls.maxPolarAngle = Math.PI / 2 - 0.1;
+            
+            // Add lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffd700, 0.8);
+            directionalLight.position.set(10, 20, 5);
+            directionalLight.castShadow = true;
+            scene.add(directionalLight);
+            
+            const pointLight = new THREE.PointLight(0xff8c00, 0.6, 50);
+            pointLight.position.set(-5, 10, -5);
+            scene.add(pointLight);
+            
+            // Add floating particles
+            const particleGeometry = new THREE.BufferGeometry();
+            const particleCount = 500;
+            const posArray = new Float32Array(particleCount * 3);
+            
+            for(let i = 0; i < particleCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 50;
+            }
+            
+            particleGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            const particleMaterial = new THREE.PointsMaterial({
+                size: 0.1,
+                color: 0xffd700,
+                transparent: true,
+                opacity: 0.6
+            });
+            
+            const particleMesh = new THREE.Points(particleGeometry, particleMaterial);
+            scene.add(particleMesh);
+            particles.push(particleMesh);
+            
+            // Add floating food-like objects
+            createFloatingObjects();
+            
+            // Add a central restaurant structure
+            createRestaurantStructure();
+            
+            // Handle window resize
+            window.addEventListener('resize', onWindowResize);
+            
+            // Start animation
+            animate();
+        }
+        
+        function createFloatingObjects() {
+            const geometries = [
+                new THREE.TorusGeometry(1, 0.3, 16, 100),
+                new THREE.IcosahedronGeometry(1, 0),
+                new THREE.ConeGeometry(1, 2, 8),
+                new THREE.OctahedronGeometry(1, 0),
+                new THREE.SphereGeometry(1, 16, 16)
+            ];
+            
+            const colors = [0xffd700, 0xff8c00, 0xff6b6b, 0x4ecdc4, 0x45b7d1];
+            
+            for(let i = 0; i < 8; i++) {
+                const geometry = geometries[Math.floor(Math.random() * geometries.length)];
+                const material = new THREE.MeshStandardMaterial({
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    metalness: 0.7,
+                    roughness: 0.2,
+                    transparent: true,
+                    opacity: 0.8
+                });
+                
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.x = (Math.random() - 0.5) * 30;
+                mesh.position.y = (Math.random() - 0.5) * 10 + 5;
+                mesh.position.z = (Math.random() - 0.5) * 30;
+                
+                mesh.rotation.x = Math.random() * Math.PI;
+                mesh.rotation.y = Math.random() * Math.PI;
+                
+                mesh.scale.setScalar(Math.random() * 0.8 + 0.3);
+                
+                scene.add(mesh);
+                foodModels.push({
+                    mesh: mesh,
+                    speed: Math.random() * 0.02 + 0.01,
+                    rotation: new THREE.Vector3(
+                        Math.random() * 0.02 - 0.01,
+                        Math.random() * 0.02 - 0.01,
+                        Math.random() * 0.02 - 0.01
+                    )
+                });
+            }
+        }
+        
+        function createRestaurantStructure() {
+            // Create a futuristic platform
+            const platformGeometry = new THREE.CylinderGeometry(12, 15, 1, 32);
+            const platformMaterial = new THREE.MeshStandardMaterial({
+                color: 0x222244,
+                metalness: 0.6,
+                roughness: 0.4
+            });
+            const platform = new THREE.Mesh(platformGeometry, platformMaterial);
+            platform.position.y = -2;
+            scene.add(platform);
+            
+            // Add some pillars
+            const pillarGeometry = new THREE.CylinderGeometry(0.5, 0.5, 10, 16);
+            const pillarMaterial = new THREE.MeshStandardMaterial({
+                color: 0xffd700,
+                metalness: 0.8,
+                roughness: 0.2
+            });
+            
+            for(let i = 0; i < 8; i++) {
+                const angle = (i / 8) * Math.PI * 2;
+                const pillar = new THREE.Mesh(pillarGeometry, pillarMaterial);
+                pillar.position.x = Math.cos(angle) * 10;
+                pillar.position.z = Math.sin(angle) * 10;
+                pillar.position.y = 3;
+                scene.add(pillar);
+            }
+            
+            // Add a central light
+            const lightGeometry = new THREE.SphereGeometry(2, 32, 32);
+            const lightMaterial = new THREE.MeshBasicMaterial({
+                color: 0xffd700,
+                transparent: true,
+                opacity: 0.3
+            });
+            const centralLight = new THREE.Mesh(lightGeometry, lightMaterial);
+            centralLight.position.y = 8;
+            scene.add(centralLight);
+        }
+        
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Animate particles
+            particles.forEach(particle => {
+                particle.rotation.y += 0.001;
+            });
+            
+            // Animate food models
+            foodModels.forEach(model => {
+                model.mesh.rotation.x += model.rotation.x;
+                model.mesh.rotation.y += model.rotation.y;
+                model.mesh.rotation.z += model.rotation.z;
+                
+                // Float up and down
+                model.mesh.position.y += Math.sin(Date.now() * 0.001 * model.speed) * 0.01;
+            });
+            
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        
+        // Page Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Three.js
+            initThreeJS();
+            
+            // Menu data
+            const menuItems = [
+                { id: 1, name: "Molecular Caviar", category: "starters", price: "$24", description: "Spherified olive oil with sea salt, served on a smoked seaweed crisp with edible gold leaf.", tags: ["Signature", "Vegetarian"] },
+                { id: 2, name: "Holographic Soup", category: "starters", price: "$18", description: "A projection-mapped consomme that changes color and pattern as you eat it.", tags: ["Interactive", "Vegan"] },
+                { id: 3, name: "Quantum Beef", category: "mains", price: "$48", description: "Sous-vide wagyu beef with quantum foam, served with holographic vegetable projections.", tags: ["Premium", "Gluten-Free"] },
+                { id: 4, name: "Neural Network Pasta", category: "mains", price: "$32", description: "3D-printed pasta in a neural network pattern with truffle-infused algorithm sauce.", tags: ["Signature", "Vegetarian"] },
+                { id: 5, name: "Digital Sea Bass", category: "mains", price: "$42", description: "Crispy-skinned sea bass with digital projection of its ocean habitat on the plate.", tags: ["Sustainable", "Low-Carb"] },
+                { id: 6, name: "Holographic Cheesecake", category: "desserts", price: "$16", description: "Deconstructed cheesecake with edible holographic film and projection-mapped berries.", tags: ["Interactive", "Vegetarian"] },
+                { id: 7, name: "Quantum Chocolate Sphere", category: "desserts", price: "$18", description: "Dark chocolate sphere that dissolves with warm sauce to reveal molecular citrus gel.", tags: ["Signature", "Gluten-Free"] },
+                { id: 8, name: "Neon Cocktail", category: "drinks", price: "$14", description: "Glowing molecular mixology with edible LED ice cubes and smoke effect.", tags: ["Interactive", "Alcoholic"] },
+                { id: 9, name: "Zero-Gravity Coffee", category: "drinks", price: "$12", description: "Coffee prepared in a vacuum chamber with levitating cream spheres.", tags: ["Signature", "Caffeinated"] }
+            ];
+            
+            // Populate menu
+            function populateMenu(category = 'all') {
+                const menuContainer = document.querySelector('.menu-items');
+                menuContainer.innerHTML = '';
+                
+                const filteredItems = category === 'all' 
+                    ? menuItems 
+                    : menuItems.filter(item => item.category === category);
+                
+                filteredItems.forEach(item => {
+                    const menuItem = document.createElement('div');
+                    menuItem.className = 'menu-item';
+                    menuItem.dataset.category = item.category;
+                    
+                    menuItem.innerHTML = `
+                        <div class="item-header">
+                            <h3 class="item-name">${item.name}</h3>
+                            <span class="item-price">${item.price}</span>
+                        </div>
+                        <p class="item-description">${item.description}</p>
+                        <div class="item-footer">
+                            <div class="item-tags">
+                                ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                            </div>
+                            <button class="order-btn">Add to Order</button>
+                        </div>
+                    `;
+                    
+                    menuContainer.appendChild(menuItem);
+                });
+            }
+            
+            // Initialize menu
+            populateMenu();
+            
+            // Category buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const category = this.dataset.category;
+                    populateMenu(category);
+                });
+            });
+            
+            // Navigation
+            const homeBtn = document.getElementById('home-btn');
+            const menuBtn = document.getElementById('menu-btn');
+            const bookingBtn = document.getElementById('booking-btn');
+            const aboutBtn = document.getElementById('about-btn');
+            const viewMenuBtn = document.getElementById('view-menu-btn');
+            const bookTableBtn = document.getElementById('book-table-btn');
+            
+            const menuPage = document.getElementById('menu-page');
+            const bookingPage = document.getElementById('booking-page');
+            const aboutPage = document.getElementById('about-page');
+            
+            const closeMenu = document.getElementById('close-menu');
+            const closeBooking = document.getElementById('close-booking');
+            const closeAbout = document.getElementById('close-about');
+            
+            // Open menu page
+            [menuBtn, viewMenuBtn].forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    menuPage.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Open booking page
+            [bookingBtn, bookTableBtn].forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    bookingPage.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Open about page
+            aboutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                aboutPage.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close pages
+            closeMenu.addEventListener('click', function() {
+                menuPage.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            closeBooking.addEventListener('click', function() {
+                bookingPage.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            closeAbout.addEventListener('click', function() {
+                aboutPage.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close page when clicking outside content
+            [menuPage, bookingPage, aboutPage].forEach(page => {
+                page.addEventListener('click', function(e) {
+                    if(e.target === this) {
+                        this.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+            
+            // Handle reservation form
+            const reservationForm = document.getElementById('reservation-form');
+            reservationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const date = document.getElementById('date').value;
+                const time = document.getElementById('time').value;
+                
+                // Show confirmation
+                alert(`Thank you, ${name}! Your table is reserved for ${date} at ${time}. A confirmation email has been sent.`);
+                
+                // Close booking page
+                bookingPage.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // Reset form
+                reservationForm.reset();
+            });
+            
+            // Home button scrolls to top
+            homeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Order buttons
+            document.addEventListener('click', function(e) {
+                if(e.target.classList.contains('order-btn')) {
+                    const itemName = e.target.closest('.menu-item').querySelector('.item-name').textContent;
+                    alert(`Added "${itemName}" to your order!`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

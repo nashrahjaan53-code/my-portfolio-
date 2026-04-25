@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Siffrum Technology</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/colors.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><span class="logo-green">SIFF</span><span class="logo-black">RUM</span></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="opening.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="industries.html">INDUSTRIES</a></li>
+                <li><a href="projects.html">PROJECTS</a></li>
+                <li><a href="insights.html">INSIGHTS</a></li>
+                <li><a href="contact.html" class="active">CONTACT</a></li>
+                <li><a href="#schedule-call" class="schedule-btn">SCHEDULE A CALL</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Hero -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Let's Build <span class="green-text">Together</span></h1>
+            <p class="hero-subtitle">Schedule a call with our experts to discuss your project requirements</p>
+            <a href="#schedule-call" class="cta-button">Book a Call Now</a>
+        </div>
+    </section>
+
+    <!-- Schedule Call Section -->
+    <section class="content-section" id="schedule-call">
+        <h2>Schedule a Call</h2>
+        <div class="schedule-container">
+            <div class="calendar-container" id="calendarContainer">
+                <!-- Calendar will be loaded here -->
+                <div class="calendar-loading">
+                    <div class="spinner"></div>
+                    <p>Loading Calendar...</p>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <div class="info-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Us</h3>
+                    <p>contact@siffrum.com</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Call Us</h3>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Business Hours</h3>
+                    <p>Mon-Fri: 9AM-6PM</p>
+                    <p>Sat: 10AM-2PM</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Global Support</h3>
+                    <p>24/7 Emergency Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SIFFRUM</h3>
+                <p>Technology solutions for enterprise transformation</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> contact@siffrum.com</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Our Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear">2024</span> Siffrum Technology Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/theme-toggle.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/dynamic-year.js"></script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Fashion Museum | Historical Timeline</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            color: white;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        #museum-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .museum-ui {
+            position: relative;
+            z-index: 2;
+            padding: 30px;
+            pointer-events: none;
+        }
+        
+        .exhibit-info {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            max-width: 400px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid gold;
+            pointer-events: auto;
+        }
+        
+        .timeline {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            pointer-events: auto;
+        }
+        
+        .era-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: rgba(255, 215, 0, 0.2);
+            color: white;
+            border: 1px solid gold;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.3s;
+        }
+        
+        .era-btn:hover {
+            background: rgba(255, 215, 0, 0.4);
+            transform: translateX(-5px);
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            pointer-events: auto;
+        }
+        
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 215, 0, 0.8);
+            border: none;
+            border-radius: 50%;
+            color: black;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        h1 {
+            font-size: 48px;
+            text-align: center;
+            margin-top: 50px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            color: gold;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="museum-canvas"></canvas>
+    
+    <div class="museum-ui">
+        <h1>🎭 Digital Fashion Museum</h1>
+        
+        <div class="exhibit-info" id="exhibit-info">
+            <h2 id="exhibit-title">Renaissance Gowns</h2>
+            <p id="exhibit-description">Explore the intricate details of 16th century fashion. Click and drag to rotate exhibits.</p>
+            <p id="exhibit-era"><strong>Era:</strong> Renaissance (1400-1600)</p>
+            <p id="exhibit-materials"><strong>Materials:</strong> Silk, Velvet, Gold Thread</p>
+        </div>
+        
+        <div class="timeline">
+            <h3>📜 Fashion Timeline</h3>
+            <button class="era-btn" onclick="changeEra('renaissance')">🎭 Renaissance</button>
+            <button class="era-btn" onclick="changeEra('victorian')">👑 Victorian</button>
+            <button class="era-btn" onclick="changeEra('roaring20s')">💃 Roaring 20s</button>
+            <button class="era-btn" onclick="changeEra('modern')">👗 Modern</button>
+            <button class="era-btn" onclick="changeEra('future')">🚀 Future Fashion</button>
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-btn" onclick="previousExhibit()">◀</button>
+            <button class="nav-btn" onclick="nextExhibit()">▶</button>
+            <button class="nav-btn" onclick="resetView()">⟳</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script>
+        // Interactive Fashion Museum
+        const canvas = document.getElementById('museum-canvas');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x111111);
+        
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ 
+            canvas: canvas,
+            antialias: true 
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        
+        // Add orbit controls
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        
+        // Create museum environment
+        createMuseumEnvironment();
+        
+        // Current exhibit
+        let currentExhibit;
+        let currentEra = 'renaissance';
+        
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+        directionalLight.position.set(5, 10, 5);
+        directionalLight.castShadow = true;
+        directionalLight.shadow.mapSize.width = 2048;
+        directionalLight.shadow.mapSize.height = 2048;
+        scene.add(directionalLight);
+        
+        const spotLight = new THREE.SpotLight(0xffd700, 2);
+        spotLight.position.set(0, 10, 0);
+        spotLight.angle = Math.PI / 6;
+        spotLight.penumbra = 0.5;
+        spotLight.castShadow = true;
+        scene.add(spotLight);
+        
+        camera.position.set(0, 2, 8);
+        controls.target.set(0, 1, 0);
+        
+        function createMuseumEnvironment() {
+            // Floor
+            const floorGeometry = new THREE.PlaneGeometry(30, 30);
+            const floorMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x222222,
+                metalness: 0.3,
+                roughness: 0.8
+            });
+            const floor = new THREE.Mesh(floorGeometry, floorMaterial);
+            floor.rotation.x = -Math.PI / 2;
+            floor.receiveShadow = true;
+            scene.add(floor);
+            
+            // Museum walls
+            const wallGeometry = new THREE.BoxGeometry(30, 10, 0.5);
+            const wallMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x333333,
+                roughness: 0.7
+            });
+            
+            // Back wall
+            const backWall = new THREE.Mesh(wallGeometry, wallMaterial);
+            backWall.position.z = -15;
+            backWall.position.y = 5;
+            backWall.receiveShadow = true;
+            scene.add(backWall);
+            
+            // Side walls
+            const leftWall = new THREE.Mesh(wallGeometry, wallMaterial);
+            leftWall.position.x = -15;
+            leftWall.position.y = 5;
+            leftWall.rotation.y = Math.PI / 2;
+            leftWall.receiveShadow = true;
+            scene.add(leftWall);
+            
+            const rightWall = new THREE.Mesh(wallGeometry, wallMaterial);
+            rightWall.position.x = 15;
+            rightWall.position.y = 5;
+            rightWall.rotation.y = Math.PI / 2;
+            rightWall.receiveShadow = true;
+            scene.add(rightWall);
+            
+            // Display pedestals
+            for(let x = -10; x <= 10; x += 5) {
+                const pedestalGeometry = new THREE.CylinderGeometry(0.5, 0.7, 1, 16);
+                const pedestalMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0x555555,
+                    metalness: 0.8
+                });
+                const pedestal = new THREE.Mesh(pedestalGeometry, pedestalMaterial);
+                pedestal.position.set(x, 0.5, -5);
+                pedestal.castShadow = true;
+                scene.add(pedestal);
+                
+                // Add spotlight above each pedestal
+                const exhibitLight = new THREE.SpotLight(0xffd700, 1, 10, Math.PI / 6, 0.5);
+                exhibitLight.position.set(x, 8, -5);
+                exhibitLight.target.position.set(x, 0, -5);
+                scene.add(exhibitLight);
+                scene.add(exhibitLight.target);
+            }
+            
+            // Create timeline path
+            const timelinePoints = [];
+            for(let z = -12; z <= 8; z += 2) {
+                timelinePoints.push(new THREE.Vector3(0, 0.1, z));
+            }
+            
+            const timelineGeometry = new THREE.BufferGeometry().setFromPoints(timelinePoints);
+            const timelineMaterial = new THREE.LineBasicMaterial({ color: 0xffd700 });
+            const timeline = new THREE.Line(timelineGeometry, timelineMaterial);
+            scene.add(timeline);
+            
+            // Add era markers
+            const eras = [
+                { name: 'Renaissance', position: -10, color: 0xff6b6b },
+                { name: 'Victorian', position: -5, color: 0x4ecdc4 },
+                { name: 'Roaring 20s', position: 0, color: 0xffd166 },
+                { name: 'Modern', position: 5, color: 0x06d6a0 },
+                { name: 'Future', position: 10, color: 0x118ab2 }
+            ];
+            
+            eras.forEach(era => {
+                const markerGeometry = new THREE.SphereGeometry(0.3, 16, 16);
+                const markerMaterial = new THREE.MeshBasicMaterial({ color: era.color });
+                const marker = new THREE.Mesh(markerGeometry, markerMaterial);
+                marker.position.set(2, 1, era.position);
+                scene.add(marker);
+                
+                // Add era label
+                const textCanvas = document.createElement('canvas');
+                const context = textCanvas.getContext('2d');
+                context.fillStyle = '#ffffff';
+                context.font = 'bold 24px Arial';
+                context.fillText(era.name, 0, 50);
+                
+                const texture = new THREE.CanvasTexture(textCanvas);
+                const spriteMaterial = new THREE.SpriteMaterial({ map: texture });
+                const sprite = new THREE.Sprite(spriteMaterial);
+                sprite.position.set(3, 2, era.position);
+                sprite.scale.set(3, 1, 1);
+                scene.add(sprite);
+            });
+        }
+        
+        // Exhibit data
+        const exhibits = {
+            renaissance: [
+                {
+                    title: "Renaissance Gown",
+                    description: "16th century Italian silk gown with gold embroidery",
+                    era: "Renaissance (1400-1600)",
+                    materials: "Silk, Velvet, Gold Thread",
+                    createModel: function() {
+                        const group = new THREE.Group();
+                        
+                        // Dress base
+                        const dressGeometry = new THREE.ConeGeometry(1, 3, 8);
+                        const dressMaterial = new THREE.MeshStandardMaterial({ 
+                            color: 0xff6b6b,
+                            metalness: 0.3
+                        });
+                        const dress = new THREE.Mesh(dressGeometry, dressMaterial);
+                        group.add(dress);
+                        
+                        // Sleeves
+                        const sleeveGeometry = new THREE.CylinderGeometry(0.2, 0.3, 1, 8);
+                        const sleeveMaterial = new THREE.MeshStandardMaterial({ color: 0xff6b6b });
+                        const leftSleeve = new THREE.Mesh(sleeveGeometry, sleeveMaterial);
+                        leftSleeve.position.set(-0.8, 0.5, 0);
+                        group.add(leftSleeve);
+                        
+                        const rightSleeve = new THREE.Mesh(sleeveGeometry, sleeveMaterial);
+                        rightSleeve.position.set(0.8, 0.5, 0);
+                        group.add(rightSleeve);
+                        
+                        return group;
+                    }
+                },
+                {
+                    title: "Nobleman's Doublet",
+                    description: "Velvet doublet with silver buttons",
+                    era: "Renaissance (1400-1600)",
+                    materials: "Velvet, Silver, Linen",
+                    createModel: function() {
+                        const group = new THREE.Group();
+                        
+                        // Doublet body
+                        const bodyGeometry = new THREE.BoxGeometry(1, 1.5, 0.4);
+                        const bodyMaterial = new THREE.MeshStandardMaterial({ 
+                            color: 0x2c3e50,
+                            metalness: 0.5
+                        });
+                        const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+                        group.add(body);
+                        
+                        // Buttons
+                        const buttonGeometry = new THREE.SphereGeometry(0.05, 8, 8);
+                        const buttonMaterial = new THREE.MeshStandardMaterial({ 
+                            color: 0xc0c0c0,
+                            metalness: 0.9
+                        });
+                        
+                        for(let i = 0; i < 5; i++) {
+                            const button = new THREE.Mesh(buttonGeometry, buttonMaterial);
+                            button.position.set(0, 0.5 - i * 0.2, 0.21);
+                            group.add(button);
+                        }
+                        
+                        return group;
+                    }
+                }
+            ],
+            victorian: [
+                {
+                    title: "Victorian Bustle Dress",
+                    description: "1880s silk dress with bustle and lace detailing",
+                    era: "Victorian Era (1837-1901)",
+                    materials: "Silk, Lace, Bone",
+                    createModel: function() {
+                        const group = new THREE.Group();
+                        
+                        // Main dress
+                        const dressGeometry = new THREE.ConeGeometry(1.2, 3, 8);
+                        const dressMaterial = new THREE.MeshStandardMaterial({ 
+                            color: 0x4ecdc4,
+                            roughness: 0.7
+                        });
+                        const dress = new THREE.Mesh(dressGeometry, dressMaterial);
+                        group.add(dress);
+                        
+                        // Bustle
+                        const bustleGeometry = new THREE.SphereGeometry(0.5, 8, 8);
+                        const bustle = new THREE.Mesh(bustleGeometry, dressMaterial);
+                        bustle.position.set(0, -0.5, -0.5);
+                        group.add(bustle);
+                        
+                        return group;
+                    }
+                }
+            ],
+            modern: [
+                {
+                    title: "Modern Minimalist Dress",
+                    description: "Contemporary silk dress with clean lines",
+                    era: "21st Century",
+                    materials: "Organic Silk, Recycled Polyester",
+                    createModel: function() {
+                        const group = new THREE.Group();
+                        
+                        const dressGeometry = new THREE.BoxGeometry(0.8, 2.5, 0.3);
+                        const dressMaterial = new THREE.MeshStandardMaterial({ 
+                            color: 0x06d6a0,
+                            roughness: 0.4
+                        });
+                        const dress = new THREE.Mesh(dressGeometry, dressMaterial);
+                        group.add(dress);
+                        
+                        return group;
+                    }
+                }
+            ]
+        };
+        
+        let currentExhibitIndex = 0;
+        
+        function loadExhibit(era, index) {
+            // Remove previous exhibit
+            if (currentExhibit) {
+                scene.remove(currentExhibit);
+            }
+            
+            // Get exhibit data
+            const exhibitData = exhibits[era][index];
+            
+            // Create exhibit model
+            currentExhibit = exhibitData.createModel();
+            currentExhibit.position.set(0, 1.5, -5);
+            scene.add(currentExhibit);
+            
+            // Update UI
+            document.getElementById('exhibit-title').textContent = exhibitData.title;
+            document.getElementById('exhibit-description').textContent = exhibitData.description;
+            document.getElementById('exhibit-era').innerHTML = `<strong>Era:</strong> ${exhibitData.era}`;
+            document.getElementById('exhibit-materials').innerHTML = `<strong>Materials:</strong> ${exhibitData.materials}`;
+            
+            // Point camera at exhibit
+            controls.target.set(0, 1.5, -5);
+        }
+        
+        function changeEra(era) {
+            currentEra = era;
+            currentExhibitIndex = 0;
+            
+            if (exhibits[era]) {
+                loadExhibit(era, currentExhibitIndex);
+                
+                // Update timeline button highlights
+                document.querySelectorAll('.era-btn').forEach(btn => {
+                    btn.style.background = 'rgba(255, 215, 0, 0.2)';
+                });
+                event.target.style.background = 'rgba(255, 215, 0, 0.4)';
+            }
+        }
+        
+        function nextExhibit() {
+            if (exhibits[currentEra]) {
+                currentExhibitIndex = (currentExhibitIndex + 1) % exhibits[currentEra].length;
+                loadExhibit(currentEra, currentExhibitIndex);
+            }
+        }
+        
+        function previousExhibit() {
+            if (exhibits[currentEra]) {
+                currentExhibitIndex = (currentExhibitIndex - 1 + exhibits[currentEra].length) % exhibits[currentEra].length;
+                loadExhibit(currentEra, currentExhibitIndex);
+            }
+        }
+        
+        function resetView() {
+            controls.reset();
+            camera.position.set(0, 2, 8);
+            controls.target.set(0, 1.5, -5);
+        }
+        
+        // Initialize
+        loadExhibit('renaissance', 0);
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Rotate exhibit slowly
+            if (currentExhibit) {
+                currentExhibit.rotation.y += 0.005;
+            }
+            
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+    </script>
+</body>
+</html>

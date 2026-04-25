@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart City 3D Dashboard | IoT Monitoring</title>
+    <style>
+        body {
+            margin: 0;
+            background: #0a0a0a;
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .city-dashboard {
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            height: 100vh;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        #city-canvas {
+            background: #111;
+            border-radius: 10px;
+            grid-column: 2;
+        }
+        
+        .iot-controls {
+            background: rgba(0, 255, 204, 0.05);
+            border: 1px solid #00ffcc;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .sensor-data {
+            background: rgba(0, 255, 204, 0.05);
+            border: 1px solid #00ffcc;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .data-stream {
+            height: 200px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 5px;
+            margin-top: 10px;
+            padding: 10px;
+            overflow-y: auto;
+        }
+        
+        .alert {
+            color: #ff5555;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="city-dashboard">
+        <div class="iot-controls">
+            <h3>🏙️ City Controls</h3>
+            <div style="margin: 15px 0;">
+                <label>Smart Lighting: <span id="lighting-level">75%</span></label>
+                <input type="range" min="0" max="100" value="75" oninput="updateLighting(this.value)" style="width:100%;">
+            </div>
+            <div style="margin: 15px 0;">
+                <label>Traffic Flow: <span id="traffic-level">Medium</span></label>
+                <select onchange="updateTraffic(this.value)" style="width:100%; padding:8px; background:#222; color:#00ffcc; border:1px solid #00ffcc;">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                    <option>Emergency</option>
+                </select>
+            </div>
+            <button onclick="simulateEmergency()" style="width:100%; padding:12px; background:#ff5555; color:white; border:none; border-radius:5px; margin-top:10px;">
+                🚨 Simulate Power Outage
+            </button>
+        </div>
+        
+        <canvas id="city-canvas"></canvas>
+        
+        <div class="sensor-data">
+            <h3>📡 Live Sensor Data</h3>
+            <div class="data-stream" id="data-stream">
+                <div>🏢 Building 1: Energy 245kW</div>
+                <div>🚗 Traffic: 1247 vehicles/hr</div>
+                <div>💧 Water: 85,240 L flowing</div>
+                <div>🌡️ Air Quality: 42 AQI</div>
+                <div>🔌 Grid Load: 78%</div>
+            </div>
+            <div style="margin-top: 20px;">
+                <h4>📊 City Metrics</h4>
+                <div>Energy Efficiency: <span id="energy-eff">92%</span></div>
+                <div>Carbon Reduction: <span id="carbon-red">34%</span></div>
+                <div>Citizen Satisfaction: <span id="satisfaction">88%</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Smart City 3D Visualization
+        const canvas = document.getElementById('city-canvas');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x111111);
+        
+        const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth/canvas.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        
+        // Create city buildings
+        const buildings = [];
+        const roads = [];
+        
+        // Generate city grid
+        for(let x = -5; x <= 5; x += 2) {
+            for(let z = -5; z <= 5; z += 2) {
+                if(Math.random() > 0.3) { // 70% chance of building
+                    const height = Math.random() * 3 + 1;
+                    const building = createBuilding(x, 0, z, height);
+                    buildings.push(building);
+                    scene.add(building);
+                }
+            }
+        }
+        
+        // Create roads
+        for(let x = -6; x <= 6; x += 2) {
+            const road = createRoad(x, 0, 0);
+            roads.push(road);
+            scene.add(road);
+        }
+        
+        // Add vehicles
+        const vehicles = [];
+        for(let i = 0; i < 10; i++) {
+            const vehicle = createVehicle();
+            vehicles.push(vehicle);
+            scene.add(vehicle);
+        }
+        
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0x00ffcc, 0.8);
+        directionalLight.position.set(10, 20, 10);
+        scene.add(directionalLight);
+        
+        // Street lights
+        const streetLights = [];
+        for(let x = -6; x <= 6; x += 2) {
+            const light = new THREE.PointLight(0x00ffcc, 1, 10);
+            light.position.set(x, 3, 0);
+            scene.add(light);
+            streetLights.push(light);
+        }
+        
+        camera.position.set(15, 15, 15);
+        camera.lookAt(0, 0, 0);
+        
+        function createBuilding(x, y, z, height) {
+            const geometry = new THREE.BoxGeometry(1.5, height, 1.5);
+            const material = new THREE.MeshStandardMaterial({
+                color: Math.random() > 0.5 ? 0x4a4a8a : 0x3a3a7a,
+                metalness: 0.3,
+                roughness: 0.7,
+                emissive: 0x000000,
+                emissiveIntensity: 0
+            });
+            const building = new THREE.Mesh(geometry, material);
+            building.position.set(x, height/2, z);
+            
+            // Add windows
+            for(let i = 0; i < Math.floor(height); i++) {
+                const windowGeometry = new THREE.PlaneGeometry(0.3, 0.3);
+                const windowMaterial = new THREE.MeshBasicMaterial({
+                    color: Math.random() > 0.7 ? 0xffff00 : 0xffffff,
+                    side: THREE.DoubleSide
+                });
+                const window = new THREE.Mesh(windowGeometry, windowMaterial);
+                window.position.set(x, i + 0.5, z + 0.76);
+                scene.add(window);
+                
+                const window2 = window.clone();
+                window2.position.set(x, i + 0.5, z - 0.76);
+                scene.add(window2);
+            }
+            
+            return building;
+        }
+        
+        function createRoad(x, y, z) {
+            const geometry = new THREE.PlaneGeometry(1.8, 12);
+            const material = new THREE.MeshStandardMaterial({
+                color: 0x333333,
+                roughness: 0.9
+            });
+            const road = new THREE.Mesh(geometry, material);
+            road.position.set(x, 0.01, z);
+            road.rotation.x = -Math.PI / 2;
+            
+            // Road markings
+            for(let zPos = -5; zPos <= 5; zPos += 2) {
+                const markingGeometry = new THREE.PlaneGeometry(0.1, 0.5);
+                const markingMaterial = new THREE.MeshBasicMaterial({
+                    color: 0xffff00
+                });
+                const marking = new THREE.Mesh(markingGeometry, markingMaterial);
+                marking.position.set(x, 0.02, zPos);
+                marking.rotation.x = -Math.PI / 2;
+                scene.add(marking);
+            }
+            
+            return road;
+        }
+        
+        function createVehicle() {
+            const geometry = new THREE.BoxGeometry(0.3, 0.2, 0.6);
+            const material = new THREE.MeshStandardMaterial({
+                color: Math.random() > 0.5 ? 0xff5555 : 0x5555ff
+            });
+            const vehicle = new THREE.Mesh(geometry, material);
+            
+            // Random starting position on road
+            const roadX = Math.floor(Math.random() * 7) * 2 - 6;
+            const roadZ = (Math.random() - 0.5) * 10;
+            vehicle.position.set(roadX, 0.2, roadZ);
+            
+            return vehicle;
+        }
+        
+        function updateLighting(level) {
+            document.getElementById('lighting-level').textContent = level + '%';
+            
+            // Update street light intensity
+            const intensity = level / 100;
+            streetLights.forEach(light => {
+                light.intensity = intensity;
+            });
+            
+            // Update building window lights
+            buildings.forEach(building => {
+                building.material.emissiveIntensity = intensity * 0.3;
+            });
+        }
+        
+        function updateTraffic(level) {
+            document.getElementById('traffic-level').textContent = level;
+            
+            let speed;
+            switch(level) {
+                case 'Low': speed = 0.02; break;
+                case 'Medium': speed = 0.05; break;
+                case 'High': speed = 0.1; break;
+                case 'Emergency': speed = 0.15; break;
+            }
+            
+            // Update vehicle speeds
+            vehicles.forEach(vehicle => {
+                vehicle.userData.speed = speed;
+            });
+        }
+        
+        function simulateEmergency() {
+            // Turn off all lights
+            updateLighting(0);
+            
+            // Flash emergency lights
+            let flashCount = 0;
+            const flashInterval = setInterval(() => {
+                const emergencyColor = flashCount % 2 === 0 ? 0xff0000 : 0x0000ff;
+                buildings.forEach(building => {
+                    building.material.emissive.setHex(emergencyColor);
+                    building.material.emissiveIntensity = 0.5;
+                });
+                
+                flashCount++;
+                if(flashCount > 10) {
+                    clearInterval(flashInterval);
+                    updateLighting(75); // Restore normal lighting
+                    buildings.forEach(building => {
+                        building.material.emissive.setHex(0x000000);
+                        building.material.emissiveIntensity = 0;
+                    });
+                }
+            }, 500);
+            
+            // Update data stream
+            const dataStream = document.getElementById('data-stream');
+            const alert = document.createElement('div');
+            alert.className = 'alert';
+            alert.textContent = '🚨 EMERGENCY: Power grid failure detected!';
+            dataStream.appendChild(alert);
+            
+            // Update metrics
+            document.getElementById('energy-eff').textContent = '35%';
+            document.getElementById('satisfaction').textContent = '45%';
+        }
+        
+        // Generate random sensor data
+        function generateSensorData() {
+            const dataStream = document.getElementById('data-stream');
+            const data = [
+                `🏢 Building ${Math.floor(Math.random() * 10) + 1}: Energy ${Math.floor(Math.random() * 100) + 200}kW`,
+                `🚗 Traffic: ${Math.floor(Math.random() * 500) + 1000} vehicles/hr`,
+                `💧 Water: ${Math.floor(Math.random() * 10000) + 80000} L flowing`,
+                `🌡️ Air Quality: ${Math.floor(Math.random() * 30) + 30} AQI`,
+                `🔌 Grid Load: ${Math.floor(Math.random() * 20) + 70}%`
+            ];
+            
+            // Keep only last 5 entries
+            while(dataStream.children.length > 5) {
+                dataStream.removeChild(dataStream.firstChild);
+            }
+            
+            // Add new data
+            const newEntry = document.createElement('div');
+            newEntry.textContent = data[Math.floor(Math.random() * data.length)];
+            dataStream.appendChild(newEntry);
+        }
+        
+        // Animation
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Move vehicles
+            vehicles.forEach(vehicle => {
+                if(!vehicle.userData.speed) vehicle.userData.speed = 0.05;
+                
+                vehicle.position.z += vehicle.userData.speed;
+                
+                // Wrap around when off screen
+                if(vehicle.position.z > 6) {
+                    vehicle.position.z = -6;
+                    const roadX = Math.floor(Math.random() * 7) * 2 - 6;
+                    vehicle.position.x = roadX;
+                }
+            });
+            
+            // Slowly rotate camera around city
+            const time = Date.now() * 0.0001;
+            camera.position.x = Math.cos(time) * 20;
+            camera.position.z = Math.sin(time) * 20;
+            camera.lookAt(0, 0, 0);
+            
+            renderer.render(scene, camera);
+        }
+        
+        // Initialize
+        updateTraffic('Medium');
+        
+        // Generate sensor data every 3 seconds
+        setInterval(generateSensorData, 3000);
+        generateSensorData();
+        
+        animate();
+    </script>
+</body>
+</html>

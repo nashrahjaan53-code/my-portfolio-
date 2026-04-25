@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planning AI Assistant ✈️ | Portfolio Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --secondary: #0ea5e9;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(79, 70, 229, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .tagline {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .offline-badge {
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel h2 i {
+            font-size: 20px;
+        }
+
+        #map {
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .map-container {
+            position: relative;
+        }
+
+        .map-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+
+        .map-controls button {
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .ai-generator {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #0284c7;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background: #059669;
+        }
+
+        .budget-calculator {
+            margin-top: 30px;
+        }
+
+        .budget-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .budget-total {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+            border-top: 2px solid #f1f5f9;
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+
+        .itinerary-container {
+            margin-top: 20px;
+        }
+
+        .day-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .day-header {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .activity {
+            display: flex;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .activity-time {
+            font-weight: 600;
+            color: var(--secondary);
+            min-width: 80px;
+        }
+
+        .activity-desc h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .activity-desc p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .share-section {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .share-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--gray);
+            font-size: 14px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .portfolio-note {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .portfolio-note h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loader.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .flight-search, .hotel-search {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .flight-search, .hotel-search {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .result-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 18px;
+        }
+
+        .toggle-offline {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        .slider.round {
+            border-radius: 34px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <div class="logo">
+                    <i class="fas fa-plane-departure"></i>
+                    <span>Travel Planning AI Assistant</span>
+                </div>
+                <p class="tagline">Your intelligent companion for perfect travel experiences ✈️</p>
+            </div>
+            <div class="offline-badge">
+                <i class="fas fa-wifi"></i>
+                <span>Online Mode</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="left-column">
+                <div class="panel map-container">
+                    <h2><i class="fas fa-map-marked-alt"></i> Interactive Travel Map</h2>
+                    <div class="map-controls">
+                        <button id="zoomIn"><i class="fas fa-plus"></i></button>
+                        <button id="zoomOut"><i class="fas fa-minus"></i></button>
+                        <button id="locateMe"><i class="fas fa-location-arrow"></i></button>
+                    </div>
+                    <div id="map"></div>
+                    <p style="margin-top: 15px; color: var(--gray); font-size: 14px;">
+                        <i class="fas fa-info-circle"></i> Click on map markers to see points of interest. Red = landmarks, Blue = hotels, Green = restaurants.
+                    </p>
+                </div>
+
+                <div class="panel budget-calculator">
+                    <h2><i class="fas fa-calculator"></i> Budget Calculator</h2>
+                    <div class="budget-row">
+                        <span>Flights</span>
+                        <span id="flight-cost">$850</span>
+                    </div>
+                    <div class="budget-row">
+                        <span>Accommodation (5 nights)</span>
+                        <span id="hotel-cost">$750</span>
+                    </div>
+                    <div class="budget-row">
+                        <span>Daily Expenses</span>
+                        <span id="daily-cost">$400</span>
+                    </div>
+                    <div class="budget-row">
+                        <span>Activities</span>
+                        <span id="activities-cost">$300</span>
+                    </div>
+                    <div class="budget-row budget-total">
+                        <span>Total Estimated Cost</span>
+                        <span id="total-cost">$2,300</span>
+                    </div>
+                    <div class="input-group" style="margin-top: 20px;">
+                        <label for="budget">Set Your Budget</label>
+                        <input type="range" id="budget" min="500" max="5000" value="2300" step="100">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>$500</span>
+                            <span id="budget-value">$2,300</span>
+                            <span>$5,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="panel ai-generator">
+                    <h2><i class="fas fa-robot"></i> AI Itinerary Generator</h2>
+                    <div class="input-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" value="Paris, France" placeholder="Enter a destination">
+                    </div>
+                    <div class="input-group">
+                        <label for="duration">Trip Duration</label>
+                        <select id="duration">
+                            <option value="3">3 days</option>
+                            <option value="5">5 days</option>
+                            <option value="7">7 days</option>
+                            <option value="10">10 days</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="travelers">Travelers</label>
+                        <select id="travelers">
+                            <option value="1">Solo</option>
+                            <option value="2" selected>Couple</option>
+                            <option value="4">Family (4)</option>
+                            <option value="6">Group (6)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="interests">Travel Interests</label>
+                        <textarea id="interests" rows="2" placeholder="E.g., Museums, Fine Dining, Photography, History">Culture, History, Fine Dining, Architecture</textarea>
+                    </div>
+                    <button class="btn" id="generate-itinerary">
+                        <i class="fas fa-magic"></i> Generate AI Itinerary
+                    </button>
+                    
+                    <div class="loader" id="ai-loader">
+                        <div class="spinner"></div>
+                        <p>AI is creating your personalized itinerary...</p>
+                    </div>
+                    
+                    <div class="itinerary-container" id="itinerary">
+                        <!-- AI-generated itinerary will appear here -->
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h2><i class="fas fa-search"></i> Flight & Hotel Search</h2>
+                    
+                    <div class="flight-search">
+                        <div class="input-group">
+                            <label for="from">From</label>
+                            <input type="text" id="from" value="New York (JFK)" placeholder="Departure city">
+                        </div>
+                        <div class="input-group">
+                            <label for="to">To</label>
+                            <input type="text" id="to" value="Paris (CDG)" placeholder="Destination city">
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="search-flights">
+                        <i class="fas fa-plane"></i> Search Flights
+                    </button>
+                    
+                    <div id="flight-results" style="margin-top: 20px;">
+                        <!-- Flight results appear here -->
+                    </div>
+                    
+                    <div class="hotel-search" style="margin-top: 30px;">
+                        <div class="input-group">
+                            <label for="checkin">Check-in</label>
+                            <input type="date" id="checkin" value="2023-10-15">
+                        </div>
+                        <div class="input-group">
+                            <label for="checkout">Check-out</label>
+                            <input type="date" id="checkout" value="2023-10-20">
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="search-hotels">
+                        <i class="fas fa-hotel"></i> Search Hotels
+                    </button>
+                    
+                    <div id="hotel-results" style="margin-top: 20px;">
+                        <!-- Hotel results appear here -->
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h2><i class="fas fa-share-alt"></i> Share & Export</h2>
+                    <p>Share your travel plan with friends or export it for offline use.</p>
+                    <div class="share-section">
+                        <a href="#" class="share-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                        <a href="#" class="share-btn"><i class="fas fa-envelope"></i> Email</a>
+                        <a href="#" class="share-btn"><i class="fas fa-file-pdf"></i> PDF</a>
+                        <a href="#" class="share-btn"><i class="fas fa-print"></i> Print</a>
+                    </div>
+                    
+                    <div class="toggle-offline">
+                        <span>Enable Offline Mode (PWA):</span>
+                        <label class="switch">
+                            <input type="checkbox" id="offline-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <div class="portfolio-note">
+            <h3>Portfolio Project Highlights</h3>
+            <p>This Travel Planning AI Assistant demonstrates multiple advanced web development skills:</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4><i class="fas fa-map"></i> Interactive Map</h4>
+                    <p>Leaflet.js integration with dynamic points of interest (landmarks, hotels, restaurants).</p>
+                </div>
+                <div class="feature-card">
+                    <h4><i class="fas fa-robot"></i> AI Itinerary Generator</h4>
+                    <p>Simulated AI that creates personalized travel itineraries based on user preferences.</p>
+                </div>
+                <div class="feature-card">
+                    <h4><i class="fas fa-calculator"></i> Budget Calculator</h4>
+                    <p>Interactive budget tracker with real-time updates and visual feedback.</p>
+                </div>
+                <div class="feature-card">
+                    <h4><i class="fas fa-search"></i> Mock API Integrations</h4>
+                    <p>Simulated flight and hotel search with realistic data fetching and display.</p>
+                </div>
+                <div class="feature-card">
+                    <h4><i class="fas fa-share-alt"></i> Shareable Plans</h4>
+                    <p>Multiple export options including PDF, email, and social sharing.</p>
+                </div>
+                <div class="feature-card">
+                    <h4><i class="fas fa-wifi"></i> Offline PWA Capability</h4>
+                    <p>Progressive Web App features for offline access to travel plans.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Travel Planning AI Assistant ✈️ | Portfolio Project | Demonstrates API integrations, maps, AI simulation, and responsive design</p>
+            <p style="margin-top: 10px;">This is a front-end demonstration project. All data is simulated for showcase purposes.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize the map
+        const map = L.map('map').setView([48.8566, 2.3522], 13);
+        
+        // Add tile layer (OpenStreetMap)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        
+        // Add sample points of interest for Paris
+        const poi = [
+            {lat: 48.8584, lng: 2.2945, title: "Eiffel Tower", type: "landmark", color: "red"},
+            {lat: 48.8606, lng: 2.3376, title: "Louvre Museum", type: "landmark", color: "red"},
+            {lat: 48.8530, lng: 2.3499, title: "Notre-Dame Cathedral", type: "landmark", color: "red"},
+            {lat: 48.8738, lng: 2.2950, title: "Arc de Triomphe", type: "landmark", color: "red"},
+            {lat: 48.8867, lng: 2.3431, title: "Sacré-Cœur Basilica", type: "landmark", color: "red"},
+            {lat: 48.8565, lng: 2.3508, title: "Hotel de Ville", type: "hotel", color: "blue"},
+            {lat: 48.8594, lng: 2.3475, title: "Le Meurice", type: "hotel", color: "blue"},
+            {lat: 48.8674, lng: 2.3134, title: "Hotel Plaza Athenee", type: "hotel", color: "blue"},
+            {lat: 48.8709, lng: 2.3041, title: "Le Jules Verne", type: "restaurant", color: "green"},
+            {lat: 48.8630, lng: 2.3289, title: "Café de Flore", type: "restaurant", color: "green"},
+            {lat: 48.8525, lng: 2.3300, title: "Les Deux Magots", type: "restaurant", color: "green"}
+        ];
+        
+        // Add markers to the map
+        poi.forEach(point => {
+            const marker = L.marker([point.lat, point.lng], {
+                icon: L.divIcon({
+                    html: `<div style="background-color: ${point.color}; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px;">
+                        <i class="fas fa-${point.type === 'landmark' ? 'landmark' : point.type === 'hotel' ? 'hotel' : 'utensils'}"></i>
+                    </div>`,
+                    className: 'custom-marker',
+                    iconSize: [20, 20]
+                })
+            }).addTo(map);
+            
+            marker.bindPopup(`<strong>${point.title}</strong><br>Type: ${point.type.charAt(0).toUpperCase() + point.type.slice(1)}`);
+        });
+        
+        // Map controls
+        document.getElementById('zoomIn').addEventListener('click', () => map.zoomIn());
+        document.getElementById('zoomOut').addEventListener('click', () => map.zoomOut());
+        document.getElementById('locateMe').addEventListener('click', () => {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    map.setView([position.coords.latitude, position.coords.longitude], 13);
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        });
+        
+        // Budget calculator functionality
+        const budgetSlider = document.getElementById('budget');
+        const budgetValue = document.getElementById('budget-value');
+        const totalCost = document.getElementById('total-cost');
+        
+        budgetSlider.addEventListener('input', function() {
+            const value = '$' + this.value;
+            budgetValue.textContent = value;
+            
+            // Update total cost display
+            totalCost.textContent = value;
+            
+            // Visual feedback if over budget
+            if (parseInt(this.value) < 2300) {
+                totalCost.style.color = 'var(--danger)';
+            } else {
+                totalCost.style.color = 'var(--primary)';
+            }
+        });
+        
+        // AI Itinerary Generator
+        document.getElementById('generate-itinerary').addEventListener('click', function() {
+            const destination = document.getElementById('destination').value;
+            const duration = document.getElementById('duration').value;
+            const travelers = document.getElementById('travelers').value;
+            const interests = document.getElementById('interests').value;
+            
+            // Show loader
+            const loader = document.getElementById('ai-loader');
+            const itineraryContainer = document.getElementById('itinerary');
+            loader.classList.add('active');
+            itineraryContainer.innerHTML = '';
+            
+            // Simulate AI processing time
+            setTimeout(() => {
+                loader.classList.remove('active');
+                generateItinerary(destination, duration, travelers, interests);
+            }, 1500);
+        });
+        
+        // Generate a sample itinerary
+        function generateItinerary(destination, duration, travelers, interests) {
+            const itineraryContainer = document.getElementById('itinerary');
+            
+            let itineraryHTML = `<h3 style="margin-bottom: 15px; color: var(--primary);">${duration}-Day ${destination} Itinerary</h3>`;
+            
+            // Sample activities for each day
+            const dayActivities = [
+                {
+                    day: "Day 1: Arrival & Historic Center",
+                    activities: [
+                        {time: "10:00 AM", title: "Arrival at Airport", desc: "Transfer to your hotel in the city center"},
+                        {time: "2:00 PM", title: "Lunch at Traditional Restaurant", desc: "Experience local cuisine"},
+                        {time: "4:00 PM", title: "Historic District Walking Tour", desc: "Explore the old town"},
+                        {time: "8:00 PM", title: "Dinner with City Views", desc: "Enjoy panoramic views of the city"}
+                    ]
+                },
+                {
+                    day: "Day 2: Landmarks & Museums",
+                    activities: [
+                        {time: "9:00 AM", title: "Visit Main Landmark", desc: "Guided tour with skip-the-line access"},
+                        {time: "12:30 PM", title: "Lunch at Museum Cafe", desc: "Quick bite before more exploration"},
+                        {time: "2:00 PM", title: "National Museum Visit", desc: "Discover art and history collections"},
+                        {time: "7:00 PM", title: "Fine Dining Experience", desc: "Michelin-star restaurant (based on your interests)"}
+                    ]
+                },
+                {
+                    day: "Day 3: Cultural Immersion",
+                    activities: [
+                        {time: "10:00 AM", title: "Local Market Visit", desc: "Experience local food and culture"},
+                        {time: "1:00 PM", title: "Cooking Class", desc: "Learn to prepare traditional dishes"},
+                        {time: "4:00 PM", title: "Photography Tour", desc: "Visit photogenic spots around the city"},
+                        {time: "8:00 PM", title: "Evening Entertainment", desc: "Theater or live music performance"}
+                    ]
+                }
+            ];
+            
+            // Add more days if duration > 3
+            if (duration > 3) {
+                for (let i = 4; i <= duration; i++) {
+                    dayActivities.push({
+                        day: `Day ${i}: Additional Exploration`,
+                        activities: [
+                            {time: "9:00 AM", title: "Day Trip to Nearby Town", desc: "Explore outside the main city"},
+                            {time: "1:00 PM", title: "Lunch with Locals", desc: "Authentic dining experience"},
+                            {time: "3:30 PM", title: "Special Interest Activity", desc: "Based on your selected interests"},
+                            {time: "7:30 PM", title: "Farewell Dinner", desc: "Celebrate your trip at a top-rated restaurant"}
+                        ]
+                    });
+                }
+            }
+            
+            // Generate itinerary HTML
+            dayActivities.forEach(day => {
+                itineraryHTML += `
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span>${day.day}</span>
+                            <span style="font-size: 14px; color: var(--accent);">${travelers} traveler${travelers > 1 ? 's' : ''}</span>
+                        </div>
+                `;
+                
+                day.activities.forEach(activity => {
+                    itineraryHTML += `
+                        <div class="activity">
+                            <div class="activity-time">${activity.time}</div>
+                            <div class="activity-desc">
+                                <h4>${activity.title}</h4>
+                                <p>${activity.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                itineraryHTML += `</div>`;
+            });
+            
+            itineraryHTML += `
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 10px; margin-top: 20px;">
+                    <h4 style="color: var(--secondary); margin-bottom: 10px;">AI Travel Tips</h4>
+                    <p>Based on your interests in <strong>${interests}</strong>, I've included specialized activities. Consider purchasing a city pass for discounts on attractions. The best photo spots are marked on the map.</p>
+                </div>
+            `;
+            
+            itineraryContainer.innerHTML = itineraryHTML;
+        }
+        
+        // Flight search simulation
+        document.getElementById('search-flights').addEventListener('click', function() {
+            const from = document.getElementById('from').value;
+            const to = document.getElementById('to').value;
+            const flightResults = document.getElementById('flight-results');
+            
+            // Show loading
+            flightResults.innerHTML = '<div class="loader"><div class="spinner"></div><p>Searching for flights...</p></div>';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                const flights = [
+                    { airline: "Air France", time: "8:30 AM - 9:45 PM", stops: "Non-stop", price: "$845"},
+                    { airline: "Delta Airlines", time: "11:15 AM - 12:30 AM", stops: "Non-stop", price: "$920"},
+                    { airline: "American Airlines", time: "2:00 PM - 3:15 AM", stops: "1 stop (LHR)", price: "$760"},
+                    { airline: "United Airlines", time: "6:45 PM - 8:00 AM", stops: "Non-stop", price: "$890"}
+                ];
+                
+                let flightsHTML = `<h4 style="margin-bottom: 15px;">Flights from ${from} to ${to}</h4>`;
+                
+                flights.forEach(flight => {
+                    flightsHTML += `
+                        <div class="result-card">
+                            <div>
+                                <strong>${flight.airline}</strong>
+                                <div style="font-size: 14px; color: var(--gray); margin-top: 5px;">
+                                    <span>${flight.time}</span> • <span>${flight.stops}</span>
+                                </div>
+                            </div>
+                            <div class="result-price">${flight.price}</div>
+                        </div>
+                    `;
+                });
+                
+                flightResults.innerHTML = flightsHTML;
+            }, 1200);
+        });
+        
+        // Hotel search simulation
+        document.getElementById('search-hotels').addEventListener('click', function() {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const hotelResults = document.getElementById('hotel-results');
+            
+            // Show loading
+            hotelResults.innerHTML = '<div class="loader"><div class="spinner"></div><p>Searching for hotels...</p></div>';
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                const hotels = [
+                    { name: "Le Grand Hotel", rating: "★★★★★", location: "City Center", price: "$320/night"},
+                    { name: "Champs-Élysées Suites", rating: "★★★★☆", location: "Near Eiffel Tower", price: "$275/night"},
+                    { name: "Montmartre Boutique Hotel", rating: "★★★★☆", location: "Arts District", price: "$210/night"},
+                    { name: "Seine View Inn", rating: "★★★☆☆", location: "Riverside", price: "$180/night"}
+                ];
+                
+                let hotelsHTML = `<h4 style="margin-bottom: 15px;">Hotels for ${checkin} to ${checkout}</h4>`;
+                
+                hotels.forEach(hotel => {
+                    hotelsHTML += `
+                        <div class="result-card">
+                            <div>
+                                <strong>${hotel.name}</strong>
+                                <div style="font-size: 14px; color: var(--gray); margin-top: 5px;">
+                                    <span>${hotel.rating}</span> • <span>${hotel.location}</span>
+                                </div>
+                            </div>
+                            <div class="result-price">${hotel.price}</div>
+                        </div>
+                    `;
+                });
+                
+                hotelResults.innerHTML = hotelsHTML;
+            }, 1200);
+        });
+        
+        // Offline mode toggle
+        const offlineToggle = document.getElementById('offline-toggle');
+        const offlineBadge = document.querySelector('.offline-badge');
+        
+        offlineToggle.addEventListener('change', function() {
+            if (this.checked) {
+                offlineBadge.innerHTML = '<i class="fas fa-wifi-slash"></i> <span>Offline Mode</span>';
+                offlineBadge.style.background = 'var(--danger)';
+                
+                // Show offline notification
+                alert("Offline mode enabled! Your travel plans are now available without an internet connection. This simulates PWA capabilities.");
+            } else {
+                offlineBadge.innerHTML = '<i class="fas fa-wifi"></i> <span>Online Mode</span>';
+                offlineBadge.style.background = 'var(--accent)';
+            }
+        });
+        
+        // Share buttons functionality
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const platform = this.querySelector('i').className.split(' ')[1];
+                
+                let message = "Check out my travel plan created with the Travel Planning AI Assistant!";
+                
+                if (platform.includes('whatsapp')) {
+                    alert("Sharing via WhatsApp (simulated)");
+                } else if (platform.includes('envelope')) {
+                    alert("Email share dialog would open (simulated)");
+                } else if (platform.includes('file-pdf')) {
+                    alert("Generating PDF of your itinerary (simulated)");
+                } else if (platform.includes('print')) {
+                    window.print();
+                }
+            });
+        });
+        
+        // Initialize with a sample itinerary
+        window.addEventListener('DOMContentLoaded', () => {
+            generateItinerary("Paris, France", "3", "2", "Culture, History, Fine Dining, Architecture");
+            
+            // Set future dates for hotel search
+            const today = new Date();
+            const nextWeek = new Date(today);
+            nextWeek.setDate(today.getDate() + 7);
+            
+            const twoWeeks = new Date(today);
+            twoWeeks.setDate(today.getDate() + 14);
+            
+            document.getElementById('checkin').valueAsDate = nextWeek;
+            document.getElementById('checkout').valueAsDate = twoWeeks;
+        });
+    </script>
+</body>
+</html>

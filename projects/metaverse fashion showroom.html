@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metaverse Fashion Showroom | Virtual Runway</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        
+        #metaverse-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .metaverse-ui {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+        
+        .ui-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .ui-btn {
+            padding: 10px 20px;
+            background: #8a2be2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .ui-btn:hover {
+            background: #9b4de6;
+            transform: translateY(-2px);
+        }
+        
+        .avatar-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .room-info {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="metaverse-canvas"></canvas>
+    
+    <div class="metaverse-ui">
+        <div class="room-info">
+            <h2>🎭 Metaverse Fashion Week</h2>
+            <p>Virtual attendees: 1,234</p>
+            <p>Current show: Digital Couture 2025</p>
+            <p>Press SPACE to jump, WASD to move</p>
+        </div>
+        
+        <div class="avatar-selector">
+            <h3>👤 Choose Avatar</h3>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button class="ui-btn" onclick="changeAvatar('model1')">Model 1</button>
+                <button class="ui-btn" onclick="changeAvatar('model2')">Model 2</button>
+                <button class="ui-btn" onclick="changeAvatar('custom')">Custom</button>
+            </div>
+        </div>
+        
+        <div class="ui-controls">
+            <button class="ui-btn" onclick="changeOutfit('outfit1')">👗 Outfit 1</button>
+            <button class="ui-btn" onclick="changeOutfit('outfit2')">🕶️ Outfit 2</button>
+            <button class="ui-btn" onclick="changeOutfit('outfit3')">👠 Outfit 3</button>
+            <button class="ui-btn" onclick="takePhoto()">📸 Photo Mode</button>
+            <button class="ui-btn" onclick="startRunway()">🎬 Start Runway</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Metaverse Fashion Showroom
+        const canvas = document.getElementById('metaverse-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        
+        // Create virtual fashion showroom
+        createShowroom();
+        
+        // Create avatar
+        let avatar;
+        createAvatar();
+        
+        // Add lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+        directionalLight.position.set(10, 10, 10);
+        directionalLight.castShadow = true;
+        scene.add(directionalLight);
+        
+        const spotLight = new THREE.SpotLight(0x8a2be2, 2, 20, Math.PI / 4, 0.5, 1);
+        spotLight.position.set(0, 10, 0);
+        spotLight.castShadow = true;
+        scene.add(spotLight);
+        
+        camera.position.set(0, 5, 10);
+        
+        // Create runway
+        function createShowroom() {
+            // Floor
+            const floorGeometry = new THREE.PlaneGeometry(30, 50);
+            const floorMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x222222,
+                metalness: 0.3,
+                roughness: 0.8
+            });
+            const floor = new THREE.Mesh(floorGeometry, floorMaterial);
+            floor.rotation.x = -Math.PI / 2;
+            floor.receiveShadow = true;
+            scene.add(floor);
+            
+            // Runway with lights
+            const runwayGeometry = new THREE.BoxGeometry(4, 0.1, 40);
+            const runwayMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x000000,
+                emissive: 0x111111,
+                metalness: 0.9
+            });
+            const runway = new THREE.Mesh(runwayGeometry, runwayMaterial);
+            runway.position.y = 0.05;
+            runway.receiveShadow = true;
+            scene.add(runway);
+            
+            // Runway lights
+            for(let i = -20; i <= 20; i += 2) {
+                const lightGeometry = new THREE.BoxGeometry(0.3, 0.3, 0.3);
+                const lightMaterial = new THREE.MeshBasicMaterial({ 
+                    color: 0x8a2be2,
+                    emissive: 0x8a2be2,
+                    emissiveIntensity: 2
+                });
+                const light = new THREE.Mesh(lightGeometry, lightMaterial);
+                light.position.set(0, 0.2, i);
+                scene.add(light);
+            }
+            
+            // Audience seating
+            for(let x = -10; x <= 10; x += 5) {
+                if(x === 0) continue; // Skip center for runway
+                for(let z = -15; z <= 15; z += 3) {
+                    const seatGeometry = new THREE.BoxGeometry(2, 0.5, 1);
+                    const seatMaterial = new THREE.MeshStandardMaterial({ color: 0x333333 });
+                    const seat = new THREE.Mesh(seatGeometry, seatMaterial);
+                    seat.position.set(x, 0.25, z);
+                    seat.receiveShadow = true;
+                    scene.add(seat);
+                }
+            }
+            
+            // Fashion displays
+            const displays = [
+                { position: [-8, 2, -5], color: 0xff6b6b },
+                { position: [-8, 2, 0], color: 0x4ecdc4 },
+                { position: [-8, 2, 5], color: 0xffd166 }
+            ];
+            
+            displays.forEach(display => {
+                const geometry = new THREE.BoxGeometry(3, 4, 1);
+                const material = new THREE.MeshStandardMaterial({ 
+                    color: display.color,
+                    metalness: 0.5
+                });
+                const displayCase = new THREE.Mesh(geometry, material);
+                displayCase.position.set(...display.position);
+                displayCase.castShadow = true;
+                scene.add(displayCase);
+            });
+        }
+        
+        // Create player avatar
+        function createAvatar() {
+            const group = new THREE.Group();
+            
+            // Body
+            const bodyGeometry = new THREE.BoxGeometry(0.8, 2, 0.4);
+            const bodyMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff });
+            const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+            group.add(body);
+            
+            // Head
+            const headGeometry = new THREE.SphereGeometry(0.3, 16, 16);
+            const head = new THREE.Mesh(headGeometry, bodyMaterial);
+            head.position.y = 1.5;
+            group.add(head);
+            
+            avatar = group;
+            scene.add(avatar);
+        }
+        
+        // Change avatar outfit
+        function changeOutfit(outfitType) {
+            // Remove previous outfit
+            while(avatar.children.length > 2) {
+                avatar.remove(avatar.children[2]);
+            }
+            
+            // Add new outfit
+            let outfitGeometry, outfitMaterial;
+            
+            switch(outfitType) {
+                case 'outfit1': // Evening gown
+                    outfitGeometry = new THREE.ConeGeometry(0.6, 3, 8);
+                    outfitMaterial = new THREE.MeshStandardMaterial({ 
+                        color: 0xff6b6b,
+                        metalness: 0.3
+                    });
+                    break;
+                    
+                case 'outfit2': // Casual wear
+                    outfitGeometry = new THREE.BoxGeometry(1, 1.5, 0.5);
+                    outfitMaterial = new THREE.MeshStandardMaterial({ 
+                        color: 0x4ecdc4,
+                        roughness: 0.7
+                    });
+                    break;
+                    
+                case 'outfit3': // Business suit
+                    outfitGeometry = new THREE.BoxGeometry(0.9, 2.2, 0.5);
+                    outfitMaterial = new THREE.MeshStandardMaterial({ 
+                        color: 0x2c3e50,
+                        metalness: 0.5
+                    });
+                    break;
+            }
+            
+            const outfit = new THREE.Mesh(outfitGeometry, outfitMaterial);
+            outfit.position.y = -0.2;
+            avatar.add(outfit);
+            
+            // Update UI
+            document.querySelector('.room-info p:nth-child(3)').textContent = 
+                `Current outfit: ${outfitType}`;
+        }
+        
+        // Change avatar
+        function changeAvatar(avatarType) {
+            // Remove current avatar
+            scene.remove(avatar);
+            
+            // Create new avatar
+            createAvatar();
+            
+            // Set camera to follow new avatar
+            camera.position.set(0, 5, 10);
+            camera.lookAt(avatar.position);
+        }
+        
+        // Start runway show
+        function startRunway() {
+            // Add more models to runway
+            for(let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    addRunwayModel(i);
+                }, i * 1000);
+            }
+            
+            // Change lighting for show
+            spotLight.color.setHex(0xff00ff);
+            spotLight.intensity = 5;
+            
+            // Add particle effects
+            addConfetti();
+            
+            // Update UI
+            document.querySelector('.room-info h2').textContent = "🎬 RUNWAY SHOW LIVE";
+        }
+        
+        function addRunwayModel(index) {
+            const modelGroup = new THREE.Group();
+            
+            // Model body
+            const bodyGeometry = new THREE.BoxGeometry(0.6, 2, 0.3);
+            const bodyMaterial = new THREE.MeshStandardMaterial({ 
+                color: Math.random() * 0xffffff 
+            });
+            const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+            modelGroup.add(body);
+            
+            // Position model
+            modelGroup.position.set(0, 1, -20 + index * 2);
+            scene.add(modelGroup);
+            
+            // Animate model down runway
+            const startTime = Date.now();
+            function animateModel() {
+                const elapsed = Date.now() - startTime;
+                const progress = elapsed / 5000; // 5 second walk
+            
+                if (progress < 1) {
+                    modelGroup.position.z = -20 + index * 2 + progress * 40;
+                    requestAnimationFrame(animateModel);
+                } else {
+                    scene.remove(modelGroup);
+                }
+            }
+            
+            animateModel();
+        }
+        
+        function addConfetti() {
+            const confettiCount = 100;
+            const confettiGeometry = new THREE.PlaneGeometry(0.1, 0.1);
+            
+            for(let i = 0; i < confettiCount; i++) {
+                const material = new THREE.MeshBasicMaterial({ 
+                    color: Math.random() * 0xffffff,
+                    side: THREE.DoubleSide
+                });
+                const confetti = new THREE.Mesh(confettiGeometry, material);
+                
+                confetti.position.set(
+                    (Math.random() - 0.5) * 10,
+                    Math.random() * 10,
+                    (Math.random() - 0.5) * 20
+                );
+                
+                confetti.rotation.set(
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI,
+                    0
+                );
+                
+                scene.add(confetti);
+                
+                // Animate confetti falling
+                animateConfetti(confetti);
+            }
+        }
+        
+        function animateConfetti(confetti) {
+            function fall() {
+                confetti.position.y -= 0.1;
+                confetti.rotation.z += 0.1;
+                
+                if(confetti.position.y > -5) {
+                    requestAnimationFrame(fall);
+                } else {
+                    scene.remove(confetti);
+                }
+            }
+            fall();
+        }
+        
+        function takePhoto() {
+            // Capture screenshot
+            renderer.render(scene, camera);
+            const imgData = canvas.toDataURL('image/png');
+            
+            // Create download link
+            const link = document.createElement('a');
+            link.download = 'metaverse-fashion-photo.png';
+            link.href = imgData;
+            link.click();
+            
+            // Show feedback
+            alert('📸 Photo saved!');
+        }
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        // Keyboard controls
+        const keys = {};
+        window.addEventListener('keydown', (e) => {
+            keys[e.key.toLowerCase()] = true;
+        });
+        
+        window.addEventListener('keyup', (e) => {
+            keys[e.key.toLowerCase()] = false;
+        });
+        
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Handle avatar movement
+            if(keys['w']) avatar.position.z -= 0.1;
+            if(keys['s']) avatar.position.z += 0.1;
+            if(keys['a']) avatar.position.x -= 0.1;
+            if(keys['d']) avatar.position.x += 0.1;
+            if(keys[' ']) avatar.position.y += 0.2; // Jump
+            
+            // Keep avatar on runway
+            avatar.position.x = Math.max(-2, Math.min(2, avatar.position.x));
+            avatar.position.y = Math.max(1, Math.min(5, avatar.position.y));
+            
+            // Camera follows avatar
+            camera.position.x = avatar.position.x;
+            camera.position.z = avatar.position.z + 10;
+            camera.lookAt(avatar.position);
+            
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+    </script>
+</body>
+</html>

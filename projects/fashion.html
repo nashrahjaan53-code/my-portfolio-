@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éclat | Luxury Fashion - Interactive 3D</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #f8f8f8;
+            --accent: #c19a6b;
+            --light-text: #888;
+            --dark-text: #333;
+            --border: #e5e5e5;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            color: var(--dark-text);
+            background-color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent);
+        }
+        
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 1px;
+            background-color: var(--accent);
+        }
+        
+        /* 3D Viewer Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-container {
+            width: 90%;
+            max-width: 1000px;
+            height: 80vh;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        #threejsContainer {
+            width: 100%;
+            height: calc(100% - 70px);
+            background: #f5f5f5;
+        }
+        
+        .modal-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .modal-controls button {
+            padding: 10px 20px;
+            background: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-links a {
+            margin-left: 20px;
+            transition: var(--transition);
+            font-size: 11px;
+        }
+        
+        .top-links a:hover {
+            color: var(--accent);
+        }
+        
+        .top-links i {
+            margin-right: 5px;
+        }
+        
+        /* Header */
+        header {
+            padding: 25px 0;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 32px;
+            letter-spacing: 5px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        .search-bar {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            font-size: 12px;
+            outline: none;
+        }
+        
+        .search-bar button {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 40px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--light-text);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .user-actions a {
+            font-size: 16px;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .user-actions a:hover {
+            color: var(--accent);
+        }
+        
+        .user-actions .cart span {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+        
+        /* Navigation */
+        nav {
+            padding: 15px 0;
+        }
+        
+        .main-menu {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .main-menu > li {
+            position: relative;
+        }
+        
+        .main-menu > li > a {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .main-menu > li > a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #hero3dCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+            padding-left: 10%;
+            color: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 40px;
+        }
+        
+        .hero-content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+        
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        /* Category Tiles */
+        .category-tiles {
+            padding: 80px 0;
+        }
+        
+        .category-tiles .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .tile {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 5px;
+        }
+        
+        .tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .tile:hover img {
+            transform: scale(1.05);
+        }
+        
+        .tile-content {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            color: white;
+        }
+        
+        .tile-content h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+        
+        /* Featured Products */
+        .featured-products {
+            padding: 80px 0;
+            background-color: var(--secondary);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: white;
+            position: relative;
+            transition: var(--transition);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+        
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            opacity: 0.9;
+        }
+        
+        .product-actions {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+        
+        .product-actions button {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .product-actions button:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .product-details {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .product-title {
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .product-price {
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .current-price {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .original-price {
+            font-size: 12px;
+            color: var(--light-text);
+            text-decoration: line-through;
+            margin-left: 5px;
+        }
+        
+        .product-colors {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .color-option {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        
+        .color-option.active {
+            border-color: var(--dark-text);
+        }
+        
+        .black { background-color: #1a1a1a; }
+        .camel { background-color: #c19a6b; }
+        .tan { background-color: #d2b48c; }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--accent);
+        }
+        
+        /* Seasonal Promotion */
+        .seasonal-promo {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        
+        .promo-content {
+            max-width: 500px;
+            padding-left: 10%;
+        }
+        
+        .promo-content h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+        
+        .promo-content p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 60px 0;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+        
+        .newsletter p {
+            font-size: 14px;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .newsletter form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .newsletter button {
+            padding: 15px 30px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            padding: 60px 0 0;
+        }
+        
+        .footer-columns {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-column h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            font-size: 13px;
+            color: var(--light-text);
+            transition: var(--transition);
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-column ul li i {
+            margin-right: 10px;
+            width: 15px;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding: 30px 0;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-methods i {
+            font-size: 24px;
+            color: var(--light-text);
+        }
+        
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        .legal-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .legal-links a {
+            font-size: 12px;
+            color: var(--light-text);
+            transition: var(--transition);
+        }
+        
+        .legal-links a:hover {
+            color: var(--accent);
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .product-grid,
+            .category-tiles .container,
+            .footer-columns {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-content h2 {
+                font-size: 32px;
+            }
+            
+            .main-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .product-grid,
+            .category-tiles .container,
+            .footer-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Modal -->
+    <div class="modal-overlay" id="modal3d">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>3D Product Viewer</h3>
+                <button class="close-modal" id="closeModal">×</button>
+            </div>
+            <div id="threejsContainer"></div>
+            <div class="modal-controls">
+                <button id="rotateBtn"><i class="fas fa-sync-alt"></i> Rotate</button>
+                <button id="zoomInBtn"><i class="fas fa-search-plus"></i> Zoom In</button>
+                <button id="zoomOutBtn"><i class="fas fa-search-minus"></i> Zoom Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span>Free shipping on orders over $1200</span>
+            <div class="top-links">
+                <a href="#"><i class="fas fa-phone"></i> +1 (600) 123-4567</a>
+                <a href="#"><i class="fas fa-map-marker-alt"></i> Store Locator</a>
+                <a href="#" id="accountLink"><i class="fas fa-user"></i> Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1 id="homeLink">Éclat</h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search our collection...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="user-actions">
+                <a href="#" id="wishlist"><i class="far fa-heart"></i></a>
+                <a href="#" class="cart"><i class="fas fa-shopping-bag"></i> <span id="cartCount">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="main-menu">
+                <li><a href="#" class="scroll-to" data-target="hero">Home</a></li>
+                <li><a href="#" class="scroll-to" data-target="featured-products">Collection</a></li>
+                <li><a href="#" class="scroll-to" data-target="seasonal-promo">Private Client</a></li>
+                <li><a href="#" id="show3dDemo">3D Experience</a></li>
+                <li><a href="#" class="scroll-to" data-target="about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero with 3D -->
+    <section class="hero" id="hero">
+        <canvas id="hero3dCanvas"></canvas>
+        <div class="hero-content">
+            <h2>Spring Collection 2025</h2>
+            <p>Experience luxury fashion in immersive 3D. Rotate, zoom, and explore our latest designs.</p>
+            <button class="btn" id="view3dBtn">Explore in 3D</button>
+        </div>
+    </section>
+
+    <!-- Category Tiles -->
+    <section class="category-tiles">
+        <div class="container">
+            <h2 class="section-title">Collections</h2>
+            <div class="tile">
+                <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Women's Collection">
+                <div class="tile-content">
+                    <h3>Women's</h3>
+                    <button class="btn view-3d-btn" data-product="dress">View in 3D</button>
+                </div>
+            </div>
+            <div class="tile">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=736&q=80" alt="Men's Collection">
+                <div class="tile-content">
+                    <h3>Men's</h3>
+                    <button class="btn view-3d-btn" data-product="suit">View in 3D</button>
+                </div>
+            </div>
+            <div class="tile">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Fine Jewelry">
+                <div class="tile-content">
+                    <h3>Fine Jewelry</h3>
+                    <button class="btn view-3d-btn" data-product="watch">View in 3D</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products" id="featured-products">
+        <div class="container">
+            <h2 class="section-title">Signature Pieces</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-badge">3D View</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1760&q=80" alt="Cashmere Coat">
+                        <div class="product-actions">
+                            <button class="quick-view" data-product="coat"><i class="far fa-eye"></i></button>
+                            <button class="add-to-wishlist"><i class="far fa-heart"></i></button>
+                            <button class="view-3d-btn" data-product="coat"><i class="fas fa-cube"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">Italian Cashmere Coat</h3>
+                        <div class="product-price">
+                            <span class="current-price">$2,450</span>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-option black active"></span>
+                            <span class="color-option camel"></span>
+                        </div>
+                        <button class="add-to-cart" data-product="Italian Cashmere Coat">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-badge">New</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80" alt="Silk Dress">
+                        <div class="product-actions">
+                            <button class="quick-view" data-product="dress"><i class="far fa-eye"></i></button>
+                            <button class="add-to-wishlist"><i class="far fa-heart"></i></button>
+                            <button class="view-3d-btn" data-product="dress"><i class="fas fa-cube"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">Handmade Silk Evening Dress</h3>
+                        <div class="product-price">
+                            <span class="current-price">$1,850</span>
+                        </div>
+                        <button class="add-to-cart" data-product="Handmade Silk Evening Dress">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-badge">3D View</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?ixlib=rb-4.0.3&auto=format&fit=crop&w=738&q=80" alt="Leather Bag">
+                        <div class="product-actions">
+                            <button class="quick-view" data-product="bag"><i class="far fa-eye"></i></button>
+                            <button class="add-to-wishlist"><i class="far fa-heart"></i></button>
+                            <button class="view-3d-btn" data-product="bag"><i class="fas fa-cube"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">Signature Leather Tote</h3>
+                        <div class="product-price">
+                            <span class="current-price">$1,250</span>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-option tan active"></span>
+                            <span class="color-option black"></span>
+                        </div>
+                        <button class="add-to-cart" data-product="Signature Leather Tote">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-badge">Limited</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?ixlib=rb-4.0.3&auto=format&fit=crop&w=1480&q=80" alt="Swiss Watch">
+                        <div class="product-actions">
+                            <button class="quick-view" data-product="watch"><i class="far fa-eye"></i></button>
+                            <button class="add-to-wishlist"><i class="far fa-heart"></i></button>
+                            <button class="view-3d-btn" data-product="watch"><i class="fas fa-cube"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">Swiss Automatic Watch</h3>
+                        <div class="product-price">
+                            <span class="current-price">$5,200</span>
+                        </div>
+                        <button class="add-to-cart" data-product="Swiss Automatic Watch">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seasonal Promotion -->
+    <section class="seasonal-promo" id="seasonal-promo">
+        <div class="promo-content">
+            <h2>Private Client Experience</h2>
+            <p>Book a virtual 3D appointment with our personal shoppers</p>
+            <button class="btn" id="bookAppointment">Book 3D Appointment</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="featured-products" id="about">
+        <div class="container">
+            <h2 class="section-title">Our Heritage</h2>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 50px;">
+                <p style="font-size: 18px; line-height: 1.6;">Éclat brings luxury fashion into the digital age with immersive 3D experiences. Our WebGL-powered platform allows you to explore every detail of our craftsmanship from the comfort of your home.</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card" style="text-align: center; padding: 40px 20px;">
+                    <i class="fas fa-cube" style="font-size: 48px; color: var(--accent); margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 15px;">3D Experience</h3>
+                    <p style="color: var(--light-text);">Rotate, zoom, and explore products in high-resolution 3D</p>
+                </div>
+                <div class="product-card" style="text-align: center; padding: 40px 20px;">
+                    <i class="fas fa-vr-cardboard" style="font-size: 48px; color: var(--accent); margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 15px;">Virtual Try-On</h3>
+                    <p style="color: var(--light-text);">Experience products in augmented reality</p>
+                </div>
+                <div class="product-card" style="text-align: center; padding: 40px 20px;">
+                    <i class="fas fa-arrows-alt" style="font-size: 48px; color: var(--accent); margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 15px;">Interactive</h3>
+                    <p style="color: var(--light-text);">Full control over viewing angles and details</p>
+                </div>
+                <div class="product-card" style="text-align: center; padding: 40px 20px;">
+                    <i class="fas fa-mobile-alt" style="font-size: 48px; color: var(--accent); margin-bottom: 20px;"></i>
+                    <h3 style="margin-bottom: 15px;">Responsive</h3>
+                    <p style="color: var(--light-text);">Works seamlessly on all devices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Join Our World</h2>
+            <p>Subscribe for exclusive 3D previews and private events</p>
+            <form id="newsletterForm">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h4>3D Experience</h4>
+                    <ul>
+                        <li><a href="#" id="demo3d">View 3D Demo</a></li>
+                        <li><a href="#">Virtual Store</a></li>
+                        <li><a href="#">AR Try-On</a></li>
+                        <li><a href="#">Product Customization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Personal Shopping</a></li>
+                        <li><a href="#">Alterations</a></li>
+                        <li><a href="#">VIP Services</a></li>
+                        <li><a href="#">Gift Wrapping</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 5th Avenue, NY</li>
+                        <li><i class="fas fa-phone"></i> +1 (600) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> concierge@eclat.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Technology</h4>
+                    <ul>
+                        <li><a href="#">Three.js Powered</a></li>
+                        <li><a href="#">WebGL Experience</a></li>
+                        <li><a href="#">Real-time 3D</a></li>
+                        <li><a href="#">Mobile Optimized</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="payment-methods">
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2025 Éclat. Interactive 3D Luxury Fashion.</p>
+                    <div class="legal-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">3D Experience</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        // ============== 3D HERO BACKGROUND ==============
+        let heroScene, heroCamera, heroRenderer, heroParticles;
+        
+        function initHero3D() {
+            const canvas = document.getElementById('hero3dCanvas');
+            
+            // Create scene
+            heroScene = new THREE.Scene();
+            heroScene.background = new THREE.Color(0x000000);
+            
+            // Create camera
+            heroCamera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+            heroCamera.position.z = 5;
+            
+            // Create renderer
+            heroRenderer = new THREE.WebGLRenderer({ 
+                canvas: canvas,
+                alpha: true,
+                antialias: true 
+            });
+            heroRenderer.setSize(canvas.clientWidth, canvas.clientHeight);
+            heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            
+            // Add lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            heroScene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xc19a6b, 1);
+            directionalLight.position.set(5, 5, 5);
+            heroScene.add(directionalLight);
+            
+            // Create floating particles (luxury effect)
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particleCount = 1000;
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+            
+            for(let i = 0; i < particleCount * 3; i += 3) {
+                // Positions
+                positions[i] = (Math.random() - 0.5) * 50;
+                positions[i + 1] = (Math.random() - 0.5) * 30;
+                positions[i + 2] = (Math.random() - 0.5) * 50;
+                
+                // Colors (gold and white theme)
+                colors[i] = Math.random() > 0.7 ? 0.9 : 1; // R
+                colors[i + 1] = Math.random() > 0.7 ? 0.8 : 1; // G
+                colors[i + 2] = 0.6; // B (gold tint)
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.1,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            heroParticles = new THREE.Points(particlesGeometry, particlesMaterial);
+            heroScene.add(heroParticles);
+            
+            // Create floating luxury items
+            createLuxuryItems();
+            
+            // Handle window resize
+            window.addEventListener('resize', onHeroResize);
+            
+            // Start animation
+            animateHero();
+        }
+        
+        function createLuxuryItems() {
+            // Create a floating diamond ring
+            const ringGeometry = new THREE.TorusGeometry(0.5, 0.1, 16, 100);
+            const ringMaterial = new THREE.MeshStandardMaterial({
+                color: 0xc19a6b,
+                metalness: 0.9,
+                roughness: 0.1
+            });
+            const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+            ring.position.set(-3, 1, 0);
+            heroScene.add(ring);
+            
+            // Create a floating necklace
+            const necklaceGeometry = new THREE.TorusKnotGeometry(0.3, 0.05, 100, 16);
+            const necklaceMaterial = new THREE.MeshStandardMaterial({
+                color: 0xffffff,
+                metalness: 0.8,
+                roughness: 0.2
+            });
+            const necklace = new THREE.Mesh(necklaceGeometry, necklaceMaterial);
+            necklace.position.set(3, -1, 0);
+            heroScene.add(necklace);
+            
+            // Create floating watch
+            const watchGeometry = new THREE.CylinderGeometry(0.4, 0.4, 0.1, 32);
+            const watchMaterial = new THREE.MeshStandardMaterial({
+                color: 0x1a1a1a,
+                metalness: 0.7,
+                roughness: 0.3
+            });
+            const watch = new THREE.Mesh(watchGeometry, watchMaterial);
+            watch.position.set(0, 2, -2);
+            heroScene.add(watch);
+        }
+        
+        function animateHero() {
+            requestAnimationFrame(animateHero);
+            
+            // Rotate particles
+            if (heroParticles) {
+                heroParticles.rotation.y += 0.001;
+                heroParticles.rotation.x += 0.0005;
+            }
+            
+            // Rotate luxury items
+            heroScene.children.forEach(child => {
+                if (child.type === 'Mesh') {
+                    child.rotation.y += 0.005;
+                    child.rotation.x += 0.002;
+                }
+            });
+            
+            // Render scene
+            heroRenderer.render(heroScene, heroCamera);
+        }
+        
+        function onHeroResize() {
+            const canvas = document.getElementById('hero3dCanvas');
+            heroCamera.aspect = canvas.clientWidth / canvas.clientHeight;
+            heroCamera.updateProjectionMatrix();
+            heroRenderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        }
+        
+        // ============== 3D PRODUCT VIEWER ==============
+        let productScene, productCamera, productRenderer, productModel;
+        let isRotating = false;
+        
+        function initProductViewer() {
+            const container = document.getElementById('threejsContainer');
+            
+            // Create scene
+            productScene = new THREE.Scene();
+            productScene.background = new THREE.Color(0xf5f5f5);
+            
+            // Create camera
+            productCamera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+            productCamera.position.set(0, 1, 5);
+            
+            // Create renderer
+            productRenderer = new THREE.WebGLRenderer({ 
+                antialias: true,
+                alpha: true 
+            });
+            productRenderer.setSize(container.clientWidth, container.clientHeight);
+            productRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(productRenderer.domElement);
+            
+            // Add lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            productScene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(5, 5, 5);
+            directionalLight.castShadow = true;
+            productScene.add(directionalLight);
+            
+            const fillLight = new THREE.DirectionalLight(0xffffff, 0.5);
+            fillLight.position.set(-5, 3, -5);
+            productScene.add(fillLight);
+            
+            // Load initial model
+            loadProductModel('coat');
+            
+            // Handle window resize
+            window.addEventListener('resize', onProductViewerResize);
+            
+            // Start animation
+            animateProductViewer();
+        }
+        
+        function loadProductModel(modelType) {
+            // Clear previous model
+            if (productModel) {
+                productScene.remove(productModel);
+            }
+            
+            // Create new model based on type
+            let geometry, material;
+            
+            switch(modelType) {
+                case 'coat':
+                    geometry = new THREE.BoxGeometry(2, 3, 0.5);
+                    material = new THREE.MeshStandardMaterial({
+                        color: 0x1a1a1a,
+                        metalness: 0.3,
+                        roughness: 0.4
+                    });
+                    break;
+                case 'dress':
+                    geometry = new THREE.ConeGeometry(1, 3, 8);
+                    material = new THREE.MeshStandardMaterial({
+                        color: 0xffffff,
+                        metalness: 0.1,
+                        roughness: 0.6
+                    });
+                    break;
+                case 'bag':
+                    geometry = new THREE.BoxGeometry(1.5, 1, 0.5);
+                    material = new THREE.MeshStandardMaterial({
+                        color: 0xd2b48c,
+                        metalness: 0.2,
+                        roughness: 0.5
+                    });
+                    break;
+                case 'watch':
+                    geometry = new THREE.CylinderGeometry(0.5, 0.5, 0.2, 32);
+                    material = new THREE.MeshStandardMaterial({
+                        color: 0x1a1a1a,
+                        metalness: 0.8,
+                        roughness: 0.2
+                    });
+                    break;
+                default:
+                    geometry = new THREE.BoxGeometry(1, 1, 1);
+                    material = new THREE.MeshStandardMaterial({ color: 0xcccccc });
+            }
+            
+            productModel = new THREE.Mesh(geometry, material);
+            productScene.add(productModel);
+            
+            // Add some details
+            addModelDetails(modelType);
+        }
+        
+        function addModelDetails(modelType) {
+            if (modelType === 'coat') {
+                // Add buttons
+                const buttonGeometry = new THREE.SphereGeometry(0.05, 16, 16);
+                const buttonMaterial = new THREE.MeshStandardMaterial({
+                    color: 0xc19a6b,
+                    metalness: 0.9,
+                    roughness: 0.1
+                });
+                
+                for(let i = 0; i < 3; i++) {
+                    const button = new THREE.Mesh(buttonGeometry, buttonMaterial);
+                    button.position.set(0, 0.5 - i * 0.8, 0.26);
+                    productModel.add(button);
+                }
+            }
+            
+            if (modelType === 'watch') {
+                // Add watch face
+                const faceGeometry = new THREE.CylinderGeometry(0.45, 0.45, 0.21, 32);
+                const faceMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x000000,
+                    metalness: 0.1,
+                    roughness: 0.8
+                });
+                const face = new THREE.Mesh(faceGeometry, faceMaterial);
+                productModel.add(face);
+            }
+        }
+        
+        function animateProductViewer() {
+            requestAnimationFrame(animateProductViewer);
+            
+            // Auto rotate if enabled
+            if (isRotating && productModel) {
+                productModel.rotation.y += 0.01;
+            }
+            
+            // Render scene
+            productRenderer.render(productScene, productCamera);
+        }
+        
+        function onProductViewerResize() {
+            const container = document.getElementById('threejsContainer');
+            productCamera.aspect = container.clientWidth / container.clientHeight;
+            productCamera.updateProjectionMatrix();
+            productRenderer.setSize(container.clientWidth, container.clientHeight);
+        }
+        
+        // ============== UI INTERACTIONS ==============
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize 3D systems
+            initHero3D();
+            initProductViewer();
+            
+            // Show toast notification
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Cart functionality
+            let cartCount = 0;
+            const cartCountElement = document.getElementById('cartCount');
+            
+            function updateCartCount() {
+                cartCountElement.textContent = cartCount;
+            }
+            
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    cartCount++;
+                    updateCartCount();
+                    showToast(`${this.getAttribute('data-product')} added to cart`);
+                });
+            });
+            
+            // 3D Modal controls
+            const modal = document.getElementById('modal3d');
+            const closeModalBtn = document.getElementById('closeModal');
+            const show3dDemoBtn = document.getElementById('show3dDemo');
+            const view3dBtn = document.getElementById('view3dBtn');
+            const demo3dBtn = document.getElementById('demo3d');
+            const rotateBtn = document.getElementById('rotateBtn');
+            const zoomInBtn = document.getElementById('zoomInBtn');
+            const zoomOutBtn = document.getElementById('zoomOutBtn');
+            
+            // Open modal
+            [show3dDemoBtn, view3dBtn, demo3dDemoBtn].forEach(btn => {
+                if (btn) {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        modal.classList.add('active');
+                        showToast('Loading 3D experience...');
+                    });
+                }
+            });
+            
+            // 3D view buttons
+            document.querySelectorAll('.view-3d-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productType = this.getAttribute('data-product');
+                    modal.classList.add('active');
+                    loadProductModel(productType);
+                    showToast(`Loading ${productType} in 3D...`);
+                });
+            });
+            
+            // Close modal
+            closeModalBtn.addEventListener('click', function() {
+                modal.classList.remove('active');
+            });
+            
+            // Modal controls
+            rotateBtn.addEventListener('click', function() {
+                isRotating = !isRotating;
+                this.innerHTML = isRotating ? 
+                    '<i class="fas fa-pause"></i> Pause' : 
+                    '<i class="fas fa-sync-alt"></i> Rotate';
+            });
+            
+            zoomInBtn.addEventListener('click', function() {
+                productCamera.position.z = Math.max(2, productCamera.position.z - 0.5);
+            });
+            
+            zoomOutBtn.addEventListener('click', function() {
+                productCamera.position.z = Math.min(10, productCamera.position.z + 0.5);
+            });
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+            
+            // Wishlist
+            const wishlistButton = document.getElementById('wishlist');
+            let isWishlistActive = false;
+            
+            wishlistButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                isWishlistActive = !isWishlistActive;
+                
+                if (isWishlistActive) {
+                    this.innerHTML = '<i class="fas fa-heart"></i>';
+                    showToast('Added to wishlist');
+                } else {
+                    this.innerHTML = '<i class="far fa-heart"></i>';
+                    showToast('Removed from wishlist');
+                }
+            });
+            
+            // Color options
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.closest('.product-colors');
+                    parent.querySelectorAll('.color-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            
+            // Newsletter form
+            document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showToast('Thank you for subscribing!');
+                this.reset();
+            });
+            
+            // Search functionality
+            document.querySelector('.search-bar button').addEventListener('click', function() {
+                const searchInput = document.querySelector('.search-bar input');
+                if (searchInput.value.trim() !== '') {
+                    showToast(`Searching for: ${searchInput.value}`);
+                    searchInput.value = '';
+                }
+            });
+            
+            // Appointment booking
+            document.getElementById('bookAppointment').addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('Booking 3D virtual appointment...');
+            });
+            
+            // Smooth scrolling
+            document.querySelectorAll('.scroll-to').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('data-target');
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Account link
+            document.getElementById('accountLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('Account login feature coming soon');
+            });
+        });
+    </script>
+</body>
+</html>

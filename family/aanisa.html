@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aanisa • 22 wishes ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <!-- Three.js and fonts -->
+  <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: #ffe4e9;
+      color: #3d2b2a;
+      overflow: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ----- NAVIGATION (mobile friendly wrap) ----- */
+    nav {
+      position: fixed;
+      top: 10px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      z-index: 20;
+      flex-wrap: wrap;
+      padding: 0 8px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 240, 240, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 200, 210, 0.9);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 40px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 140, 170, 0.25);
+      color: #5e3532;
+      transition: 0.2s ease;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-btn:hover {
+      background: #ffb0c0;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    /* ----- PAGES (scrollable if needed) ----- */
+    .page {
+      position: absolute;
+      inset: 0;
+      padding: 80px 16px 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow-y: auto;
+      opacity: 0;
+    }
+
+    .page.active {
+      display: flex;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* content card - perfectly readable on mobile */
+    .content {
+      max-width: 500px;
+      width: 100%;
+      background: rgba(255, 248, 245, 0.5);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 28px 20px;
+      border-radius: 48px 48px 36px 36px;
+      border: 1.5px solid rgba(255, 220, 230, 0.8);
+      box-shadow: 0 20px 40px rgba(255, 150, 180, 0.25);
+      margin: 10px auto;
+    }
+
+    h1, h2 {
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      font-weight: 700;
+      color: #602c28;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      text-shadow: 2px 2px 0 #ffe2ec, 4px 4px 0 rgba(255, 170, 190, 0.3);
+    }
+
+    p {
+      font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+      line-height: 1.6;
+      font-weight: 500;
+      color: #402b28;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+
+    /* simple fade-in for text lines (no jumbling) */
+    .fade-line {
+      opacity: 0;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* buttons - tappable */
+    .btn {
+      background: #ff9eb5;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+      margin: 12px 6px 4px;
+      cursor: pointer;
+      box-shadow: 0 8px 16px -6px #ff7f9f;
+      transition: 0.2s ease;
+      border: 1px solid rgba(255,255,250,0.7);
+      display: inline-block;
+      min-width: 160px;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+      background: #ff7a9e;
+    }
+
+    /* floating emoji animation */
+    .float-emoji {
+      position: fixed;
+      pointer-events: none;
+      font-size: 2rem;
+      z-index: 9999;
+      filter: drop-shadow(0 8px 12px rgba(255, 100, 150, 0.4));
+      animation: floatUp 3.5s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-300px) rotate(20deg); opacity: 0; }
+    }
+
+    /* confetti */
+    .confetti {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: #ffb3c6;
+      border-radius: 50%;
+      z-index: 9998;
+      animation: confettiFall 2s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(400px) rotate(360deg); }
+    }
+
+    /* letter display */
+    #letterDisplay {
+      font-size: 1.7rem;
+      background: rgba(255,255,255,0.3);
+      padding: 16px;
+      border-radius: 50px;
+      margin: 20px 0;
+      font-weight: 600;
+    }
+
+    /* fun result */
+    #funResult {
+      font-size: 1.5rem;
+      min-height: 70px;
+      font-weight: 600;
+      color: #a1354a;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- NAVIGATION (smaller on mobile) -->
+<nav>
+  <button class="nav-btn" onclick="go('home')">🏠 home</button>
+  <button class="nav-btn" onclick="go('memories')">📸 memories</button>
+  <button class="nav-btn" onclick="go('her')">🌸 her</button>
+  <button class="nav-btn" onclick="go('stars')">⭐ stars</button>
+  <button class="nav-btn" onclick="go('letters')">💌 letters</button>
+  <button class="nav-btn" onclick="go('dreams')">☁️ dreams</button>
+  <button class="nav-btn" onclick="go('fun')">🎈 fun</button>
+  <button class="nav-btn" onclick="go('wish')">🎂 wish</button>
+</nav>
+
+<!-- 8 PAGES - CLEAN TEXT, NO JUMBLING -->
+
+<!-- HOME -->
+<div class="page active" id="home">
+  <div class="content">
+    <h1>✨ Aanisa</h1>
+    <p class="fade-line">this space blooms only for you.</p>
+    <p class="fade-line delay-1">every petal, every glow — all love.</p>
+    <button class="btn fade-line delay-2" onclick="startAdventure()">start the journey 🦋</button>
+  </div>
+</div>
+
+<!-- MEMORIES -->
+<div class="page" id="memories">
+  <div class="content">
+    <h2>📸 next door, forever</h2>
+    <p class="fade-line">from borrowed sugar to secret glances,</p>
+    <p class="fade-line delay-1">you were the constant in my story.</p>
+    <p class="fade-line delay-2">every childhood street has your laugh.</p>
+    <button class="btn fade-line delay-3" onclick="createMemoryGlow()">relive a memory ✨</button>
+  </div>
+</div>
+
+<!-- HER -->
+<div class="page" id="her">
+  <div class="content">
+    <h2>🌼 the way you are</h2>
+    <p class="fade-line">your kindness — a quiet superpower.</p>
+    <p class="fade-line delay-1">your strength — roots of a tree.</p>
+    <p class="fade-line delay-2">your presence — makes the world softer.</p>
+  </div>
+</div>
+
+<!-- STARS -->
+<div class="page" id="stars">
+  <div class="content">
+    <h2>⭐ born under a lucky star</h2>
+    <p class="fade-line">february 22 — pisces with an ocean heart.</p>
+    <p class="fade-line delay-1">dreamy, deep, and made of moonlight.</p>
+    <p class="fade-line delay-2">your soul is made of constellations.</p>
+    <button class="btn fade-line delay-3" onclick="shootStars()">shoot a star for you 🌠</button>
+  </div>
+</div>
+
+<!-- LETTERS -->
+<div class="page" id="letters">
+  <div class="content">
+    <h2>💌 tiny love letters</h2>
+    <div id="letterDisplay" class="fade-line">"you make the world kinder."</div>
+    <button class="btn fade-line delay-1" onclick="newLetter()">another note 📩</button>
+    <button class="btn fade-line delay-2" onclick="floatButterflies()">send butterflies 🦋</button>
+  </div>
+</div>
+
+<!-- DREAMS -->
+<div class="page" id="dreams">
+  <div class="content">
+    <h2>☁️ dream a little</h2>
+    <p class="fade-line">may your 22nd year be filled with:</p>
+    <p class="fade-line delay-1">unexpected magic, quiet sunsets,</p>
+    <p class="fade-line delay-2">and dreams that find you.</p>
+    <p class="fade-line delay-3" style="font-size:1.5rem; font-weight:700;">you are worthy of wonder.</p>
+  </div>
+</div>
+
+<!-- FUN -->
+<div class="page" id="fun">
+  <div class="content">
+    <h2>🎈 quick! pick one</h2>
+    <p class="fade-line">if you were a constellation, you'd be:</p>
+    <button class="btn fade-line delay-1" onclick="funAnswer('orion')">✨ orion (bright)</button>
+    <button class="btn fade-line delay-2" onclick="funAnswer('lyra')">🎵 lyra (melodic)</button>
+    <button class="btn fade-line delay-3" onclick="funAnswer('cassiopeia')">👑 cassiopeia (royal)</button>
+    <div id="funResult"></div>
+  </div>
+</div>
+
+<!-- WISH -->
+<div class="page" id="wish">
+  <div class="content">
+    <h2>🎂 22 wishes</h2>
+    <p class="fade-line">happy birthday beautiful soul.</p>
+    <p class="fade-line delay-1">may your year be sprinkled with joy.</p>
+    <button class="btn fade-line delay-2" onclick="grandCelebration()">ignite the sky 🎇</button>
+  </div>
+</div>
+
+<script>
+  // ----- SIMPLE PAGE NAVIGATION -----
+  window.go = function(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  };
+
+  // ----- INTERACTIVE FUNCTIONS (all create floating emojis) -----
+
+  window.startAdventure = function() {
+    go('memories');
+    for (let i=0; i<12; i++) createEmoji('🦋');
+  };
+
+  window.createMemoryGlow = function() {
+    for (let i=0; i<15; i++) createEmoji('📸');
+    setTimeout(() => alert('💭 the treehouse, the talks, the laughter...'), 200);
+  };
+
+  window.shootStars = function() {
+    for (let i=0; i<24; i++) {
+      setTimeout(() => createEmoji('⭐'), i*60);
+    }
+  };
+
+  // letter messages
+  const letterMessages = [
+    '"you are sunlight."',
+    '"your laugh is medicine."',
+    '"the world glows differently with you."',
+    '"you are enough — always."',
+    '"soft heart, strong soul."',
+    '"you make life softer."'
+  ];
+
+  window.newLetter = function() {
+    const randomMsg = letterMessages[Math.floor(Math.random() * letterMessages.length)];
+    document.getElementById('letterDisplay').innerText = randomMsg;
+    createEmoji('💌');
+  };
+
+  window.floatButterflies = function() {
+    for (let i=0; i<15; i++) createEmoji('🦋');
+  };
+
+  // fun page answers
+  window.funAnswer = function(ans) {
+    let resultText = '';
+    if (ans === 'orion') resultText = '✨ bright & bold — just like you!';
+    else if (ans === 'lyra') resultText = '🎵 melodic soul, full of harmony.';
+    else if (ans === 'cassiopeia') resultText = '👑 majestic and timeless.';
+    document.getElementById('funResult').innerText = resultText;
+    for (let i=0; i<12; i++) createEmoji('🌟');
+  };
+
+  // GRAND CELEBRATION (wish page)
+  window.grandCelebration = function() {
+    // confetti
+    for (let i=0; i<60; i++) {
+      const conf = document.createElement('div');
+      conf.className = 'confetti';
+      conf.style.background = `hsl(${320 + Math.random()*60}, 80%, 70%)`;
+      conf.style.left = Math.random() * 100 + '%';
+      conf.style.top = Math.random() * 60 + '%';
+      conf.style.animationDuration = (1.5 + Math.random()*1.5) + 's';
+      conf.style.width = conf.style.height = (8 + Math.random()*16) + 'px';
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 2500);
+    }
+    // hearts/stars
+    for (let i=0; i<40; i++) {
+      setTimeout(() => {
+        createEmoji(i%3 === 0 ? '✨' : (i%2 ? '💖' : '🎂'));
+      }, i*40);
+    }
+    // banner
+    const banner = document.createElement('div');
+    banner.innerText = '🎉 HAPPY 22nd AANISA 🎉';
+    banner.style.position = 'fixed';
+    banner.style.top = '50%';
+    banner.style.left = '50%';
+    banner.style.transform = 'translate(-50%, -50%)';
+    banner.style.fontSize = 'clamp(1.8rem, 8vw, 3rem)';
+    banner.style.background = 'rgba(255,230,240,0.9)';
+    banner.style.backdropFilter = 'blur(16px)';
+    banner.style.padding = '24px 32px';
+    banner.style.borderRadius = '80px';
+    banner.style.fontWeight = 'bold';
+    banner.style.color = '#b13b4c';
+    banner.style.boxShadow = '0 0 60px #ffb6d1';
+    banner.style.zIndex = 10000;
+    banner.style.textAlign = 'center';
+    banner.style.animation = 'fadeInUp 1s ease-out';
+    document.body.appendChild(banner);
+    setTimeout(() => banner.remove(), 2800);
+  };
+
+  // create floating emoji (mobile friendly)
+  function createEmoji(emoji = '🌸', duration = 3500) {
+    const el = document.createElement('div');
+    el.className = 'float-emoji';
+    el.textContent = emoji;
+    el.style.left = Math.random() * 100 + '%';
+    el.style.top = (70 + Math.random() * 20) + '%';
+    el.style.fontSize = (24 + Math.random() * 30) + 'px';
+    el.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), duration);
+  }
+
+  // click anywhere sends a little heart (but not on buttons)
+  document.addEventListener('click', function(e) {
+    if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+    createEmoji('🌸');
+  });
+
+  document.addEventListener('touchstart', function(e) {
+    if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+    createEmoji('🌸');
+  }, { passive: true });
+
+  // ----- THREE.JS BACKGROUND (floating petals, stars, hearts) -----
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(65, innerWidth/innerHeight, 0.1, 1000);
+  camera.position.set(0, 0.5, 7.5);
+  const renderer = new THREE.WebGLRenderer({ canvas: bg, alpha: true });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const colors = [0xffb7c5, 0xffd1dc, 0xffc0cb, 0xff9eb5, 0xffa5b9, 0xfec8d8];
+  const geos = [
+    new THREE.CircleGeometry(0.12, 6),
+    new THREE.ConeGeometry(0.1, 0.2, 7),
+    new THREE.TorusGeometry(0.08, 0.02, 8, 16),
+    new THREE.OctahedronGeometry(0.09)
+  ];
+
+  for (let i = 0; i < 200; i++) {
+    let geo;
+    if (i % 5 === 0) geo = geos[3];      // star
+    else if (i % 4 === 0) geo = geos[2]; // heart-like
+    else if (i % 3 === 0) geo = geos[1]; // bud
+    else geo = geos[0];                   // petal
+
+    const mat = new THREE.MeshStandardMaterial({
+      color: colors[Math.floor(Math.random() * colors.length)],
+      emissive: 0x331111,
+      emissiveIntensity: 0.15,
+      transparent: true,
+      opacity: 0.7
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(
+      (Math.random() - 0.5) * 16,
+      Math.random() * 10 - 2,
+      (Math.random() - 0.5) * 10 - 5
+    );
+    mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, Math.random()*Math.PI);
+    mesh.scale.set(0.6+Math.random(), 0.6+Math.random(), 0.6+Math.random());
+    mesh.userData = { speedY: 0.002 + Math.random()*0.008, spin: 0.003 + Math.random()*0.01 };
+    group.add(mesh);
+  }
+
+  // soft lights
+  const light1 = new THREE.PointLight(0xffaacc, 1.2, 20);
+  light1.position.set(2, 3, 5);
+  scene.add(light1);
+  const light2 = new THREE.PointLight(0xffddbb, 1, 20);
+  light2.position.set(-2, 2, 5);
+  scene.add(light2);
+  scene.add(new THREE.AmbientLight(0xfff0f0));
+
+  let time = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    time += 0.002;
+
+    // gentle drift
+    camera.position.x = Math.sin(time * 0.4) * 0.8;
+    camera.position.y = 0.5 + Math.cos(time * 0.5) * 0.3;
+    camera.lookAt(0, 1, -2);
+
+    group.children.forEach(obj => {
+      obj.position.y -= obj.userData.speedY;
+      obj.rotation.x += obj.userData.spin * 0.5;
+      obj.rotation.z += obj.userData.spin;
+      if (obj.position.y < -5) {
+        obj.position.y = 8;
+        obj.position.x = (Math.random() - 0.5) * 14;
+      }
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  // optional: generate occasional floating emoji on her page
+  setInterval(() => {
+    if (document.getElementById('her').classList.contains('active')) {
+      createEmoji('💗', 3000);
+    }
+    if (document.getElementById('dreams').classList.contains('active')) {
+      createEmoji('☁️', 3000);
+    }
+  }, 1200);
+</script>
+</body>
+</html>

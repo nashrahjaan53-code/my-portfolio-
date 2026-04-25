@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Concepts Presentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Gorgeous Color Theme with Dark Mode */
+        :root {
+            --python-blue: #3776AB;
+            --python-yellow: #FFD43B;
+            --python-dark: #2B5B84;
+            --python-light: #5A9BD5;
+            --python-accent: #FFE873;
+            --text-dark: #2C3E50;
+            --text-light: #ECF0F1;
+            --bg-light: #F8F9FA;
+            --bg-dark: #1E1E1E;
+            --card-dark: #2D2D2D;
+            --success: #2ECC71;
+            --transition: all 0.3s ease;
+        }
+
+        /* Dark Mode Variables */
+        .dark-mode {
+            --text-dark: #ECF0F1;
+            --text-light: #2C3E50;
+            --bg-light: #1E1E1E;
+            --bg-dark: #F8F9FA;
+            --python-dark: #5A9BD5;
+        }
+
+        /* Perfect Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--python-blue);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            background: var(--python-dark);
+        }
+
+        /* Python Snake Decoration */
+        .python-snake {
+            position: fixed;
+            width: 150px;
+            height: 150px;
+            opacity: 0.1;
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .snake-1 {
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .snake-2 {
+            bottom: 10%;
+            right: 5%;
+            animation: float 8s ease-in-out infinite 2s;
+        }
+
+        .presentation-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--bg-light);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        /* Perfect Slide Structure */
+        .slide {
+            padding: 80px;
+            min-height: 100vh;
+            position: relative;
+            display: none;
+            animation: fadeIn 0.7s ease-out;
+            overflow-y: auto;
+            transition: var(--transition);
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        /* Beautiful Typography */
+        h1, h2, h3 {
+            color: var(--python-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            transition: var(--transition);
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--python-blue), var(--python-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--python-blue), var(--python-yellow));
+            border-radius: 2px;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            border-bottom: 3px solid var(--python-yellow);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* Content Styles */
+        .content-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin: 2rem 0;
+            transition: var(--transition);
+        }
+
+        .text-content {
+            flex: 1;
+        }
+
+        .image-content {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .slide-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-height: 400px;
+            transition: var(--transition);
+            transform: perspective(1000px) rotateY(-5deg);
+        }
+
+        .slide-image:hover {
+            transform: perspective(1000px) rotateY(0deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Perfect Lists */
+        ul, ol {
+            margin: 1.5rem 0 2rem 2rem;
+            font-size: 1.2rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.5rem;
+            transition: var(--transition);
+        }
+
+        li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 0.8rem;
+            height: 0.8rem;
+            background-color: var(--python-yellow);
+            border-radius: 50%;
+            transform: scale(0.8);
+            transition: var(--transition);
+        }
+
+        li:hover::before {
+            transform: scale(1);
+            background-color: var(--python-blue);
+        }
+
+        /* Gorgeous Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        th {
+            background-color: var(--python-blue);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(55, 118, 171, 0.05);
+        }
+
+        tr:hover {
+            background-color: rgba(255, 212, 59, 0.1);
+        }
+
+        /* Stunning Code Blocks */
+        .code-block {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--python-yellow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--python-blue);
+            color: white;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            border-bottom-left-radius: 5px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .keyword {
+            color: var(--python-light);
+            font-weight: bold;
+        }
+
+        .function {
+            color: var(--success);
+        }
+
+        .string {
+            color: #FF9E59;
+        }
+
+        .number {
+            color: #F39C12;
+        }
+
+        .comment {
+            color: #95A5A6;
+            font-style: italic;
+        }
+
+        /* Platform Icons */
+        .platform-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .os-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .os-icon:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .os-icon img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+        }
+
+        .os-icon span {
+            background-color: var(--python-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Range Visualization */
+        .range-visualization {
+            background-color: rgba(255, 212, 59, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px dashed var(--python-yellow);
+            transition: var(--transition);
+        }
+
+        .range-example {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .range-number {
+            background-color: var(--python-blue);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 50%;
+            font-weight: bold;
+            min-width: 50px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .range-number:hover {
+            transform: scale(1.1);
+            background-color: var(--python-dark);
+        }
+
+        .range-arrow {
+            color: var(--python-blue);
+            font-size: 1.5rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        /* Presenter Info */
+        .presenter-info {
+            position: absolute;
+            bottom: 40px;
+            width: calc(100% - 160px);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .presenter-name, .slide-date {
+            font-style: italic;
+            color: var(--python-blue);
+            opacity: 0.8;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        /* Perfect Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--python-dark);
+            padding: 1rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            z-index: 100;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--python-yellow);
+            color: var(--text-dark);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        button:hover {
+            background-color: var(--python-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        button:disabled {
+            background-color: #BDC3C7;
+            color: #7F8C8D;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .slide-indicator {
+            color: white;
+            font-size: 1.2rem;
+            min-width: 80px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 5px;
+            flex-grow: 1;
+            max-width: 200px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--python-yellow);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .content-wrapper {
+                flex-direction: column;
+            }
+
+            .image-content {
+                order: -1;
+            }
+
+            .slide-image {
+                max-height: 250px;
+            }
+
+            .presenter-info {
+                position: static;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 2rem;
+                width: auto;
+            }
+
+            .python-snake {
+                display: none;
+            }
+
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        /* Special Thanks Slide */
+        .thanks-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--python-blue), var(--python-dark));
+            color: white;
+        }
+
+        .thanks-slide h2 {
+            color: var(--python-yellow);
+            border: none;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .thanks-slide .presenter-name {
+            color: white;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            opacity: 1;
+        }
+
+        .python-logo {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 2rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Tooltip for table */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 1px dotted var(--python-blue);
+            cursor: help;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--python-dark);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Python Snake Decorations -->
+    <div class="python-snake snake-1">
+        <svg viewBox="0 0 512 512" fill="var(--python-blue)">
+            <path d="M256,64C150,64,64,150,64,256s86,192,192,192,192-86,192-192S362,64,256,64Zm0,352c-88.2,0-160-71.8-160-160S167.8,96,256,96s160,71.8,160,160-71.8,160-160,160Z"/>
+            <path d="M256,128c-70.7,0-128,57.3-128,128s57.3,128,128,128,128-57.3,128-128-57.3-128-128-128Zm0,224c-53,0-96-43-96-96s43-96,96-96,96,43,96,96-43,96-96,96Z"/>
+        </svg>
+    </div>
+    <div class="python-snake snake-2">
+        <svg viewBox="0 0 512 512" fill="var(--python-yellow)">
+            <path d="M256,64C150,64,64,150,64,256s86,192,192,192,192-86,192-192S362,64,256,64Zm0,352c-88.2,0-160-71.8-160-160S167.8,96,256,96s160,71.8,160,160-71.8,160-160,160Z"/>
+            <path d="M256,128c-70.7,0-128,57.3-128,128s57.3,128,128,128,128-57.3,128-128-57.3-128-128-128Zm0,224c-53,0-96-43-96-96s43-96,96-96,96,43,96,96-43,96-96,96Z"/>
+        </svg>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide1">
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <h1>Understanding .py vs .pyc, Platform Independence, and the Range Function</h1>
+                    <h2>A Python Programming Overview</h2>
+                    <p style="font-size: 1.2rem; margin-top: 1rem; color: var(--python-dark);">An interactive journey through Python's core concepts</p>
+                </div>
+                <div class="image-content">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/1200px-Python-logo-notext.svg.png" alt="Python Logo" class="slide-image">
+                </div>
+            </div>
+            
+            <div class="presenter-info">
+                <div class="presenter-name">Presented by: Nashrah Khan</div>
+                <div class="slide-date" id="current-date"></div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction -->
+        <div class="slide" id="slide2">
+            <h2>Introduction</h2>
+            
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li><strong>.py vs .pyc files</strong> - The difference between source code and compiled bytecode</li>
+                        <li><strong>Platform Independence</strong> - Why Python works seamlessly across different operating systems</li>
+                        <li><strong>Range Function</strong> - A versatile tool for creating number sequences and loops</li>
+                    </ul>
+                    <div class="code-block" style="margin-top: 2rem;">
+                        <span class="comment"># Python's philosophy</span><br>
+                        <span class="keyword">import</span> this
+                    </div>
+                </div>
+                <div class="image-content">
+                    <img src="https://miro.medium.com/v2/resize:fit:1400/1*RJMxLdTHqVBSijKmOO5MAg.jpeg" alt="Python Code" class="slide-image">
+                </div>
+            </div>
+            
+            <div class="presenter-info">
+                <div class="presenter-name">Nashrah Khan</div>
+                <div class="slide-date" id="date-slide2"></div>
+            </div>
+        </div>
+
+        <!-- Slide 3: .py Files -->
+        <div class="slide" id="slide3">
+            <h2>.py Files</h2>
+            
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li><strong>What is a .py file?</strong>
+                            <ul>
+                                <li>A .py file is a text file that contains Python code. It's the script you write, the brain of your program, the canvas where you pour all your logic and creativity.</li>
+                                <li>Human-readable Python source code</li>
+                                <li>Plain text file editable with any text editor</li>
+                                <li>Contains all your program logic and instructions</li>
+                               
+                            </ul>
+                        </li>
+                        <li><strong>Execution:</strong>
+                            <ul>
+                                <li>Interpreted line-by-line by the Python interpreter</li>
+                                <li>No separate compilation step needed</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="image-content">
+
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <span class="comment"># Example hello.py file</span><br>
+                        <span class="keyword">print</span>(<span class="string">"Hello, World!"</span>)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="presenter-info">
+                <div class="presenter-name">Nashrah Khan</div>
+                <div class="slide-date" id="date-slide3"></div>
+            </div>
+        </div>
+
+        <!-- Slide 4: .pyc Files -->
+        <div class="slide" id="slide4">
+            <h2>.pyc Files (Python Compiled)</h2>
+            
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li><strong>What is a .pyc file?</strong>
+                            <ul>
+                                <li>Compiled bytecode version of a .py file</li>
+                                <li>Optimized for faster execution</li>
+                                <li>Not human-readable (binary format)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Creation:</strong>
+                            <ul>
+                                <li>Generated when a module is first imported</li>
+                                <li>Stored in <code>__pycache__</code> directory</li>
+                                <li>Automatically recreated if source changes</li>
+                                <li>To make program run faster the next time we use it.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <span class="comment"># Python generates .pyc automatically</span><br>
+                        <span class="keyword">import</span> my_module  <span class="comment"># Creates __pycache__/my_module.cpython-XX.pyc</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="presenter-info">
+                <div class="presenter-name">Nashrah Khan</div>
+                <div class="slide-date" id="date-slide4"></div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Comparison Table -->
+        <div class="slide" id="slide5">
+            <h2>.py vs .pyc - Key Differences</h2>
+            
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <img src="https://www.python.org/static/community_logos/python-logo.png" alt="Python Logo" style="height: 100px; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));">
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>.py File</th>
+                        <th>.pyc File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Content</strong></td>
+                        <td>Human-readable source</td>
+                        <td>Bytecode (Machine-readable)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Creation</strong></td>
+                        <td>Written by developer</td>
+                        <td>Auto-generated by Python</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Execution</strong></td>
+                        <td>Interpreted each run</td>
+                        <td>Direct execution</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Editable</strong></td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Location</strong></td>
+                        <td>Stored in project folder</td>
+                        <td>Stored in __pycache__ folder</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Purpose</strong></td>
+                        <td>To write and develop code</td>
+                        <td>To speed up loading and execution</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Analogy</strong></td>
+                        <td>Recipe (human instructions)</td>
+                        <td>Prepared dish (ready to serve)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p style="text-align: center; margin-top: 1rem; font-style: italic; color: var(--python-blue);">
+                <span class="tooltip">.py is the soul. .pyc is the shortcut.
+                    <span class="tooltiptext">Source code (.py) contains your original ideas, while bytecode (.pyc) is the optimized version for faster execution</span>
+                </span>
+            </p>
+            
+            <div class="presenter-info">
+                <div class="presenter-name">Nashrah Khan</div>
+                <div class="slide-date" id="date-slide5"></div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Platform Independence -->
+        <div class="slide" id="slide6">
+            <h2>Platform Independence</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 2rem;">Python's "write once, run anywhere" philosophy</p>
+            
+            <div class="platform-icons">
+                <div class="os-icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Windows_logo_-_2012.svg/1024px-Windows_logo_-_2012.svg.png" alt="Windows">
+                    <span>Windows</span>
+                </div>
+                <div class="os-icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/800px-Apple_logo_black.svg.png" alt="macOS">
+                    <span>macOS</span>
+                </div>
+                <div class="os-icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Tux.svg/800px-Tux.svg.png" alt="Linux">
+                    <span>Linux</span>
+                </div>
+            </div>
+
+            <ul>
+                <li><strong>How it works:</strong>
+                    <ul>
+                        <li>Python code → Bytecode → Python Virtual Machine (PVM)</li>
+                        <li>PVM is implemented consistently across platforms</li>
+                        <li>Standard library handles OS-specific differences</li>
+                    </ul>
+                </li>
+                <li><strong>Bytecode magic:</strong> The same .pyc files can run on any platform with Python installed</li>
+            </ul>
+            
+            <div class="presenter-info">
+                <div class="presenter-name">Nashrah Khan</div>
+                <div class="slide-date" id="date-slide6"></div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Benefits -->
+        <div class="slide" id="slide7">
+            <h2>Benefits of Platform Independence</h2>
+            
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <div class="code-block" style="background-color: rgba(46, 204, 113, 0.1); color: var(--text-dark); border-left-color: var(--success);">
+                        <span class="comment"># The same Python code works everywhere</span><br>
+                        <span class="keyword">import</span> os<br>
+                        <span class="keyword">import</span> platform<br>
+                        <span class="keyword">print</span>(<span class="string">"Hello from"</span>, os.name, <span class="string">"on"</span>, platform.system())
+                    </div>
+
+                    <ul>
+                        <li><strong>Development efficiency:</strong> No need for multiple codebases</li>
+                        <li><strong>Simplified deployment:</strong> Same deployment package works everywhere</li>
+                        <li><strong>Cross-platform testing:</strong> Test once, run anywhere</li>
+                        <li><strong>Community advantage:</strong> Share code effortlessly with other Python developers</li>
+                    </ul>
+                </div>
+                <div class="image-content">
+                    <div class="range-visualization" style="margin-top: 1rem;">
+                        <h3 style="color: var(--python-blue); border: none; margin-bottom: 0.5rem;">Platform Independence in Action</h3>
+                        <p style="font-size: 0.9rem;">The same Python code runs seamlessly across different operating systems</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="presenter-info">
+                <div class="presenter-name">Nashrah Khan</div>
+                <div class="slide-date" id="date-slide7"></div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Range Function -->
+        <div class="slide" id="slide8">
+            <h2>The Range Function</h2>
+            
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li><strong>Purpose:</strong> Generate sequences of numbers efficiently</li>
+                        <li><strong>Memory efficient:</strong> Doesn't store all numbers in memory</li>
+                        <li><strong>Common uses:</strong> Loops, list generation, indexing</li>
+                        <li><strong>Python 3 vs Python 2:</strong> In Python 3, range() returns a sequence object rather than a list</li>
+                    </ul>
+
+                    <div class="range-visualization">
+                        <h3 style="color: var(--python-blue); border: none;">range(start, stop, step)</h3>
+                        <p>Generates numbers from start (inclusive) to stop (exclusive)</p>
+                        <div class="range-example" id="range-example1"></div>
+                    </div>
+                </div>
+                <div class="image-content">
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <span class="comment"># Range object example</span><br>
+                        numbers = <span class="function">range</span>(<span class="number">1</span>, <span class="number">10</span>, <span class="number">2</span>)<br>
+                        <span class="keyword">print</span>(<span class="function">list</span>(numbers))  <span class="comment"># [1, 3, 5, 7, 9]</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="presenter-info">
+                <div class="presenter-name">Nashrah Khan</div>
+                <div class="slide-date" id="date-slide8"></div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Range Examples -->
+        <div class="slide" id="slide9">
+            <h2>Range Function Examples</h2>
+            
+            <div class="code-block">
+                <span class="comment"># Basic range (0 to 4)</span><br>
+                <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">5</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(i) <span class="comment"># Output: 0, 1, 2, 3, 4</span>
+            </div>
+
+            <div class="code-block">
+                <span class="comment"># With start and stop (2 to 5)</span><br>
+                <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">2</span>, <span class="number">6</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(i) <span class="comment"># Output: 2, 3, 4, 5</span>
+            </div>
+
+            <div class="code-block">
+                <span class="comment"># With step (even numbers 0 to 10)</span><br>
+                <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">0</span>, <span class="number">11</span>, <span class="number">2</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(i) <span class="comment"># Output: 0, 2, 4, 6, 8, 10</span>
+            </div>
+            
+            <div class="presenter-info">
+                <div class="presenter-name">Nashrah Khan</div>
+                <div class="slide-date" id="date-slide9"></div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Key Takeaways -->
+        <div class="slide" id="slide10">
+            <h2>Key Takeaways</h2>
+            
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <ul>
+                        <li><strong>.py files</strong> contain source code, while <strong>.pyc files</strong> contain optimized bytecode for faster execution</li>
+                        <li>Python's <strong>platform independence</strong> comes from its bytecode and consistent Python Virtual Machine across operating systems</li>
+                        <li>The <code>range()</code> function is a memory-efficient way to generate number sequences and control loops</li>
+                        <li>Python's design emphasizes <strong>readability</strong> and <strong>cross-platform compatibility</strong></li>
+                    </ul>
+                    
+                    <div class="range-visualization" style="margin-top: 2rem; background: rgba(55, 118, 171, 0.1); border-color: var(--python-blue);">
+                        <h3 style="color: var(--python-dark); border: none;">Python's Strength</h3>
+                        <p>The combination of human-readable source (.py) and efficient execution (.pyc) makes Python both developer-friendly and performant</p>
+                    </div>
+                </div>
+                <div class="image-content">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2721/2721287.png" alt="Key Takeaways" class="slide-image">
+                    <div class="code-block" style="margin-top: 1rem;">
+                        <span class="comment"># Python's Zen</span><br>
+                        <span class="keyword">import</span> this<br>
+                        <span class="comment"># Beautiful is better than ugly.</span><br>
+                        <span class="comment"># Simple is better than complex.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="presenter-info">
+                <div class="presenter-name">Nashrah Khan</div>
+                <div class="slide-date" id="date-slide10"></div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Q&A -->
+        <div class="slide thanks-slide" id="slide11">
+            <svg class="python-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="var(--python-yellow)">
+                <path d="M256,64C150,64,64,150,64,256s86,192,192,192,192-86,192-192S362,64,256,64Zm0,352c-88.2,0-160-71.8-160-160S167.8,96,256,96s160,71.8,160,160-71.8,160-160,160Z"/>
+                <path d="M256,128c-70.7,0-128,57.3-128,128s57.3,128,128,128,128-57.3,128-128-57.3-128-128-128Zm0,224c-53,0-96-43-96-96s43-96,96-96,96,43,96,96-43,96-96,96Z"/>
+            </svg>
+            
+            <h2>Thank you for your attention!</h2>
+            <p style="font-size: 1.5rem; max-width: 600px; margin: 0 auto 2rem;">That was all from me... see you next time!</p>
+            
+            <div class="platform-icons" style="margin: 2rem 0;">
+               
+                
+                <div class="os-icon" style="background: rgba(255,255,255,0.2);">
+                    <i class="fas fa-question" style="font-size: 2.5rem; color: var(--python-yellow);"></i>
+                    <span>Q&A</span>
+                </div>
+            </div>
+            
+            <div class="presenter-name">Nashrah Khan</div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button id="prev-btn" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 5px;">
+                    <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
+                </svg>
+                Previous
+            </button>
+            <div class="slide-indicator">
+                <span class="current-slide">1</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="total-slides">11</span>
+            </div>
+            <button id="next-btn">
+                Next
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-left: 5px;">
+                    <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date on all slides
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date().toLocaleDateString('en-US', options);
+            
+            document.getElementById('current-date').textContent = today;
+            
+            // Set date on all slides
+            for (let i = 2; i <= 10; i++) {
+                const dateEl = document.getElementById(`date-slide${i}`);
+                if (dateEl) dateEl.textContent = today;
+            }
+            
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const body = document.body;
+            
+            themeToggle.addEventListener('click', function() {
+                body.classList.toggle('dark-mode');
+                const icon = themeToggle.querySelector('i');
+                if (body.classList.contains('dark-mode')) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            });
+            
+            // Perfect Slide Navigation
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const currentSlideEl = document.querySelector('.current-slide');
+            const totalSlidesEl = document.querySelector('.total-slides');
+            const progressFill = document.getElementById('progress-fill');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            totalSlidesEl.textContent = totalSlides;
+            
+            function updateSlide() {
+                slides.forEach((slide, index) => {
+                    if (index === currentSlide) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+                
+                currentSlideEl.textContent = currentSlide + 1;
+                progressFill.style.width = `${(currentSlide / (totalSlides - 1)) * 100}%`;
+                
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === totalSlides - 1;
+                
+                // Smooth scroll to top when changing slides
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            prevBtn.addEventListener('click', function() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                } else if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            });
+            
+            // Range visualization for slide 8
+            function visualizeRange(start, stop, step) {
+                const container = document.getElementById('range-example1');
+                container.innerHTML = '';
+                
+                for (let i = start; i < stop; i += step) {
+                    const num = document.createElement('div');
+                    num.className = 'range-number';
+                    num.textContent = i;
+                    container.appendChild(num);
+                    
+                    if (i + step < stop) {
+                        const arrow = document.createElement('div');
+                        arrow.className = 'range-arrow';
+                        arrow.innerHTML = '&rarr;';
+                        container.appendChild(arrow);
+                    }
+                }
+            }
+            
+            // Initialize range visualization when slide 8 is shown
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.target.id === 'slide8') {
+                        visualizeRange(0, 10, 2);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(document.getElementById('slide8'));
+            
+            // Initialize
+            updateSlide();
+        });
+    </script>
+</body>
+</html>

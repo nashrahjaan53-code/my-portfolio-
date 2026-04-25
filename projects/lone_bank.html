@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Loan Consultant 2.0 · Client Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(165deg, #eef2f6 0%, #dae5f0 100%);
+            color: #13293d;
+            padding: 2rem 1rem;
+        }
+
+        .pitch-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 32, 64, 0.35);
+            padding: 3rem;
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: transform 0.2s;
+        }
+
+        .slide:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-size: 4.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #0a2942, #1d4f7a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #0c2f49;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 4px solid #2a7faa;
+            padding-bottom: 0.8rem;
+        }
+
+        h2 i {
+            color: #2a7faa;
+            font-size: 2.5rem;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1a4a70;
+            margin-bottom: 1.2rem;
+        }
+
+        .one-liner {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #1e4f78;
+            background: #e3f0fd;
+            padding: 1.5rem 2rem;
+            border-radius: 3rem;
+            margin: 2rem 0;
+            border-left: 6px solid #1d6fa5;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .philosophy-box {
+            background: #f0f7ff;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #c9ddec;
+        }
+
+        .usps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .usp-item {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,40,70,0.08);
+            border: 1px solid #e2ecf9;
+        }
+
+        .usp-item h4 {
+            font-size: 1.3rem;
+            color: #0d3f60;
+            margin-bottom: 0.8rem;
+        }
+
+        .badge {
+            background: #2a7faa;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .pill {
+            background: #e3effa;
+            color: #105079;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+            padding: 1rem 0;
+        }
+
+        .timeline-point {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .timeline-point:not(:last-child):after {
+            content: '→';
+            position: absolute;
+            right: -10px;
+            top: 20px;
+            font-size: 1.8rem;
+            color: #2a7faa;
+        }
+
+        .point-number {
+            background: #1f6e9f;
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .metric-box {
+            background: linear-gradient(145deg, #0d3250, #154e79);
+            color: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .metric-box .number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            color: #1f6e9f;
+            margin-bottom: 1rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #f6faff;
+            border-radius: 1.5rem;
+            overflow: hidden;
+        }
+
+        .comparison-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid #d4e2f0;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table .old {
+            color: #a94442;
+            background: #fff3f3;
+        }
+
+        .comparison-table .new {
+            color: #1f6e9f;
+            background: #e8f2fa;
+            font-weight: 600;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            color: #2f5579;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="pitch-container">
+
+        <!-- TITLE SLIDE: The Big Idea -->
+        <div class="slide">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <span class="badge">🚀 AI-PREDICTIVE · HOLISTIC · LIFE-INTEGRATED</span>
+                <span class="pill">v2.0 · ENGINEERING FINANCIAL FREEDOM</span>
+            </div>
+            
+            <h1>Digital Loan<br>Consultant 2.0</h1>
+            
+            <div class="one-liner">
+                <i class="fas fa-quote-left" style="opacity: 0.5; margin-right: 0.5rem;"></i>
+                Not just tracking debt, but engineering your financial freedom through predictive AI and life-integrated intelligence.
+            </div>
+
+            <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+                <div style="flex: 1; background: #ecf4fb; border-radius: 1.5rem; padding: 1.5rem;">
+                    <p style="font-weight: 700; color: #134b75;">🎯 PRESENTING TO YOU</p>
+                    <p style="font-size: 1.1rem;">A revolutionary platform that transforms how people interact with their loans – from reactive tracking to proactive financial engineering.</p>
+                </div>
+                <div style="flex: 1; background: #ddeeff; border-radius: 1.5rem; padding: 1.5rem;">
+                    <p style="font-weight: 700; color: #134b75;">💡 THE OPPORTUNITY</p>
+                    <p style="font-size: 1.1rem;">India's loan market: ₹240+ Lakh Crore. 68% borrowers have no advisory. We fill that gap with AI.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- THE PHILOSOPHY SHIFT: Old Way vs New Way -->
+        <div class="slide">
+            <h2><i class="fas fa-code-branch"></i> The Philosophy Shift</h2>
+            
+            <div class="grid-2">
+                <div class="philosophy-box" style="background: #fff5f5; border-color: #f8cdcd;">
+                    <h3 style="color: #b13e3e;">❌ THE OLD WAY</h3>
+                    <ul style="list-style: none; font-size: 1.2rem;">
+                        <li style="margin-bottom: 1rem;">🔴 <strong>Reactive</strong> – "What happened?"</li>
+                        <li style="margin-bottom: 1rem;">🔴 <strong>Generic</strong> – "Pay your EMI"</li>
+                        <li style="margin-bottom: 1rem;">🔴 <strong>Siloed</strong> – "One loan view"</li>
+                    </ul>
+                </div>
+                
+                <div class="philosophy-box" style="background: #e8f4ea; border-color: #a8d5ba;">
+                    <h3 style="color: #1f6e3c;">✅ THE NEW WAY</h3>
+                    <ul style="list-style: none; font-size: 1.2rem;">
+                        <li style="margin-bottom: 1rem;">🟢 <strong>Predictive</strong> – "What will happen?"</li>
+                        <li style="margin-bottom: 1rem;">🟢 <strong>Prescriptive</strong> – "Here's how to save ₹2.3L"</li>
+                        <li style="margin-bottom: 1rem;">🟢 <strong>Holistic</strong> – "Your entire financial life connected"</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; background: #faf3e0; border-radius: 2rem; padding: 1.8rem;">
+                <p style="font-size: 1.2rem;"><i class="fas fa-lightbulb" style="color: #e6b12e;"></i> <strong>Our core belief:</strong> A loan isn't just debt – it's a lever in your financial life. We help you pull it right.</p>
+            </div>
+        </div>
+
+        <!-- UNIQUE SELLING POINTS: What makes us different -->
+        <div class="slide">
+            <h2><i class="fas fa-gem"></i> Our Unique Selling Points</h2>
+            
+            <div class="grid-3">
+                <div class="usp-item">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h4>1. The "Time Machine" Interface</h4>
+                    <p>Users don't just see the present – they manipulate the future. Slide to change outcomes, see interest saved, loan closure dates, wealth created.</p>
+                    <div style="margin-top: 1rem; background: #eef6ff; border-radius: 1rem; padding: 0.8rem;">
+                        <small>🎮 "What if I pay ₹5k extra?" → Shows 2.4 years early closure, ₹2.7L saved</small>
+                    </div>
+                </div>
+                
+                <div class="usp-item">
+                    <div class="feature-icon"><i class="fas fa-road"></i></div>
+                    <h4>2. 10 Life-Integrated Scenarios</h4>
+                    <p>Not generic advice. Real life situations: marriage, job loss, baby, business seasonality, retirement, education loan forgiveness.</p>
+                    <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        <span class="pill">💍 wedding</span>
+                        <span class="pill">👶 baby</span>
+                        <span class="pill">📉 job loss</span>
+                        <span class="pill">🏡 home buy</span>
+                    </div>
+                </div>
+                
+                <div class="usp-item">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h4>3. Behavioral Economics + AI</h4>
+                    <p>Nudge system based on psychology: loss aversion, social proof, goal gradient. Not just numbers – we change behavior.</p>
+                </div>
+                
+                <div class="usp-item">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>4. Hyper-Personalized Engine</h4>
+                    <p>Avalanche vs Snowball visualizer. Cash flow integration from bank statements. "We see your Friday surplus and auto-sweep it."</p>
+                </div>
+                
+                <div class="usp-item">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>5. The "Vault" – Trust Architecture</h4>
+                    <p>Read-only access, never touch money. AES-256 encryption, India servers. Consent manager with full control. RBI guideline bot for fine print.</p>
+                </div>
+                
+                <div class="usp-item">
+                    <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                    <h4>6. Financial Health Score & Gamification</h4>
+                    <p>Proprietary score (68/100) with components. "Your financial garden" visual. Unlock elite benefits at 80+.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOW IT WORKS: The 6-Step Journey -->
+        <div class="slide">
+            <h2><i class="fas fa-sitemap"></i> How It Works: The 6-Step Journey</h2>
+            
+            <div class="timeline">
+                <div class="timeline-point">
+                    <div class="point-number">1</div>
+                    <p><strong>INPUT</strong><br>Add loans (2 min setup)</p>
+                </div>
+                <div class="timeline-point">
+                    <div class="point-number">2</div>
+                    <p><strong>ANALYSIS</strong><br>"Debt Mountain" view</p>
+                </div>
+                <div class="timeline-point">
+                    <div class="point-number">3</div>
+                    <p><strong>SCENARIO</strong><br>Play in Time Machine</p>
+                </div>
+                <div class="timeline-point">
+                    <div class="point-number">4</div>
+                    <p><strong>STRATEGY</strong><br>Choose your path</p>
+                </div>
+                <div class="timeline-point">
+                    <div class="point-number">5</div>
+                    <p><strong>NUDGES</strong><br>Behavioral prompts</p>
+                </div>
+                <div class="timeline-point">
+                    <div class="point-number">6</div>
+                    <p><strong>🎉 FREEDOM</strong><br>Loan = Zero</p>
+                </div>
+            </div>
+            
+            <div style="background: #1a3550; color: white; border-radius: 2rem; padding: 2rem; margin-top: 2rem;">
+                <p style="font-size: 1.3rem;">🔮 Example: "You'll be debt-free on March 15, 2032. But if you prepay ₹5k/month → March 15, 2029. Interest saved: ₹4.2 Lakh."</p>
+            </div>
+        </div>
+
+        <!-- KEY FEATURES DEEP DIVE -->
+        <div class="slide">
+            <h2><i class="fas fa-cubes"></i> Key Features Deep Dive</h2>
+            
+            <div style="display: flex; flex-direction: column; gap: 2rem;">
+                
+                <!-- Time Machine Card -->
+                <div style="background: linear-gradient(145deg, #09273c, #1c4b70); color: white; border-radius: 2rem; padding: 2rem;">
+                    <h3 style="color: #ffd966;"><i class="fas fa-clock"></i> The Time Machine Interface</h3>
+                    <div class="grid-2">
+                        <div>
+                            <p>Current: 2035 (11 years) · ₹24.5L interest</p>
+                            <p style="background: #ffffff20; padding: 1rem; border-radius: 1rem;">
+                                <i class="fas fa-sliders-h"></i> Slide extra payment: ₹0 → ₹10,000
+                            </p>
+                        </div>
+                        <div style="background: #ffffff15; border-radius: 1.5rem; padding: 1.5rem;">
+                            <p>🔥 New: 2031 (7 years) · Save ₹4.8L · Create ₹8.2L wealth</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 10 Scenarios Grid -->
+                <div>
+                    <h3>10 Life-Integrated Scenarios</h3>
+                    <div class="grid-3">
+                        <div class="pill" style="background: #fff2df;">1. Wealth vs Debt</div>
+                        <div class="pill" style="background: #e0f0ff;">2. Life Upgrade (home)</div>
+                        <div class="pill" style="background: #ffe6f0;">3. Family Event</div>
+                        <div class="pill" style="background: #ffdede;">4. Income Shock</div>
+                        <div class="pill" style="background: #e2f0e2;">5. Rate Rollercoaster</div>
+                        <div class="pill" style="background: #d9e8f5;">6. Business Owner</div>
+                        <div class="pill" style="background: #f5e6d9;">7. Retirement Sync</div>
+                        <div class="pill" style="background: #ddf0f0;">8. Education Forgiveness</div>
+                        <div class="pill" style="background: #f0e6ff;">9. Emergency vs Prepay</div>
+                        <div class="pill" style="background: #fff2cc;">10. Balance Transfer</div>
+                    </div>
+                </div>
+                
+                <!-- Example Scenario -->
+                <div style="background: #f2f7ff; border-radius: 1.5rem; padding: 1.8rem;">
+                    <p><strong>📊 SAMPLE SCENARIO: "I have ₹50,000 surplus monthly. What should I do?"</strong></p>
+                    <div class="grid-2">
+                        <div>❄️ Snowball: ₹48L interest saved, loan closed 6y early</div>
+                        <div>⚡ Avalanche: ₹1.15Cr wealth created, loan active 11y</div>
+                        <div colspan="2" style="grid-column: span 2; background: #1f6e9f20; padding: 1rem; border-radius: 1rem;">
+                            🎯 AI RECOMMENDATION: 60% invest / 40% prepay → +₹82 Lakh net worth
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPARISON: Old vs New (Detailed) -->
+        <div class="slide">
+            <h2><i class="fas fa-balance-scale"></i> Old Way vs Our Way</h2>
+            
+            <table class="comparison-table">
+                <tr>
+                    <td style="width: 50%;" class="old"><i class="fas fa-times-circle"></i> Reactive: "What happened?"</td>
+                    <td class="new"><i class="fas fa-check-circle"></i> Predictive: "What will happen?" + prescriptive actions</td>
+                </tr>
+                <tr>
+                    <td class="old"><i class="fas fa-times-circle"></i> Generic: "Pay your EMI"</td>
+                    <td class="new"><i class="fas fa-check-circle"></i> Personalized: "Here's how to save ₹2.3L interest"</td>
+                </tr>
+                <tr>
+                    <td class="old"><i class="fas fa-times-circle"></i> Siloed: One loan view</td>
+                    <td class="new"><i class="fas fa-check-circle"></i> Holistic: Entire financial life connected</td>
+                </tr>
+                <tr>
+                    <td class="old"><i class="fas fa-times-circle"></i> Static calculators</td>
+                    <td class="new"><i class="fas fa-check-circle"></i> Time Machine simulator</td>
+                </tr>
+                <tr>
+                    <td class="old"><i class="fas fa-times-circle"></i> No life context</td>
+                    <td class="new"><i class="fas fa-check-circle"></i> 10 life-integrated scenarios</td>
+                </tr>
+                <tr>
+                    <td class="old"><i class="fas fa-times-circle"></i> Just numbers</td>
+                    <td class="new"><i class="fas fa-check-circle"></i> Behavioral nudges + gamification</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- TRUST & SECURITY: The Vault -->
+        <div class="slide">
+            <h2><i class="fas fa-lock"></i> Trust & Security: The Vault</h2>
+            
+            <div class="grid-3">
+                <div style="text-align: center;">
+                    <i class="fas fa-eye-slash" style="font-size: 2.5rem; color: #1f6e9f;"></i>
+                    <p><strong>Read-Only Architecture</strong><br>We see with consent, never touch money</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-shield-virus" style="font-size: 2.5rem; color: #1f6e9f;"></i>
+                    <p><strong>AES-256 · TLS 1.3</strong><br>Bank-grade encryption, India servers</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-check-double" style="font-size: 2.5rem; color: #1f6e9f;"></i>
+                    <p><strong>Consent Manager</strong><br>Full control, revoke anytime</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; background: #f0f7ff; border-radius: 1.5rem; padding: 1.5rem;">
+                <i class="fas fa-gavel"></i> <strong>RBI Guideline Bot:</strong> "Explain this fine print in simple English/Hindi" – highlights hidden charges, compares with RBI guidelines.
+            </div>
+        </div>
+
+        <!-- MARKET OPPORTUNITY -->
+        <div class="slide">
+            <h2><i class="fas fa-chart-pie"></i> Market Opportunity</h2>
+            
+            <div class="grid-2">
+                <div class="metric-box">
+                    <div class="number">₹240+ <span style="font-size: 1.5rem;">Lakh Cr</span></div>
+                    <p>Indian loan market size</p>
+                </div>
+                <div class="metric-box">
+                    <div class="number">68%</div>
+                    <p>Borrowers with no advisory</p>
+                </div>
+                <div class="metric-box">
+                    <div class="number">47%</div>
+                    <p>Would switch for better guidance</p>
+                </div>
+                <div class="metric-box">
+                    <div class="number">₹8,500 Cr</div>
+                    <p>Annual advisory fee opportunity</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROADMAP & TIMELINE -->
+        <div class="slide">
+            <h2><i class="fas fa-road"></i> Roadmap to Launch</h2>
+            
+            <div style="display: flex; justify-content: space-between; margin: 3rem 0;">
+                <div style="text-align: center; flex: 1;">
+                    <span class="badge" style="background: #1f6e9f;">Q2 2024</span>
+                    <p>Beta launch<br>500 users</p>
+                </div>
+                <div style="text-align: center; flex: 1;">
+                    <span class="badge" style="background: #1f6e9f;">Q4 2024</span>
+                    <p>Pilot complete<br>5,000 users</p>
+                </div>
+                <div style="text-align: center; flex: 1;">
+                    <span class="badge" style="background: #1f6e9f;">Q2 2025</span>
+                    <p>Full market<br>50,000 users</p>
+                </div>
+                <div style="text-align: center; flex: 1;">
+                    <span class="badge" style="background: #1f6e9f;">2026</span>
+                    <p>Revenue positive<br>₹8 Cr ARR</p>
+                </div>
+            </div>
+            
+            <div style="background: #13293d; color: white; border-radius: 2rem; padding: 2rem;">
+                <p><strong>📈 First 5,000 users: 4 months · Revenue positive: Month 18</strong></p>
+            </div>
+        </div>
+
+        <!-- CLOSING / CONTACT -->
+        <div class="slide" style="background: linear-gradient(145deg, #09263b, #1c4563); color: white;">
+            <h2 style="color: white; border-bottom-color: #ffd966;"><i class="fas fa-handshake" style="color: #ffd966;"></i> Let's Build This Together</h2>
+            
+            <div class="grid-2">
+                <div>
+                    <p style="font-size: 1.3rem;">We're not just building a loan tracker – we're engineering financial freedom for millions.</p>
+                    <p style="margin-top: 2rem;"><i class="fas fa-envelope"></i> lifeinsiffrum@gmail.com</p>
+                    <p><i class="fas fa-phone-alt"></i> +91 7894561</p>
+                </div>
+                <div style="border-left: 2px solid #ffffff30; padding-left: 2rem;">
+                    <p style="font-size: 1.5rem; font-weight: 600;">Let's make debt freedom a reality for millions.</p>
+                    <div style="margin-top: 2rem;">
+                        <span class="badge" style="background: #ffd966; color: #0a2b40;">Schedule a demo</span>
+                    </div>
+                </div>
+            </div>
+            
+            <hr style="border-color: #ffffff20; margin: 2rem 0;">
+            
+            <p style="text-align: center; opacity: 0.8;">Digital Loan Consultant 2.0 · Engineering Financial Freedom Through AI</p>
+            <p style="text-align: center; opacity: 0.6; font-size: 0.9rem;">Confidential – © 2026</p>
+        </div>
+
+    </div> <!-- pitch container -->
+</body>
+</html>

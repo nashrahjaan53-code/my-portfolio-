@@ -1,0 +1,106 @@
+.about-hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 160px 80px 100px;
+}
+
+.about-hero-content h1 {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: white;
+}
+
+.about-hero-content h1 span {
+  color: #8a5cff;
+}
+
+.about-hero-content p {
+  max-width: 700px;
+  margin: 20px auto;
+  color: rgba(255,255,255,0.75);
+  font-size: 18px;
+}
+
+/* WHO WE ARE SECTION */
+
+.about-section {
+  padding: 90px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: 42px;
+  color: white;
+}
+
+.about-text p {
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+/* GLASS CARDS */
+
+.about-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.glass-card h3 {
+  color: #b18bff;
+  margin-bottom: 10px;
+}
+
+.why-us {
+  padding: 100px 90px;
+  text-align: center;
+}
+
+.why-us h2 {
+  font-size: 48px; /* much bigger */
+  margin-bottom: 50px;
+}
+
+/* Make cards bigger & more spaced */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px; /* more space */
+}
+
+/* Bigger cards */
+.why-card {
+  padding: 40px;
+  border-radius: 22px;
+}
+
+/* Bigger heading inside cards */
+.why-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+/* Bigger paragraph inside cards */
+.why-card p {
+  font-size: 16px;
+}

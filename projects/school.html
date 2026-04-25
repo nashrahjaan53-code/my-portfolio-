@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bihishty School | Immersive 3D Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            background-color: #0a192f;
+            color: #e6f1ff;
+        }
+
+        /* 3D Canvas */
+        #three-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.9;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+            padding-top: 100px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            background-color: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(100, 255, 218, 0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #64ffda;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 10px #64ffda;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 30px;
+        }
+
+        nav a {
+            color: #e6f1ff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #64ffda;
+        }
+
+        nav a.active-page {
+            color: #64ffda;
+        }
+
+        nav a.active-page::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #64ffda;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #64ffda, #3a86ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 5px 15px rgba(58, 134, 255, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            color: #a8b2d1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: transparent;
+            color: #64ffda;
+            border: 2px solid #64ffda;
+            padding: 15px 40px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            background-color: rgba(100, 255, 218, 0.1);
+            box-shadow: 0 0 20px rgba(100, 255, 218, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .cta-button.primary {
+            background-color: #64ffda;
+            color: #0a192f;
+        }
+
+        .cta-button.primary:hover {
+            background-color: #52e0c4;
+            box-shadow: 0 0 25px rgba(100, 255, 218, 0.5);
+        }
+
+        /* Sections */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: #e6f1ff;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #64ffda;
+            border-radius: 2px;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* Features/Departments Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background-color: rgba(17, 34, 64, 0.8);
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #64ffda;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card i {
+            font-size: 50px;
+            color: #64ffda;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #e6f1ff;
+        }
+
+        .feature-card p {
+            color: #a8b2d1;
+            line-height: 1.6;
+        }
+
+        /* Courses Section */
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .course-card {
+            background-color: rgba(17, 34, 64, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            border-color: #64ffda;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .course-img {
+            height: 200px;
+            background-color: #112240;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            color: #64ffda;
+        }
+
+        .course-info {
+            padding: 25px;
+        }
+
+        .course-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #e6f1ff;
+        }
+
+        .course-info p {
+            color: #a8b2d1;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .course-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background-color: rgba(100, 255, 218, 0.1);
+            color: #64ffda;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .about-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #e6f1ff;
+        }
+
+        .about-text p {
+            color: #a8b2d1;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #64ffda;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #a8b2d1;
+            font-size: 1rem;
+        }
+
+        /* Gallery Section */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: #64ffda;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 25, 47, 0.9), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            font-size: 24px;
+            color: #64ffda;
+            width: 40px;
+        }
+
+        .contact-form {
+            background-color: rgba(17, 34, 64, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e6f1ff;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(10, 25, 47, 0.7);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 4px;
+            color: #e6f1ff;
+            font-size: 16px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #64ffda;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(10, 25, 47, 0.95);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(100, 255, 218, 0.2);
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #64ffda;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-links h3,
+        .footer-newsletter h3 {
+            font-size: 1.2rem;
+            color: #e6f1ff;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #a8b2d1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: #64ffda;
+        }
+
+        .footer-newsletter p {
+            color: #a8b2d1;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            background-color: rgba(10, 25, 47, 0.7);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 4px 0 0 4px;
+            color: #e6f1ff;
+        }
+
+        .newsletter-form button {
+            background-color: #64ffda;
+            color: #0a192f;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #52e0c4;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #a8b2d1;
+        }
+
+        /* 3D Toggle Button */
+        .toggle-3d {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #64ffda;
+            color: #0a192f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(100, 255, 218, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .toggle-3d:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(100, 255, 218, 0.6);
+        }
+
+        /* Back to Home Button */
+        .back-home {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #3a86ff;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(58, 134, 255, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(58, 134, 255, 0.6);
+        }
+
+        /* Department Page Specific */
+        .department-header {
+            background: linear-gradient(rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.7));
+            padding: 100px 0 60px;
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        .department-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .faculty-list {
+            margin-top: 50px;
+        }
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .faculty-card {
+            background-color: rgba(17, 34, 64, 0.8);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .faculty-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-color: #112240;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #64ffda;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container,
+            .department-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav li {
+                margin: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .features,
+            .courses-container,
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 30px;
+            }
+
+            .back-home {
+                left: 20px;
+                bottom: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Canvas -->
+    <div id="three-container"></div>
+
+    <!-- 3D Toggle Button -->
+    <div class="toggle-3d" id="toggle3D">
+        <i class="fas fa-cube"></i>
+    </div>
+
+    <!-- Back to Home Button (shown on other pages) -->
+    <a href="#" class="back-home" id="backHome" style="display: none;">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo" id="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Bihishty School</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active-page" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="departments">Departments</a></li>
+                    <li><a href="#" class="nav-link" data-page="courses">Courses</a></li>
+                    <li><a href="#" class="nav-link" data-page="gallery">Gallery</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <section class="hero">
+            <div class="container">
+                <h1>Welcome to Bihishty School</h1>
+                <p>Experience the future of education with our immersive 3D learning environment. Our cutting-edge approach combines traditional excellence with technological innovation.</p>
+                <a href="#" class="cta-button primary" data-page="departments">Explore Departments</a>
+                <a href="#" class="cta-button" data-page="courses">View Courses</a>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose Bihishty?</h2>
+                </div>
+                <div class="features">
+                    <div class="feature-card" data-page="departments">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Expert Faculty</h3>
+                        <p>Learn from industry experts and experienced educators who are passionate about teaching.</p>
+                    </div>
+                    <div class="feature-card" data-page="gallery">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <h3>Immersive Learning</h3>
+                        <p>Experience education like never before with our 3D virtual classrooms and labs.</p>
+                    </div>
+                    <div class="feature-card" data-page="courses">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Future-Ready Curriculum</h3>
+                        <p>Our courses are designed to prepare students for the careers of tomorrow.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>Featured Programs</h2>
+                </div>
+                <div class="courses-container">
+                    <div class="course-card" data-page="courses">
+                        <div class="course-img">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="course-info">
+                            <h3>AI & Robotics</h3>
+                            <p>Master artificial intelligence, machine learning, and robotics with hands-on projects.</p>
+                            <div class="course-tags">
+                                <span class="tag">AI</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">Robotics</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="course-card" data-page="courses">
+                        <div class="course-img">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="course-info">
+                            <h3>Web Development</h3>
+                            <p>Learn full-stack web development with modern frameworks and Three.js for 3D web experiences.</p>
+                            <div class="course-tags">
+                                <span class="tag">Three.js</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">React</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="course-card" data-page="courses">
+                        <div class="course-img">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div class="course-info">
+                            <h3>Digital Arts</h3>
+                            <p>Explore digital illustration, 3D modeling, animation, and visual effects.</p>
+                            <div class="course-tags">
+                                <span class="tag">3D Modeling</span>
+                                <span class="tag">Animation</span>
+                                <span class="tag">Design</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Departments Page -->
+    <div id="departments-page" class="page">
+        <div class="department-header">
+            <div class="container">
+                <h1>Our Departments</h1>
+                <p>Explore our specialized departments designed to provide comprehensive education in each field.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="department-content">
+                <div>
+                    <h2>Science & Technology</h2>
+                    <p>Our Science & Technology department features state-of-the-art laboratories and research facilities. Students engage in hands-on experiments and cutting-edge research projects.</p>
+                    <p>With access to advanced equipment and expert guidance, students develop critical thinking and problem-solving skills essential for scientific careers.</p>
+                    <div class="course-tags">
+                        <span class="tag">Physics</span>
+                        <span class="tag">Chemistry</span>
+                        <span class="tag">Biology</span>
+                        <span class="tag">Computer Science</span>
+                    </div>
+                </div>
+                <div>
+                    <h2>Arts & Humanities</h2>
+                    <p>The Arts & Humanities department fosters creativity and critical thinking through diverse disciplines including literature, history, philosophy, and visual arts.</p>
+                    <p>Our immersive 3D art galleries and virtual performance spaces provide unique platforms for students to showcase their talents and explore artistic expression.</p>
+                    <div class="course-tags">
+                        <span class="tag">Literature</span>
+                        <span class="tag">History</span>
+                        <span class="tag">Philosophy</span>
+                        <span class="tag">Visual Arts</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faculty-list">
+                <div class="section-title">
+                    <h2>Department Heads</h2>
+                </div>
+                <div class="faculty-grid">
+                    <div class="faculty-card">
+                        <div class="faculty-img">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3>Dr. Sarah Chen</h3>
+                        <p>Head of Science</p>
+                        <p>PhD in Quantum Physics</p>
+                    </div>
+                    <div class="faculty-card">
+                        <div class="faculty-img">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3>Prof. James Wilson</h3>
+                        <p>Head of Arts</p>
+                        <p>MFA in Digital Arts</p>
+                    </div>
+                    <div class="faculty-card">
+                        <div class="faculty-img">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Dr. Maria Rodriguez</h3>
+                        <p>Head of Technology</p>
+                        <p>PhD in Computer Science</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Page -->
+    <div id="courses-page" class="page">
+        <div class="department-header">
+            <div class="container">
+                <h1>Our Courses</h1>
+                <p>Browse our comprehensive course catalog designed to prepare students for future careers.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="courses-container">
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="course-info">
+                        <h3>Artificial Intelligence</h3>
+                        <p>Comprehensive AI course covering machine learning, neural networks, and practical applications.</p>
+                        <div class="course-tags">
+                            <span class="tag">Machine Learning</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">TensorFlow</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="course-info">
+                        <h3>Advanced Web Development</h3>
+                        <p>Master modern web technologies including Three.js for 3D web experiences, React, and Node.js.</p>
+                        <div class="course-tags">
+                            <span class="tag">Three.js</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">React</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <div class="course-info">
+                        <h3>3D Design & Animation</h3>
+                        <p>Create stunning 3D models and animations for the web using Blender, Three.js, and WebGL.</p>
+                        <div class="course-tags">
+                            <span class="tag">3D Modeling</span>
+                            <span class="tag">Animation</span>
+                            <span class="tag">Blender</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="course-info">
+                        <h3>Mobile App Development</h3>
+                        <p>Learn to build cross-platform mobile applications using React Native and Flutter.</p>
+                        <div class="course-tags">
+                            <span class="tag">React Native</span>
+                            <span class="tag">Flutter</span>
+                            <span class="tag">Mobile</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="course-info">
+                        <h3>Cybersecurity</h3>
+                        <p>Master the fundamentals of cybersecurity, ethical hacking, and network security.</p>
+                        <div class="course-tags">
+                            <span class="tag">Security</span>
+                            <span class="tag">Networking</span>
+                            <span class="tag">Ethical Hacking</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-img">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="course-info">
+                        <h3>Data Science</h3>
+                        <p>Learn data analysis, visualization, and machine learning techniques for real-world applications.</p>
+                        <div class="course-tags">
+                            <span class="tag">Data Analysis</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Statistics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="gallery-page" class="page">
+        <div class="department-header">
+            <div class="container">
+                <h1>Virtual Campus Gallery</h1>
+                <p>Explore our immersive 3D campus and virtual learning spaces.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <div class="gallery-img-placeholder" style="background: linear-gradient(45deg, #112240, #64ffda);"></div>
+                    <div class="gallery-overlay">
+                        <h3>3D Science Lab</h3>
+                        <p>Interactive virtual laboratory for experiments</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-placeholder" style="background: linear-gradient(45deg, #112240, #3a86ff);"></div>
+                    <div class="gallery-overlay">
+                        <h3>Virtual Library</h3>
+                        <p>Immersive 3D library with digital resources</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-placeholder" style="background: linear-gradient(45deg, #112240, #ff006e);"></div>
+                    <div class="gallery-overlay">
+                        <h3>Art Studio</h3>
+                        <p>Digital art creation space with 3D tools</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-placeholder" style="background: linear-gradient(45deg, #112240, #8338ec);"></div>
+                    <div class="gallery-overlay">
+                        <h3>Coding Workshop</h3>
+                        <p>Collaborative programming environment</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-placeholder" style="background: linear-gradient(45deg, #112240, #64ffda);"></div>
+                    <div class="gallery-overlay">
+                        <h3>VR Lecture Hall</h3>
+                        <p>Immersive virtual classroom experience</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-placeholder" style="background: linear-gradient(45deg, #112240, #3a86ff);"></div>
+                    <div class="gallery-overlay">
+                        <h3>Robotics Lab</h3>
+                        <p>3D simulation of robotics projects</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page">
+        <div class="department-header">
+            <div class="container">
+                <h1>About Bihishty School</h1>
+                <p>Pioneering the future of education with immersive technology.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Vision</h3>
+                    <p>Bihishty School was founded with a vision to revolutionize education through immersive technology. We believe that learning should be engaging, interactive, and accessible to all.</p>
+                    <p>Our 3D virtual campus provides students with unparalleled learning experiences, combining traditional educational values with cutting-edge technology.</p>
+                    <p>We're committed to preparing students for the careers of tomorrow by teaching them the skills they need in an increasingly digital world.</p>
+                </div>
+                <div class="about-text">
+                    <h3>Technical Showcase</h3>
+                    <p>This portfolio website demonstrates advanced web development skills using Three.js for immersive 3D experiences. The multi-page architecture showcases:</p>
+                    <p><strong>Three.js Mastery:</strong> Real-time 3D rendering with interactive elements.</p>
+                    <p><strong>Responsive Design:</strong> Seamless experience across all devices.</p>
+                    <p><strong>Dynamic Navigation:</strong> Smooth page transitions without reloading.</p>
+                    <p><strong>Performance Optimization:</strong> Efficient 3D rendering for smooth interactions.</p>
+                </div>
+            </div>
+            <div class="about-stats">
+                <div class="stat">
+                    <div class="stat-number" id="studentCount">0</div>
+                    <div class="stat-label">Virtual Students</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="courseCount">0</div>
+                    <div class="stat-label">3D Courses</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="facultyCount">0</div>
+                    <div class="stat-label">Expert Faculty</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="techCount">0</div>
+                    <div class="stat-label">Technologies</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page">
+        <div class="department-header">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Get in touch with Bihishty School for admissions, partnerships, or inquiries.</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Virtual Campus</h3>
+                            <p>3D Educational District, Digital Realm</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+1 (555) BIHISHTY</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>admissions@bihishty.edu</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Office Hours</h3>
+                            <p>Mon-Fri: 8:00 AM - 6:00 PM (Virtual)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send a Message</h3>
+                    <form id="messageForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="admissions">Admissions Inquiry</option>
+                                <option value="courses">Course Information</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="partnership">Partnership Opportunity</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="cta-button primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        Bihishty School
+                    </div>
+                    <p>An immersive 3D educational experience showcasing cutting-edge web development with Three.js. This portfolio project demonstrates skills that will impress any tech company.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Navigation</h3>
+                    <ul>
+                        <li><a href="#" class="footer-nav" data-page="home">Home</a></li>
+                        <li><a href="#" class="footer-nav" data-page="departments">Departments</a></li>
+                        <li><a href="#" class="footer-nav" data-page="courses">Courses</a></li>
+                        <li><a href="#" class="footer-nav" data-page="gallery">Gallery</a></li>
+                        <li><a href="#" class="footer-nav" data-page="about">About</a></li>
+                        <li><a href="#" class="footer-nav" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to receive updates on new courses and virtual events.</p>
+                    <div class="newsletter-form">
+                        <input type="email" id="newsletterEmail" placeholder="Your email address">
+                        <button type="button" id="subscribeBtn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 Bihishty School | Immersive 3D Education Portfolio | Built with Three.js, HTML5, CSS3 & JavaScript</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Three.js Scene Setup
+        let scene, camera, renderer, controls;
+        let cubes = [];
+        let spheres = [];
+        let particles = [];
+        let is3DActive = true;
+        let clock = new THREE.Clock();
+        let currentPage = 'home';
+        
+        // Initialize Three.js Scene
+        function initThreeJS() {
+            // Scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0a192f);
+            scene.fog = new THREE.Fog(0x0a192f, 10, 100);
+            
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 8, 20);
+            
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            
+            const container = document.getElementById('three-container');
+            container.appendChild(renderer.domElement);
+            
+            // Orbit Controls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.minDistance = 5;
+            controls.maxDistance = 50;
+            controls.maxPolarAngle = Math.PI / 2;
+            
+            // Enhanced Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0x64ffda, 0.8);
+            directionalLight.position.set(10, 20, 5);
+            directionalLight.castShadow = true;
+            directionalLight.shadow.mapSize.width = 2048;
+            directionalLight.shadow.mapSize.height = 2048;
+            scene.add(directionalLight);
+            
+            const pointLight = new THREE.PointLight(0x3a86ff, 0.5, 100);
+            pointLight.position.set(-10, 10, 10);
+            scene.add(pointLight);
+            
+            const pointLight2 = new THREE.PointLight(0xff006e, 0.4, 100);
+            pointLight2.position.set(10, 5, -10);
+            scene.add(pointLight2);
+            
+            // Create floating geometric shapes
+            createFloatingShapes();
+            
+            // Create enhanced school building structure
+            createEnhancedSchoolStructure();
+            
+            // Create particle system
+            createParticleSystem();
+            
+            // Handle window resize
+            window.addEventListener('resize', onWindowResize);
+            
+            // Start animation
+            animate();
+        }
+        
+        // Create floating geometric shapes
+        function createFloatingShapes() {
+            const geometryTypes = [
+                new THREE.BoxGeometry(1, 1, 1),
+                new THREE.SphereGeometry(0.7, 16, 16),
+                new THREE.ConeGeometry(0.7, 1.5, 16),
+                new THREE.TorusGeometry(0.6, 0.2, 16, 100),
+                new THREE.OctahedronGeometry(0.8, 0),
+                new THREE.DodecahedronGeometry(0.7, 0)
+            ];
+            
+            const colors = [0x64ffda, 0x3a86ff, 0xff006e, 0x8338ec, 0xfb5607, 0xffbe0b];
+            
+            for (let i = 0; i < 20; i++) {
+                const geometry = geometryTypes[Math.floor(Math.random() * geometryTypes.length)];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const material = new THREE.MeshStandardMaterial({ 
+                    color: color,
+                    metalness: 0.3,
+                    roughness: 0.4,
+                    emissive: color,
+                    emissiveIntensity: 0.1
+                });
+                
+                const mesh = new THREE.Mesh(geometry, material);
+                
+                // Random position
+                mesh.position.set(
+                    (Math.random() - 0.5) * 40,
+                    Math.random() * 15 + 5,
+                    (Math.random() - 0.5) * 40
+                );
+                
+                // Random rotation
+                mesh.rotation.set(
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI,
+                    Math.random() * Math.PI
+                );
+                
+                // Random scale
+                const scale = Math.random() * 0.8 + 0.5;
+                mesh.scale.set(scale, scale, scale);
+                
+                // Add to scene
+                scene.add(mesh);
+                
+                // Store references for animation
+                if (geometry.type === 'BoxGeometry') {
+                    cubes.push(mesh);
+                } else if (geometry.type === 'SphereGeometry') {
+                    spheres.push(mesh);
+                }
+                
+                // Store for animation
+                mesh.userData = {
+                    speed: Math.random() * 0.02 + 0.01,
+                    rotationSpeed: Math.random() * 0.02 + 0.01,
+                    floatHeight: Math.random() * 0.5 + 0.2,
+                    originalY: mesh.position.y,
+                    pulseSpeed: Math.random() * 0.5 + 0.2
+                };
+            }
+        }
+        
+        // Create enhanced school building structure
+        function createEnhancedSchoolStructure() {
+            // Main building
+            const buildingGeometry = new THREE.BoxGeometry(10, 8, 15);
+            const buildingMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x112240,
+                metalness: 0.3,
+                roughness: 0.6
+            });
+            const building = new THREE.Mesh(buildingGeometry, buildingMaterial);
+            building.position.set(0, 4, 0);
+            building.castShadow = true;
+            building.receiveShadow = true;
+            scene.add(building);
+            
+            // Roof
+            const roofGeometry = new THREE.ConeGeometry(6, 4, 4);
+            const roofMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x64ffda,
+                metalness: 0.5,
+                roughness: 0.5,
+                emissive: 0x64ffda,
+                emissiveIntensity: 0.1
+            });
+            const roof = new THREE.Mesh(roofGeometry, roofMaterial);
+            roof.position.set(0, 10, 0);
+            roof.rotation.y = Math.PI / 4;
+            roof.castShadow = true;
+            scene.add(roof);
+            
+            // Decorative elements on roof
+            const roofSphereGeometry = new THREE.SphereGeometry(0.5, 16, 16);
+            const roofSphereMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0xff006e,
+                emissive: 0xff006e,
+                emissiveIntensity: 0.3
+            });
+            const roofSphere = new THREE.Mesh(roofSphereGeometry, roofSphereMaterial);
+            roofSphere.position.set(0, 12, 0);
+            scene.add(roofSphere);
+            
+            // Windows with glowing effect
+            const windowGeometry = new THREE.BoxGeometry(2, 2, 0.1);
+            const windowMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x3a86ff,
+                emissive: 0x3a86ff,
+                emissiveIntensity: 0.5,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            // Add windows to building
+            const windowPositions = [
+                [-3.5, 4, 7.6], [0, 4, 7.6], [3.5, 4, 7.6],
+                [-3.5, 1, 7.6], [0, 1, 7.6], [3.5, 1, 7.6],
+                [-3.5, 4, -7.6], [0, 4, -7.6], [3.5, 4, -7.6],
+                [-3.5, 1, -7.6], [0, 1, -7.6], [3.5, 1, -7.6],
+                [7.6, 4, -3.5], [7.6, 4, 0], [7.6, 4, 3.5],
+                [7.6, 1, -3.5], [7.6, 1, 0], [7.6, 1, 3.5],
+                [-7.6, 4, -3.5], [-7.6, 4, 0], [-7.6, 4, 3.5],
+                [-7.6, 1, -3.5], [-7.6, 1, 0], [-7.6, 1, 3.5]
+            ];
+            
+            windowPositions.forEach(pos => {
+                const window = new THREE.Mesh(windowGeometry, windowMaterial);
+                window.position.set(pos[0], pos[1], pos[2]);
+                scene.add(window);
+                
+                // Add random glowing animation
+                window.userData = {
+                    pulseSpeed: Math.random() * 0.5 + 0.2,
+                    originalEmissiveIntensity: 0.5
+                };
+            });
+            
+            // School sign
+            const signGeometry = new THREE.BoxGeometry(8, 1, 0.2);
+            const signMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x64ffda,
+                emissive: 0x64ffda,
+                emissiveIntensity: 0.2
+            });
+            const sign = new THREE.Mesh(signGeometry, signMaterial);
+            sign.position.set(0, 0.5, 8);
+            scene.add(sign);
+            
+            // Ground with texture
+            const groundGeometry = new THREE.PlaneGeometry(100, 100, 10, 10);
+            const groundMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x0a192f,
+                metalness: 0.1,
+                roughness: 0.8
+            });
+            const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+            ground.rotation.x = -Math.PI / 2;
+            ground.position.y = -0.1;
+            ground.receiveShadow = true;
+            scene.add(ground);
+            
+            // Add decorative trees around school
+            for (let i = 0; i < 15; i++) {
+                const tree = createTree();
+                tree.position.set(
+                    (Math.random() - 0.5) * 40,
+                    0,
+                    (Math.random() - 0.5) * 40
+                );
+                scene.add(tree);
+            }
+        }
+        
+        // Create a decorative tree
+        function createTree() {
+            const treeGroup = new THREE.Group();
+            
+            // Trunk
+            const trunkGeometry = new THREE.CylinderGeometry(0.2, 0.3, 2, 8);
+            const trunkMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x8B4513,
+                roughness: 0.9
+            });
+            const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
+            trunk.position.y = 1;
+            trunk.castShadow = true;
+            treeGroup.add(trunk);
+            
+            // Leaves
+            const leavesGeometry = new THREE.ConeGeometry(1.5, 3, 8);
+            const leavesMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x228B22,
+                roughness: 0.8
+            });
+            const leaves = new THREE.Mesh(leavesGeometry, leavesMaterial);
+            leaves.position.y = 3;
+            leaves.castShadow = true;
+            treeGroup.add(leaves);
+            
+            return treeGroup;
+        }
+        
+        // Create particle system
+        function createParticleSystem() {
+            const particleCount = 500;
+            const particlesGeometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const colors = new Float32Array(particleCount * 3);
+            
+            for (let i = 0; i < particleCount; i++) {
+                // Positions
+                positions[i * 3] = (Math.random() - 0.5) * 50;
+                positions[i * 3 + 1] = Math.random() * 30;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 50;
+                
+                // Colors
+                const color = new THREE.Color();
+                color.setHSL(Math.random(), 0.8, 0.7);
+                colors[i * 3] = color.r;
+                colors[i * 3 + 1] = color.g;
+                colors[i * 3 + 2] = color.b;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.2,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.6
+            });
+            
+            const particleSystem = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particleSystem);
+            particles.push(particleSystem);
+            
+            // Store for animation
+            particleSystem.userData = {
+                speed: 0.1,
+                originalPositions: positions.slice()
+            };
+        }
+        
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const delta = clock.getDelta();
+            const time = clock.getElapsedTime();
+            
+            // Animate cubes
+            cubes.forEach(cube => {
+                cube.rotation.x += cube.userData.rotationSpeed;
+                cube.rotation.y += cube.userData.rotationSpeed * 0.7;
+                
+                // Floating animation
+                cube.position.y = cube.userData.originalY + Math.sin(time * cube.userData.speed * 3) * cube.userData.floatHeight;
+                
+                // Pulsing emissive effect
+                const emissiveIntensity = 0.1 + Math.sin(time * cube.userData.pulseSpeed) * 0.05;
+                cube.material.emissiveIntensity = emissiveIntensity;
+            });
+            
+            // Animate spheres
+            spheres.forEach(sphere => {
+                sphere.rotation.x += sphere.userData.rotationSpeed * 0.5;
+                sphere.rotation.y += sphere.userData.rotationSpeed;
+                
+                // Floating animation
+                sphere.position.y = sphere.userData.originalY + Math.sin(time * sphere.userData.speed * 2) * sphere.userData.floatHeight;
+                
+                // Pulsing scale animation
+                const pulse = Math.sin(time * sphere.userData.speed * 4) * 0.1 + 1;
+                sphere.scale.set(pulse, pulse, pulse);
+                
+                // Pulsing emissive effect
+                const emissiveIntensity = 0.1 + Math.sin(time * sphere.userData.pulseSpeed) * 0.1;
+                sphere.material.emissiveIntensity = emissiveIntensity;
+            });
+            
+            // Animate particles
+            particles.forEach(particleSystem => {
+                const positions = particleSystem.geometry.attributes.position.array;
+                const originalPositions = particleSystem.userData.originalPositions;
+                
+                for (let i = 0; i < positions.length; i += 3) {
+                    positions[i + 1] = originalPositions[i + 1] + Math.sin(time * 0.5 + i * 0.01) * 2;
+                }
+                
+                particleSystem.geometry.attributes.position.needsUpdate = true;
+                particleSystem.rotation.y = time * 0.05;
+            });
+            
+            // Update controls
+            controls.update();
+            
+            // Render scene
+            renderer.render(scene, camera);
+        }
+        
+        // Handle window resize
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+        
+        // Toggle 3D visibility
+        function toggle3D() {
+            is3DActive = !is3DActive;
+            const container = document.getElementById('three-container');
+            const toggleBtn = document.getElementById('toggle3D');
+            
+            if (is3DActive) {
+                container.style.opacity = '0.9';
+                toggleBtn.innerHTML = '<i class="fas fa-cube"></i>';
+                toggleBtn.style.backgroundColor = '#64ffda';
+                toggleBtn.style.color = '#0a192f';
+            } else {
+                container.style.opacity = '0.1';
+                toggleBtn.innerHTML = '<i class="fas fa-eye"></i>';
+                toggleBtn.style.backgroundColor = '#3a86ff';
+                toggleBtn.style.color = '#ffffff';
+            }
+        }
+        
+        // Switch between pages
+        function switchPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active-page');
+                if (link.getAttribute('data-page') === pageId.replace('-page', '')) {
+                    link.classList.add('active-page');
+                }
+            });
+            
+            // Update current page
+            currentPage = pageId.replace('-page', '');
+            
+            // Show/hide back to home button
+            const backHomeBtn = document.getElementById('backHome');
+            if (currentPage === 'home') {
+                backHomeBtn.style.display = 'none';
+            } else {
+                backHomeBtn.style.display = 'flex';
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Add 3D effect based on page
+            addPageSpecific3DEffects(currentPage);
+        }
+        
+        // Add page-specific 3D effects
+        function addPageSpecific3DEffects(page) {
+            if (!is3DActive) return;
+            
+            // Clear any existing effects
+            scene.children = scene.children.filter(child => 
+                !child.userData || !child.userData.isPageEffect
+            );
+            
+            // Add effects based on page
+            switch(page) {
+                case 'home':
+                    createHomePageEffects();
+                    break;
+                case 'departments':
+                    createDepartmentsPageEffects();
+                    break;
+                case 'courses':
+                    createCoursesPageEffects();
+                    break;
+                case 'gallery':
+                    createGalleryPageEffects();
+                    break;
+                case 'about':
+                    createAboutPageEffects();
+                    break;
+                case 'contact':
+                    createContactPageEffects();
+                    break;
+            }
+        }
+        
+        // Create home page effects
+        function createHomePageEffects() {
+            // Add floating "Bihishty" text in 3D
+            const textGeometry = new THREE.TextGeometry('BIHISHTY', {
+                font: new THREE.Font(/* You would load a font here */),
+                size: 2,
+                height: 0.5,
+                curveSegments: 12,
+                bevelEnabled: true,
+                bevelThickness: 0.1,
+                bevelSize: 0.1,
+                bevelOffset: 0,
+                bevelSegments: 5
+            });
+            
+            // Since we don't have a font loaded, we'll use cubes as placeholders
+            for (let i = 0; i < 8; i++) {
+                const letterCube = new THREE.BoxGeometry(1, 2, 0.5);
+                const letterMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0x64ffda,
+                    emissive: 0x64ffda,
+                    emissiveIntensity: 0.3
+                });
+                const letter = new THREE.Mesh(letterCube, letterMaterial);
+                letter.position.set((i - 3.5) * 1.5, 15, -10);
+                letter.userData = { isPageEffect: true };
+                scene.add(letter);
+            }
+        }
+        
+        // Create departments page effects
+        function createDepartmentsPageEffects() {
+            // Create floating department symbols
+            const departmentSymbols = [
+                { shape: 'flask', color: 0x64ffda },
+                { shape: 'palette', color: 0x3a86ff },
+                { shape: 'laptop', color: 0xff006e },
+                { shape: 'book', color: 0x8338ec }
+            ];
+            
+            departmentSymbols.forEach((symbol, index) => {
+                let geometry;
+                if (symbol.shape === 'flask') {
+                    geometry = new THREE.CylinderGeometry(0.5, 0.3, 2, 8);
+                } else if (symbol.shape === 'palette') {
+                    geometry = new THREE.CircleGeometry(1, 8);
+                } else {
+                    geometry = new THREE.BoxGeometry(1.5, 1, 0.5);
+                }
+                
+                const material = new THREE.MeshStandardMaterial({ 
+                    color: symbol.color,
+                    emissive: symbol.color,
+                    emissiveIntensity: 0.3
+                });
+                
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.set(
+                    (index - 1.5) * 4,
+                    12,
+                    -5
+                );
+                mesh.rotation.y = Math.PI / 4;
+                mesh.userData = { 
+                    isPageEffect: true,
+                    originalY: mesh.position.y
+                };
+                scene.add(mesh);
+            });
+        }
+        
+        // Create courses page effects
+        function createCoursesPageEffects() {
+            // Create floating course icons
+            for (let i = 0; i < 6; i++) {
+                const geometry = new THREE.IcosahedronGeometry(1, 0);
+                const material = new THREE.MeshStandardMaterial({ 
+                    color: 0x64ffda,
+                    emissive: 0x64ffda,
+                    emissiveIntensity: 0.2,
+                    wireframe: true
+                });
+                
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.set(
+                    (i - 2.5) * 3,
+                    10 + Math.sin(i) * 2,
+                    -8
+                );
+                mesh.userData = { 
+                    isPageEffect: true,
+                    rotationSpeed: 0.01 * (i + 1)
+                };
+                scene.add(mesh);
+            }
+        }
+        
+        // Create other page effects (simplified for brevity)
+        function createGalleryPageEffects() {
+            // Create floating frames
+            for (let i = 0; i < 4; i++) {
+                const frameGeometry = new THREE.BoxGeometry(3, 2, 0.1);
+                const frameMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0x3a86ff,
+                    emissive: 0x3a86ff,
+                    emissiveIntensity: 0.1
+                });
+                
+                const frame = new THREE.Mesh(frameGeometry, frameMaterial);
+                frame.position.set(
+                    (i - 1.5) * 4,
+                    12,
+                    -6
+                );
+                frame.userData = { isPageEffect: true };
+                scene.add(frame);
+                
+                // Inner picture
+                const pictureGeometry = new THREE.BoxGeometry(2.8, 1.8, 0.05);
+                const pictureMaterial = new THREE.MeshStandardMaterial({ 
+                    color: 0x112240
+                });
+                
+                const picture = new THREE.Mesh(pictureGeometry, pictureMaterial);
+                picture.position.set(0, 0, 0.1);
+                frame.add(picture);
+            }
+        }
+        
+        function createAboutPageEffects() {
+            // Create floating info panels
+            const panelGeometry = new THREE.BoxGeometry(4, 3, 0.2);
+            const panelMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x64ffda,
+                emissive: 0x64ffda,
+                emissiveIntensity: 0.1,
+                transparent: true,
+                opacity: 0.7
+            });
+            
+            const panel = new THREE.Mesh(panelGeometry, panelMaterial);
+            panel.position.set(0, 12, -5);
+            panel.userData = { isPageEffect: true };
+            scene.add(panel);
+        }
+        
+        function createContactPageEffects() {
+            // Create floating contact symbols
+            const symbols = ['envelope', 'phone', 'map-marker', 'clock'];
+            
+            symbols.forEach((symbol, index) => {
+                const geometry = new THREE.BoxGeometry(1, 1, 0.2);
+                const material = new THREE.MeshStandardMaterial({ 
+                    color: 0x3a86ff,
+                    emissive: 0x3a86ff,
+                    emissiveIntensity: 0.2
+                });
+                
+                const mesh = new THREE.Mesh(geometry, material);
+                mesh.position.set(
+                    (index - 1.5) * 3,
+                    10,
+                    -7
+                );
+                mesh.userData = { isPageEffect: true };
+                scene.add(mesh);
+            });
+        }
+        
+        // Animate counter values
+        function animateCounter(elementId, targetValue, duration = 2000) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            
+            let startValue = 0;
+            const increment = targetValue / (duration / 16);
+            let currentValue = 0;
+            
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= targetValue) {
+                    element.textContent = targetValue;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(currentValue);
+                }
+            }, 16);
+        }
+        
+        // Form submission handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! This is a portfolio demo, so the message was not actually sent.');
+            document.getElementById('messageForm').reset();
+        }
+        
+        // Newsletter subscription handler
+        function handleSubscribe() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                alert('Thank you for subscribing to Bihishty School updates!');
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Three.js
+            initThreeJS();
+            
+            // Set up event listeners
+            document.getElementById('toggle3D').addEventListener('click', toggle3D);
+            document.getElementById('backHome').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchPage('home-page');
+            });
+            document.getElementById('messageForm').addEventListener('submit', handleFormSubmit);
+            document.getElementById('subscribeBtn').addEventListener('click', handleSubscribe);
+            
+            // Navigation links
+            document.querySelectorAll('.nav-link, .footer-nav, .feature-card, .course-card, .cta-button').forEach(element => {
+                if (element.hasAttribute('data-page')) {
+                    element.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const page = this.getAttribute('data-page');
+                        switchPage(page + '-page');
+                    });
+                }
+            });
+            
+            // Logo click
+            document.getElementById('logo').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchPage('home-page');
+            });
+            
+            // Animate counters on about page
+            setTimeout(() => {
+                animateCounter('studentCount', 1247);
+                animateCounter('courseCount', 24);
+                animateCounter('facultyCount', 48);
+                animateCounter('techCount', 12);
+            }, 1000);
+            
+            // Initialize page-specific effects
+            addPageSpecific3DEffects('home');
+        });
+    </script>
+</body>
+</html>

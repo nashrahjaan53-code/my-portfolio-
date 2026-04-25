@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbie Dream Book Club | Your Perfect Reading Escape</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffc2d6 0%, #ffebf3 50%, #ffe4ec 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Pink Theme Colors */
+        :root {
+            --pink-light: #ffebf3;
+            --pink-medium: #ffc2d6;
+            --pink-dark: #ff85b3;
+            --pink-accent: #ff4d94;
+            --purple-light: #e6d4ff;
+            --purple-medium: #c9a8ff;
+            --text-dark: #5a3d5c;
+            --text-light: #8a6b8c;
+        }
+        
+        /* Header & Navigation */
+        .header {
+            background: linear-gradient(90deg, #ffc2d6, #ff85b3);
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 133, 179, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 0px rgba(255, 77, 148, 0.3);
+        }
+        
+        .logo-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 0px rgba(255, 77, 148, 0.3);
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+        
+        .user-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .login-btn {
+            background: white;
+            color: #ff4d94;
+            border: 2px solid white;
+        }
+        
+        .register-btn {
+            background: #ff4d94;
+            color: white;
+            border: 2px solid #ff4d94;
+        }
+        
+        .user-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.3);
+        }
+        
+        /* Page System */
+        .page {
+            display: none;
+            min-height: calc(100vh - 80px);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .page-content {
+            padding: 2rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* HOME PAGE */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(255, 194, 214, 0.8), rgba(230, 212, 255, 0.8));
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(255, 133, 179, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4d94;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            z-index: 2;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(90, 61, 92, 0.2);
+        }
+        
+        .hero-decoration {
+            position: absolute;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 1;
+        }
+        
+        .decoration-1 {
+            top: -30px;
+            left: -30px;
+            transform: rotate(-15deg);
+        }
+        
+        .decoration-2 {
+            bottom: -40px;
+            right: -30px;
+            transform: rotate(15deg);
+        }
+        
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #ff4d94;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            font-size: 2.5rem;
+        }
+        
+        /* GENRES PAGE */
+        .genres-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 194, 214, 0.8), rgba(230, 212, 255, 0.8));
+            border-radius: 30px;
+        }
+        
+        .genres-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4d94;
+            margin-bottom: 1rem;
+        }
+        
+        .genres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .genre-page-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(255, 133, 179, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .genre-page-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(255, 133, 179, 0.3);
+        }
+        
+        .genre-page-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .genre-page-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .genre-page-card:hover .genre-page-image img {
+            transform: scale(1.1);
+        }
+        
+        .genre-page-info {
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .genre-page-name {
+            font-size: 2rem;
+            color: #ff4d94;
+            margin-bottom: 1rem;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .genre-page-count {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .genre-page-description {
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* AUTHORS PAGE */
+        .authors-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 194, 214, 0.8), rgba(230, 212, 255, 0.8));
+            border-radius: 30px;
+        }
+        
+        .authors-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4d94;
+            margin-bottom: 1rem;
+        }
+        
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        
+        .author-page-card {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(255, 133, 179, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        .author-page-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 133, 179, 0.3);
+        }
+        
+        .author-page-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 5px solid #ffc2d6;
+        }
+        
+        .author-page-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-page-info {
+            flex: 1;
+        }
+        
+        .author-page-name {
+            font-size: 1.8rem;
+            color: #ff4d94;
+            margin-bottom: 0.5rem;
+        }
+        
+        .author-page-bio {
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .author-page-books {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .book-tag {
+            background: #ffebf3;
+            color: #ff4d94;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* BESTSELLERS PAGE */
+        .bestsellers-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 194, 214, 0.8), rgba(230, 212, 255, 0.8));
+            border-radius: 30px;
+        }
+        
+        .bestsellers-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4d94;
+            margin-bottom: 1rem;
+        }
+        
+        .bestsellers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        /* NEW RELEASES PAGE */
+        .newreleases-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 194, 214, 0.8), rgba(230, 212, 255, 0.8));
+            border-radius: 30px;
+        }
+        
+        .newreleases-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4d94;
+            margin-bottom: 1rem;
+        }
+        
+        .newreleases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        /* Common Book Card */
+        .book-page-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(255, 133, 179, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .book-page-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 133, 179, 0.3);
+        }
+        
+        .book-page-image {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .book-page-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .book-page-card:hover .book-page-image img {
+            transform: scale(1.05);
+        }
+        
+        .book-page-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff4d94;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .book-page-info {
+            padding: 2rem;
+        }
+        
+        .book-page-title {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+        
+        .book-page-author {
+            color: #ff4d94;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .book-page-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .book-page-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .book-page-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff4d94;
+        }
+        
+        .book-page-btn {
+            background: #ffc2d6;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            color: #ff4d94;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .book-page-btn:hover {
+            background: #ff4d94;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(90deg, #ff85b3, #ff4d94);
+            color: white;
+            padding: 3rem;
+            margin-top: 4rem;
+            border-radius: 30px 30px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            color: #ffe4ec;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Modal Windows */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(90, 61, 92, 0.3);
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ffebf3;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #ff4d94;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .modal-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff4d94;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ffc2d6;
+            border-radius: 15px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #ff4d94;
+            box-shadow: 0 0 0 3px rgba(255, 77, 148, 0.2);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #ff4d94;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .submit-btn:hover {
+            background: #ff3385;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.3);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-light);
+        }
+        
+        .form-footer a {
+            color: #ff4d94;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Cart Icon */
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4d94;
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* User Menu */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .user-greeting {
+            font-weight: 600;
+            color: white;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: white;
+            color: #ff4d94;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-content {
+                padding: 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .genres-grid,
+            .authors-grid,
+            .bestsellers-grid,
+            .newreleases-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .author-page-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="#" class="logo" data-page="home">
+            <div class="logo-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div class="logo-text">Barbie Dream Book Club</div>
+        </a>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" class="nav-link" data-page="genres"><i class="fas fa-tags"></i> Genres</a></li>
+                <li><a href="#" class="nav-link" data-page="authors"><i class="fas fa-user-pen"></i> Authors</a></li>
+                <li><a href="#" class="nav-link" data-page="bestsellers"><i class="fas fa-crown"></i> Bestsellers</a></li>
+                <li><a href="#" class="nav-link" data-page="newreleases"><i class="fas fa-star"></i> New Releases</a></li>
+            </ul>
+        </nav>
+        
+        <div class="user-actions">
+            <div class="cart-icon" id="cart-icon">
+                <i class="fas fa-shopping-bag" style="font-size: 1.5rem; color: white;"></i>
+                <span class="cart-badge" id="cart-count">3</span>
+            </div>
+            
+            <div id="guest-buttons">
+                <button class="user-btn login-btn" id="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="user-btn register-btn" id="register-btn">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </div>
+            
+            <div id="user-menu" style="display: none;">
+                <div class="user-menu">
+                    <span class="user-greeting">Welcome, <span id="username-display">User</span>!</span>
+                    <button class="logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ========== HOME PAGE ========== -->
+    <div class="page active" id="home-page">
+        <div class="page-content">
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">Your Perfect Reading Escape</h1>
+                    <p class="hero-subtitle">Discover thousands of books across every genre imaginable. From romance to mystery, fantasy to biography, find your next favorite book in our magical collection!</p>
+                    <button class="submit-btn" style="width: auto; padding: 1rem 2.5rem; display: inline-flex; align-items: center; gap: 10px;" data-page="genres">
+                        <i class="fas fa-magic"></i> Explore Magical Books
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Beautiful Book Collection">
+                </div>
+                <div class="hero-decoration decoration-1">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="hero-decoration decoration-2">
+                    <i class="fas fa-star"></i>
+                </div>
+            </section>
+            
+            <section>
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-fire"></i> Trending Now</h2>
+                </div>
+                
+                <div class="bestsellers-grid">
+                    <!-- Book 1 -->
+                    <div class="book-page-card" data-book-id="1">
+                        <div class="book-page-image">
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Book Cover">
+                            <span class="book-page-badge">Bestseller</span>
+                        </div>
+                        <div class="book-page-info">
+                            <h3 class="book-page-title">The Midnight Library</h3>
+                            <p class="book-page-author">by Matt Haig</p>
+                            <p class="book-page-description">Between life and death there is a library, and within that library, the shelves go on forever. Every book provides a chance to try another life you could have lived.</p>
+                            <div class="book-page-footer">
+                                <span class="book-page-price">$14.99</span>
+                                <button class="book-page-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 2 -->
+                    <div class="book-page-card" data-book-id="2">
+                        <div class="book-page-image">
+                            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1098&q=80" alt="Book Cover">
+                            <span class="book-page-badge">Bestseller</span>
+                        </div>
+                        <div class="book-page-info">
+                            <h3 class="book-page-title">The Seven Husbands of Evelyn Hugo</h3>
+                            <p class="book-page-author">by Taylor Jenkins Reid</p>
+                            <p class="book-page-description">Aging and reclusive Hollywood movie icon Evelyn Hugo is finally ready to tell the truth about her glamorous life and scandalous loves.</p>
+                            <div class="book-page-footer">
+                                <span class="book-page-price">$16.99</span>
+                                <button class="book-page-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 3 -->
+                    <div class="book-page-card" data-book-id="3">
+                        <div class="book-page-image">
+                            <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1112&q=80" alt="Book Cover">
+                            <span class="book-page-badge">Bestseller</span>
+                        </div>
+                        <div class="book-page-info">
+                            <h3 class="book-page-title">Project Hail Mary</h3>
+                            <p class="book-page-author">by Andy Weir</p>
+                            <p class="book-page-description">Ryland Grace is the sole survivor on a desperate, last-chance mission—and if he fails, humanity and the earth itself will perish.</p>
+                            <div class="book-page-footer">
+                                <span class="book-page-price">$18.99</span>
+                                <button class="book-page-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- ========== GENRES PAGE ========== -->
+    <div class="page" id="genres-page">
+        <div class="page-content">
+            <div class="genres-header">
+                <h1>Explore All Genres</h1>
+                <p>Discover books from every genre imaginable. Find your next favorite read!</p>
+            </div>
+            
+            <div class="genres-grid">
+                <!-- Romance Genre -->
+                <div class="genre-page-card" data-genre="romance">
+                    <div class="genre-page-image">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1098&q=80" alt="Romance Books">
+                    </div>
+                    <div class="genre-page-info">
+                        <h2 class="genre-page-name">Romance</h2>
+                        <p class="genre-page-count">1,245 Books Available</p>
+                        <p class="genre-page-description">Fall in love with stories of passion, heartbreak, and happily-ever-afters. From sweet contemporary romance to steamy historical dramas.</p>
+                        <button class="book-page-btn" style="width: 100%;">Browse Romance</button>
+                    </div>
+                </div>
+                
+                <!-- Fantasy Genre -->
+                <div class="genre-page-card" data-genre="fantasy">
+                    <div class="genre-page-image">
+                        <img src="https://images.unsplash.com/photo-1531901599638-a88c5bc9f03f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Fantasy Books">
+                    </div>
+                    <div class="genre-page-info">
+                        <h2 class="genre-page-name">Fantasy</h2>
+                        <p class="genre-page-count">892 Books Available</p>
+                        <p class="genre-page-description">Journey to magical realms, meet mythical creatures, and embark on epic quests. From high fantasy to urban magical realism.</p>
+                        <button class="book-page-btn" style="width: 100%;">Browse Fantasy</button>
+                    </div>
+                </div>
+                
+                <!-- Mystery Genre -->
+                <div class="genre-page-card" data-genre="mystery">
+                    <div class="genre-page-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Mystery Books">
+                    </div>
+                    <div class="genre-page-info">
+                        <h2 class="genre-page-name">Mystery & Thriller</h2>
+                        <p class="genre-page-count">756 Books Available</p>
+                        <p class="genre-page-description">Unravel puzzles, solve crimes, and experience heart-pounding suspense. From cozy mysteries to psychological thrillers.</p>
+                        <button class="book-page-btn" style="width: 100%;">Browse Mystery</button>
+                    </div>
+                </div>
+                
+                <!-- Sci-Fi Genre -->
+                <div class="genre-page-card" data-genre="scifi">
+                    <div class="genre-page-image">
+                        <img src="https://images.unsplash.com/photo-1535905557558-afc4877a26fc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Sci-Fi Books">
+                    </div>
+                    <div class="genre-page-info">
+                        <h2 class="genre-page-name">Science Fiction</h2>
+                        <p class="genre-page-count">678 Books Available</p>
+                        <p class="genre-page-description">Explore distant galaxies, future technologies, and alien civilizations. From hard sci-fi to space operas and dystopian futures.</p>
+                        <button class="book-page-btn" style="width: 100%;">Browse Sci-Fi</button>
+                    </div>
+                </div>
+                
+                <!-- Biography Genre -->
+                <div class="genre-page-card" data-genre="biography">
+                    <div class="genre-page-image">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Biography Books">
+                    </div>
+                    <div class="genre-page-info">
+                        <h2 class="genre-page-name">Biography & Memoir</h2>
+                        <p class="genre-page-count">543 Books Available</p>
+                        <p class="genre-page-description">Discover the real stories behind extraordinary people. From celebrity memoirs to historical figures and inspiring life stories.</p>
+                        <button class="book-page-btn" style="width: 100%;">Browse Biography</button>
+                    </div>
+                </div>
+                
+                <!-- Children's Genre -->
+                <div class="genre-page-card" data-genre="children">
+                    <div class="genre-page-image">
+                        <img src="https://images.unsplash.com/photo-1561384661-6d31f763ec2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Children's Books">
+                    </div>
+                    <div class="genre-page-info">
+                        <h2 class="genre-page-name">Children's Books</h2>
+                        <p class="genre-page-count">1,087 Books Available</p>
+                        <p class="genre-page-description">Spark imagination and foster a love of reading. From picture books for toddlers to middle-grade adventures and young adult novels.</p>
+                        <button class="book-page-btn" style="width: 100%;">Browse Children's</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== AUTHORS PAGE ========== -->
+    <div class="page" id="authors-page">
+        <div class="page-content">
+            <div class="authors-header">
+                <h1>Meet Our Authors</h1>
+                <p>Discover the talented writers behind your favorite books</p>
+            </div>
+            
+            <div class="authors-grid">
+                <!-- Author 1 -->
+                <div class="author-page-card">
+                    <div class="author-page-avatar">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1061&q=80" alt="Sarah J. Maas">
+                    </div>
+                    <div class="author-page-info">
+                        <h2 class="author-page-name">Sarah J. Maas</h2>
+                        <p class="author-page-bio">New York Times bestselling author known for her fantasy series. Her books have sold millions of copies worldwide and have been translated into 37 languages.</p>
+                        <div class="author-page-books">
+                            <span class="book-tag">A Court of Thorns and Roses</span>
+                            <span class="book-tag">Throne of Glass</span>
+                            <span class="book-tag">Crescent City</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Author 2 -->
+                <div class="author-page-card">
+                    <div class="author-page-avatar">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Taylor Jenkins Reid">
+                    </div>
+                    <div class="author-page-info">
+                        <h2 class="author-page-name">Taylor Jenkins Reid</h2>
+                        <p class="author-page-bio">American author of historical fiction and contemporary novels. Known for her deeply emotional storytelling and complex female characters.</p>
+                        <div class="author-page-books">
+                            <span class="book-tag">The Seven Husbands</span>
+                            <span class="book-tag">Daisy Jones & The Six</span>
+                            <span class="book-tag">Malibu Rising</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Author 3 -->
+                <div class="author-page-card">
+                    <div class="author-page-avatar">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Matt Haig">
+                    </div>
+                    <div class="author-page-info">
+                        <h2 class="author-page-name">Matt Haig</h2>
+                        <p class="author-page-bio">British author known for his fiction and non-fiction works that explore mental health. His novels have been translated into over 40 languages.</p>
+                        <div class="author-page-books">
+                            <span class="book-tag">The Midnight Library</span>
+                            <span class="book-tag">The Humans</span>
+                            <span class="book-tag">Reasons to Stay Alive</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Author 4 -->
+                <div class="author-page-card">
+                    <div class="author-page-avatar">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80" alt="Colleen Hoover">
+                    </div>
+                    <div class="author-page-info">
+                        <h2 class="author-page-name">Colleen Hoover</h2>
+                        <p class="author-page-bio">#1 New York Times bestselling author of romance and young adult novels. Known for her emotional storytelling that frequently tops bestseller lists.</p>
+                        <div class="author-page-books">
+                            <span class="book-tag">It Ends With Us</span>
+                            <span class="book-tag">Verity</span>
+                            <span class="book-tag">Ugly Love</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Author 5 -->
+                <div class="author-page-card">
+                    <div class="author-page-avatar">
+                        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Stephen King">
+                    </div>
+                    <div class="author-page-info">
+                        <h2 class="author-page-name">Stephen King</h2>
+                        <p class="author-page-bio">American author of horror, supernatural fiction, suspense, and fantasy novels. Described as the "King of Horror", he has published over 60 novels.</p>
+                        <div class="author-page-books">
+                            <span class="book-tag">The Shining</span>
+                            <span class="book-tag">It</span>
+                            <span class="book-tag">The Stand</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Author 6 -->
+                <div class="author-page-card">
+                    <div class="author-page-avatar">
+                        <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="J.K. Rowling">
+                    </div>
+                    <div class="author-page-info">
+                        <h2 class="author-page-name">J.K. Rowling</h2>
+                        <p class="author-page-bio">British author and philanthropist, best known for writing the Harry Potter fantasy series which has won multiple awards and sold over 500 million copies.</p>
+                        <div class="author-page-books">
+                            <span class="book-tag">Harry Potter Series</span>
+                            <span class="book-tag">The Casual Vacancy</span>
+                            <span class="book-tag">Cormoran Strike Series</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== BESTSELLERS PAGE ========== -->
+    <div class="page" id="bestsellers-page">
+        <div class="page-content">
+            <div class="bestsellers-header">
+                <h1>All-Time Bestsellers</h1>
+                <p>The books that readers can't get enough of</p>
+            </div>
+            
+            <div class="bestsellers-grid">
+                <!-- Bestseller 1 -->
+                <div class="book-page-card" data-book-id="1">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Book Cover">
+                        <span class="book-page-badge">#1 Bestseller</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">The Midnight Library</h3>
+                        <p class="book-page-author">by Matt Haig</p>
+                        <p class="book-page-description">Between life and death there is a library. Every book provides a chance to try another life you could have lived.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$14.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bestseller 2 -->
+                <div class="book-page-card" data-book-id="2">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1098&q=80" alt="Book Cover">
+                        <span class="book-page-badge">Bestseller</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">The Seven Husbands of Evelyn Hugo</h3>
+                        <p class="book-page-author">by Taylor Jenkins Reid</p>
+                        <p class="book-page-description">Aging Hollywood icon Evelyn Hugo is finally ready to tell the truth about her glamorous life and scandalous loves.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$16.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bestseller 3 -->
+                <div class="book-page-card" data-book-id="3">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1112&q=80" alt="Book Cover">
+                        <span class="book-page-badge">Bestseller</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">Project Hail Mary</h3>
+                        <p class="book-page-author">by Andy Weir</p>
+                        <p class="book-page-description">Ryland Grace is the sole survivor on a desperate, last-chance mission to save humanity and Earth itself.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$18.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bestseller 4 -->
+                <div class="book-page-card" data-book-id="4">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Book Cover">
+                        <span class="book-page-badge">Bestseller</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">It Ends With Us</h3>
+                        <p class="book-page-author">by Colleen Hoover</p>
+                        <p class="book-page-description">Lily hasn't always had it easy, but that's never stopped her from working hard for the life she wants.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$15.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bestseller 5 -->
+                <div class="book-page-card" data-book-id="5">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Book Cover">
+                        <span class="book-page-badge">Bestseller</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">The Paris Apartment</h3>
+                        <p class="book-page-author">by Lucy Foley</p>
+                        <p class="book-page-description">Jess needs a fresh start. She's broke and alone, and she's just left her job under less than ideal circumstances.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$17.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bestseller 6 -->
+                <div class="book-page-card" data-book-id="6">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1076&q=80" alt="Book Cover">
+                        <span class="book-page-badge">Bestseller</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">Lessons in Chemistry</h3>
+                        <p class="book-page-author">by Bonnie Garmus</p>
+                        <p class="book-page-description">Chemist Elizabeth Zott is not your average woman. In fact, Elizabeth Zott would be the first to point out that there is no such thing.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$19.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== NEW RELEASES PAGE ========== -->
+    <div class="page" id="newreleases-page">
+        <div class="page-content">
+            <div class="newreleases-header">
+                <h1>New & Upcoming Releases</h1>
+                <p>Discover the latest books fresh off the press</p>
+            </div>
+            
+            <div class="newreleases-grid">
+                <!-- New Release 1 -->
+                <div class="book-page-card" data-book-id="7">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1090&q=80" alt="Book Cover">
+                        <span class="book-page-badge" style="background: #c9a8ff;">New Release</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">The House in the Cerulean Sea</h3>
+                        <p class="book-page-author">by T.J. Klune</p>
+                        <p class="book-page-description">A magical island. A dangerous task. A burning secret. Linus Baker leads a quiet, solitary life. At forty, he lives in a tiny house with a devious cat and his old records.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$16.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- New Release 2 -->
+                <div class="book-page-card" data-book-id="8">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Book Cover">
+                        <span class="book-page-badge" style="background: #c9a8ff;">New Release</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">Tomorrow, and Tomorrow, and Tomorrow</h3>
+                        <p class="book-page-author">by Gabrielle Zevin</p>
+                        <p class="book-page-description">In this exhilarating novel, two friends—often in love, but never lovers—come together as creative partners in the world of video game design.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$18.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- New Release 3 -->
+                <div class="book-page-card" data-book-id="9">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Book Cover">
+                        <span class="book-page-badge" style="background: #c9a8ff;">New Release</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">The Paris Apartment</h3>
+                        <p class="book-page-author">by Lucy Foley</p>
+                        <p class="book-page-description">Welcome to No. 12 rue des Amants, a beautiful old apartment block far from the glittering lights of the Eiffel Tower.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$17.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- New Release 4 -->
+                <div class="book-page-card" data-book-id="10">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Book Cover">
+                        <span class="book-page-badge" style="background: #c9a8ff;">Coming Soon</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">The Golden Enclaves</h3>
+                        <p class="book-page-author">by Naomi Novik</p>
+                        <p class="book-page-description">The one thing you never talk about while you're in the Scholomance is what you'll do when you get out. Not even the richest enclaver would tempt fate that way.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$21.99</span>
+                            <button class="book-page-btn">Pre-order</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- New Release 5 -->
+                <div class="book-page-card" data-book-id="11">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Book Cover">
+                        <span class="book-page-badge" style="background: #c9a8ff;">New Release</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">The Winners</h3>
+                        <p class="book-page-author">by Fredrik Backman</p>
+                        <p class="book-page-description">Two years have passed since the events that no one wants to think about. Everyone has tried to move on, but there's something about this place that prevents it.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$22.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- New Release 6 -->
+                <div class="book-page-card" data-book-id="12">
+                    <div class="book-page-image">
+                        <img src="https://images.unsplash.com/photo-1621351183012-e2f9972dd9bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Book Cover">
+                        <span class="book-page-badge" style="background: #c9a8ff;">New Release</span>
+                    </div>
+                    <div class="book-page-info">
+                        <h3 class="book-page-title">Carrie Soto Is Back</h3>
+                        <p class="book-page-author">by Taylor Jenkins Reid</p>
+                        <p class="book-page-description">Carrie Soto is fierce, and her determination to win at any cost has not made her popular. By the time she retires from tennis, she is the best player the world has ever seen.</p>
+                        <div class="book-page-footer">
+                            <span class="book-page-price">$19.99</span>
+                            <button class="book-page-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Barbie Dream Book Club</h3>
+                <p>Your magical destination for discovering amazing books across all genres. Find your next reading adventure with us!</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#" data-page="home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#" data-page="genres"><i class="fas fa-chevron-right"></i> Genres</a></li>
+                    <li><a href="#" data-page="authors"><i class="fas fa-chevron-right"></i> Authors</a></li>
+                    <li><a href="#" data-page="bestsellers"><i class="fas fa-chevron-right"></i> Bestsellers</a></li>
+                    <li><a href="#" data-page="newreleases"><i class="fas fa-chevron-right"></i> New Releases</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Help & Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Shipping Info</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Return Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Dream Avenue, Bookland</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> (555) 123-4567</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> info@barbiebookclub.com</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Barbie Dream Book Club. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #ffebf3;"></i> for book lovers everywhere</p>
+        </div>
+    </footer>
+    
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-login">&times;</button>
+            <h2 class="modal-title">Welcome Back!</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign In</button>
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="#" id="show-register">Register here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-register">&times;</button>
+            <h2 class="modal-title">Join Our Book Club!</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" class="form-control" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" class="form-control" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" class="form-control" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="show-login">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation System
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all page elements
+            const pages = {
+                home: document.getElementById('home-page'),
+                genres: document.getElementById('genres-page'),
+                authors: document.getElementById('authors-page'),
+                bestsellers: document.getElementById('bestsellers-page'),
+                newreleases: document.getElementById('newreleases-page')
+            };
+            
+            // Get all navigation links
+            const navLinks = document.querySelectorAll('[data-page]');
+            const navMenuLinks = document.querySelectorAll('.nav-link');
+            
+            // Initialize - Show home page
+            showPage('home');
+            
+            // Add click event to all navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    
+                    // Update active nav link
+                    navMenuLinks.forEach(navLink => {
+                        if (navLink.getAttribute('data-page') === pageId) {
+                            navLink.classList.add('active');
+                        } else {
+                            navLink.classList.remove('active');
+                        }
+                    });
+                    
+                    // Show the selected page
+                    showPage(pageId);
+                    
+                    // Scroll to top of page
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            // Function to show a specific page and hide others
+            function showPage(pageId) {
+                // Hide all pages
+                Object.values(pages).forEach(page => {
+                    if (page) page.classList.remove('active');
+                });
+                
+                // Show the selected page
+                if (pages[pageId]) {
+                    pages[pageId].classList.add('active');
+                }
+                
+                // Update URL hash
+                window.location.hash = pageId;
+            }
+            
+            // Check URL hash on page load
+            if (window.location.hash) {
+                const pageId = window.location.hash.substring(1);
+                if (pages[pageId]) {
+                    showPage(pageId);
+                    
+                    // Update active nav link
+                    navMenuLinks.forEach(navLink => {
+                        if (navLink.getAttribute('data-page') === pageId) {
+                            navLink.classList.add('active');
+                        } else {
+                            navLink.classList.remove('active');
+                        }
+                    });
+                }
+            }
+            
+            // User Authentication System
+            const loginModal = document.getElementById('login-modal');
+            const registerModal = document.getElementById('register-modal');
+            const loginBtn = document.getElementById('login-btn');
+            const registerBtn = document.getElementById('register-btn');
+            const closeLogin = document.getElementById('close-login');
+            const closeRegister = document.getElementById('close-register');
+            const showRegister = document.getElementById('show-register');
+            const showLogin = document.getElementById('show-login');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const guestButtons = document.getElementById('guest-buttons');
+            const userMenu = document.getElementById('user-menu');
+            const logoutBtn = document.getElementById('logout-btn');
+            const usernameDisplay = document.getElementById('username-display');
+            
+            let currentUser = null;
+            
+            // Check if user is logged in from localStorage
+            function checkUserLogin() {
+                const savedUser = localStorage.getItem('currentUser');
+                if (savedUser) {
+                    currentUser = JSON.parse(savedUser);
+                    updateUserUI();
+                }
+            }
+            
+            // Update UI based on login status
+            function updateUserUI() {
+                if (currentUser) {
+                    guestButtons.style.display = 'none';
+                    userMenu.style.display = 'flex';
+                    usernameDisplay.textContent = currentUser.name;
+                } else {
+                    guestButtons.style.display = 'flex';
+                    userMenu.style.display = 'none';
+                }
+            }
+            
+            // Modal functions
+            function openModal(modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeModal(modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Event listeners for modals
+            loginBtn.addEventListener('click', () => openModal(loginModal));
+            registerBtn.addEventListener('click', () => openModal(registerModal));
+            closeLogin.addEventListener('click', () => closeModal(loginModal));
+            closeRegister.addEventListener('click', () => closeModal(registerModal));
+            
+            showRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(loginModal);
+                openModal(registerModal);
+            });
+            
+            showLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(registerModal);
+                openModal(loginModal);
+            });
+            
+            // Handle login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                // Simple validation
+                if (!email || !password) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                
+                // Simulate login
+                currentUser = {
+                    name: email.split('@')[0],
+                    email: email
+                };
+                
+                // Save to localStorage
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Update UI
+                updateUserUI();
+                
+                // Close modal and show notification
+                closeModal(loginModal);
+                showNotification(`Welcome back, ${currentUser.name}!`);
+                
+                // Clear form
+                loginForm.reset();
+            });
+            
+            // Handle registration form submission
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const confirmPassword = document.getElementById('register-confirm').value;
+                
+                // Validation
+                if (!name || !email || !password || !confirmPassword) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    alert('Password must be at least 6 characters long');
+                    return;
+                }
+                
+                // Simulate registration
+                currentUser = {
+                    name: name,
+                    email: email
+                };
+                
+                // Save to localStorage
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Update UI
+                updateUserUI();
+                
+                // Close modal and show notification
+                closeModal(registerModal);
+                showNotification(`Welcome to Barbie Dream Book Club, ${name}!`);
+                
+                // Clear form
+                registerForm.reset();
+            });
+            
+            // Handle logout
+            logoutBtn.addEventListener('click', function() {
+                currentUser = null;
+                localStorage.removeItem('currentUser');
+                updateUserUI();
+                showNotification('You have been logged out');
+            });
+            
+            // Check user login status on page load
+            checkUserLogin();
+            
+            // Shopping Cart Simulation
+            const cartCount = document.getElementById('cart-count');
+            const addToCartButtons = document.querySelectorAll('.book-page-btn');
+            
+            // Initialize cart count
+            let cartItems = 3;
+            cartCount.textContent = cartItems;
+            
+            // Add to cart functionality
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const bookCard = this.closest('.book-page-card');
+                    const bookTitle = bookCard.querySelector('.book-page-title').textContent;
+                    
+                    cartItems++;
+                    cartCount.textContent = cartItems;
+                    
+                    // Show notification
+                    showNotification(`"${bookTitle}" added to your cart!`);
+                    
+                    // Add animation
+                    this.style.backgroundColor = '#ff4d94';
+                    this.style.color = 'white';
+                    this.textContent = 'Added!';
+                    
+                    setTimeout(() => {
+                        this.style.backgroundColor = '';
+                        this.style.color = '';
+                        this.textContent = 'Add to Cart';
+                    }, 1000);
+                });
+            });
+            
+            // Genre card buttons
+            document.querySelectorAll('.genre-page-card .book-page-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const genreCard = this.closest('.genre-page-card');
+                    const genreName = genreCard.querySelector('.genre-page-name').textContent;
+                    showNotification(`Showing all ${genreName} books!`);
+                });
+            });
+            
+            // Genre card click
+            document.querySelectorAll('.genre-page-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const genreName = this.querySelector('.genre-page-name').textContent;
+                    showNotification(`Navigating to ${genreName} collection!`);
+                });
+            });
+            
+            // Notification function
+            function showNotification(message) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: #ff4d94;
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 15px;
+                    box-shadow: 0 5px 15px rgba(255, 77, 148, 0.3);
+                    z-index: 2000;
+                    animation: slideIn 0.3s ease;
+                    font-weight: 600;
+                    max-width: 300px;
+                `;
+                
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Add CSS for notification animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SihEdu | Smart Education & Cities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #17b890;
+            --dark: #1a2b3c;
+            --light: #f8f9fa;
+            --gray: #e9ecef;
+            --gradient: linear-gradient(135deg, #4a6fa5 0%, #166088 100%);
+            --gradient-accent: linear-gradient(135deg, #17b890 0%, #0d8b6f 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Raleway', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+     
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .hero {
+            padding: 180px 0 120px;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB4PSIwIiB5PSIwIiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSg0NSkiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNwYXR0ZXJuKSIvPjwvc3ZnPg==');
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button:hover {
+            background: #0d8b6f;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            text-align: center;
+            border-top: 5px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 32px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .feature-tag {
+            display: inline-block;
+            background: rgba(23, 184, 144, 0.1);
+            color: var(--accent);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .demo {
+            padding: 100px 0;
+            background: var(--gray);
+        }
+
+        .demo-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .demo-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .demo-visual {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .city-map {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(to bottom, #a8d0e6, #f8f9fa);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .building {
+            position: absolute;
+            bottom: 0;
+            background: var(--dark);
+            border-radius: 5px 5px 0 0;
+        }
+
+        .parking-spot {
+            position: absolute;
+            width: 20px;
+            height: 10px;
+            background: #ccc;
+            border-radius: 2px;
+        }
+
+        .parking-spot.available {
+            background: #4CAF50;
+        }
+
+        .parking-spot.occupied {
+            background: #f44336;
+        }
+
+        .demo-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .demo-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .demo-btn:hover {
+            background: var(--secondary);
+        }
+
+        .demo-btn.active {
+            background: var(--accent);
+        }
+
+      
+        .stats {
+            padding: 80px 0;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+     
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-contact p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .demo-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--gradient);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: left 0.3s;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .feature-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Sih<span style="color: #17b890;">Edu</span></span>
+            </div>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#demo">Interactive Demo</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Smart Education Meets Smarter Cities</h1>
+            <p>An integrated ecosystem where AI-driven education tools and smart city infrastructure work together to create sustainable, efficient, and engaging urban learning environments.</p>
+            <a href="#demo" class="cta-button">Explore Interactive Demo <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Integrated Education & City Solutions</h2>
+                <p>Five interconnected components that create a symbiotic loop between education and urban infrastructure</p>
+            </div>
+            
+            <div class="features-container">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Smart Classroom Schedulers</h3>
+                    <p>AI-driven optimization of room, teacher, and resource allocation based on real-time city data like traffic flow and public transport schedules.</p>
+                    <span class="feature-tag">Efficiency & Sustainability</span>
+                </div>
+                
+       
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <h3>AI Academic Validators</h3>
+                    <p>Tools to verify credentials, detect plagiarism, and accredit online learning modules. Creates a trusted, verifiable skills ecosystem for the city.</p>
+                    <span class="feature-tag">Trust & Verification</span>
+                </div>
+                
+           
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3>Digital Twins for Urban Planning</h3>
+                    <p>Virtual replicas of the city used as interdisciplinary classrooms for engineering, policy, and environmental science students.</p>
+                    <span class="feature-tag">Simulation & Learning</span>
+                </div>
+           
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-parking"></i>
+                    </div>
+                    <h3>Smart Parking Systems</h3>
+                    <p>Sensors and apps that guide drivers to available spots, providing rich data for student projects in data science and civic technology.</p>
+                    <span class="feature-tag">Real-World Data Lab</span>
+                </div>
+                
+          
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Citizen Grievance Redressal</h3>
+                    <p>AI-powered platforms for logging complaints, serving as tools for civic education and engagement through data analysis projects.</p>
+                    <span class="feature-tag">Civic Engagement</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <section class="demo" id="demo">
+        <div class="container">
+            <div class="section-title">
+                <h2>Interactive City Demo</h2>
+                <p>See how the integrated system works in a simulated urban environment</p>
+            </div>
+            
+            <div class="demo-container">
+                <div class="demo-content">
+                    <h2>Experience the Symbiotic Loop</h2>
+                    <p>This interactive visualization demonstrates how data flows between educational institutions and city infrastructure. Click the buttons below to see different components in action.</p>
+                    <p>The system creates a "Living Lab" where the entire city becomes an interactive learning platform, with real-time data informing educational experiences and student insights improving city operations.</p>
+                    
+                    <div class="demo-controls">
+                        <button class="demo-btn active" data-view="scheduler">Smart Scheduler</button>
+                        <button class="demo-btn" data-view="digitaltwin">Digital Twin</button>
+                        <button class="demo-btn" data-view="parking">Smart Parking</button>
+                        <button class="demo-btn" data-view="grievance">Grievance System</button>
+                    </div>
+                </div>
+                
+                <div class="demo-visual">
+                    <div class="demo-title" id="demoTitle">Smart Classroom Scheduler in Action</div>
+                    <div class="demo-description" id="demoDescription">Optimizing classroom usage based on traffic patterns, energy consumption, and student density.</div>
+                    
+                    <div class="city-map" id="cityMap">
+                    </div>
+                    
+                    <div class="demo-stats">
+                        <div class="stat" id="stat1">Classrooms Optimized: <span id="stat1Value">87%</span></div>
+                        <div class="stat" id="stat2">Energy Saved: <span id="stat2Value">24%</span></div>
+                        <div class="stat" id="stat3">Traffic Reduced: <span id="stat3Value">18%</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <section class="stats">
+        <div class="container stats-container">
+            <div class="stat-item">
+                <h3 id="statCityValue">15+</h3>
+                <p>Smart Cities Implemented</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="statSchoolValue">320</h3>
+                <p>Educational Institutions Integrated</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="statEfficiencyValue">94%</h3>
+                <p>Increase in Operational Efficiency</p>
+            </div>
+            <div class="stat-item">
+                <h3 id="statSatisfactionValue">98%</h3>
+                <p>Citizen Satisfaction Rate</p>
+            </div>
+        </div>
+    </section>
+
+ 
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        SihEdu
+                    </div>
+                    <p>Creating symbiotic ecosystems where smart education and intelligent cities work together for sustainable urban development and enriched learning experiences.</p>
+                    <p>The future of education is integrated with the cities we live in.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#demo">Interactive Demo</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Smart City Innovation District</p>
+                    <p><i class="fas fa-phone"></i> +91 (899) 123-EDUC</p>
+                    <p><i class="fas fa-envelope"></i> info@sih-education.city</p>
+                    <p><i class="fas fa-globe"></i> www.sih-education.city</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 SihEdu Smart Education & Cities Initiative. All rights reserved.</p>
+                <p>This is a conceptual demonstration of integrated education and smart city systems.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+    
+        const demoButtons = document.querySelectorAll('.demo-btn');
+        const demoTitle = document.getElementById('demoTitle');
+        const demoDescription = document.getElementById('demoDescription');
+        const cityMap = document.getElementById('cityMap');
+        
+    
+        const demoData = {
+            scheduler: {
+                title: "Smart Classroom Scheduler in Action",
+                description: "Optimizing classroom usage based on traffic patterns, energy consumption, and student density. The system dynamically allocates resources to minimize commute times and energy waste.",
+                stats: ["Classrooms Optimized: 87%", "Energy Saved: 24%", "Traffic Reduced: 18%"]
+            },
+            digitaltwin: {
+                title: "Digital Twin Urban Simulation",
+                description: "Virtual replica of the city used by students to test infrastructure designs, policy impacts, and environmental solutions in a risk-free environment.",
+                stats: ["Simulations Run: 1,240", "Student Projects: 89", "Policy Tests: 42"]
+            },
+            parking: {
+                title: "Smart Parking System Analytics",
+                description: "Real-time parking availability data being analyzed by data science students to optimize traffic flow and reduce urban congestion.",
+                stats: ["Parking Spots: 1,850", "Availability: 72%", "Congestion Reduced: 31%"]
+            },
+            grievance: {
+                title: "Citizen Grievance Analysis Dashboard",
+                description: "AI-categorized citizen complaints provide real-world data for civic technology and public policy students to identify systemic urban issues.",
+                stats: ["Grievances Logged: 12,458", "Avg. Resolution Time: 2.3 days", "Citizen Satisfaction: 94%"]
+            }
+        };
+        
+        function initializeCityMap() {
+            cityMap.innerHTML = '';
+            
+         
+            for (let i = 0; i < 8; i++) {
+                const building = document.createElement('div');
+                building.className = 'building';
+                building.style.width = `${30 + Math.random() * 40}px`;
+                building.style.height = `${80 + Math.random() * 120}px`;
+                building.style.left = `${10 + i * 12}%`;
+                building.style.background = i % 3 === 0 ? 'var(--primary)' : i % 3 === 1 ? 'var(--secondary)' : 'var(--dark)';
+                cityMap.appendChild(building);
+            }
+            
+         
+            for (let i = 0; i < 15; i++) {
+                const parkingSpot = document.createElement('div');
+                parkingSpot.className = 'parking-spot';
+                parkingSpot.classList.add(Math.random() > 0.5 ? 'available' : 'occupied');
+                parkingSpot.style.left = `${5 + (i % 5) * 19}%`;
+                parkingSpot.style.bottom = `${5 + Math.floor(i / 5) * 25}px`;
+                cityMap.appendChild(parkingSpot);
+            }
+            
+            
+            const car = document.createElement('div');
+            car.innerHTML = '<i class="fas fa-car" style="color: #FF5722; font-size: 20px; position: absolute; bottom: 10px;"></i>';
+            car.style.position = 'absolute';
+            car.style.bottom = '10px';
+            car.style.left = '-30px';
+            cityMap.appendChild(car);
+            
+            
+            let carPosition = -30;
+            const carInterval = setInterval(() => {
+                carPosition += 1;
+                car.style.left = `${carPosition}px`;
+                
+                if (carPosition > 110) {
+                    carPosition = -30;
+                }
+            }, 50);
+        }
+       
+        function updateDemoView(view) {
+            demoButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-view') === view) {
+                    btn.classList.add('active');
+                }
+            });
+            
+    
+            const data = demoData[view];
+            demoTitle.textContent = data.title;
+            demoDescription.textContent = data.description;
+         
+            const stats = document.querySelectorAll('.demo-stats .stat');
+            stats.forEach((stat, index) => {
+                stat.textContent = data.stats[index];
+            });
+         
+            cityMap.innerHTML = '';
+            
+            if (view === 'parking') {
+                initializeCityMap();
+            } else if (view === 'digitaltwin') {
+              
+                cityMap.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><i class="fas fa-city" style="font-size:80px;color:var(--primary);"></i></div>';
+            } else if (view === 'grievance') {
+              
+                cityMap.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;"><i class="fas fa-chart-line" style="font-size:80px;color:var(--accent);margin-bottom:20px;"></i><div style="background:linear-gradient(to right, #4CAF50, #FFC107, #F44336);width:80%;height:20px;border-radius:10px;"></div></div>';
+            } else {
+             
+                cityMap.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><i class="fas fa-calendar-alt" style="font-size:80px;color:var(--secondary);"></i></div>';
+            }
+        }
+        
+        demoButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const view = button.getAttribute('data-view');
+                updateDemoView(view);
+            });
+        });
+        
+       
+        initializeCityMap();
+      
+        function animateStatistics() {
+            const statValues = {
+                city: 15,
+                school: 320,
+                efficiency: 94,
+                satisfaction: 98
+            };
+            
+            const statElements = {
+                city: document.getElementById('statCityValue'),
+                school: document.getElementById('statSchoolValue'),
+                efficiency: document.getElementById('statEfficiencyValue'),
+                satisfaction: document.getElementById('statSatisfactionValue')
+            };
+            
+            Object.keys(statValues).forEach(stat => {
+                let current = 0;
+                const target = statValues[stat];
+                const increment = target / 50;
+                const element = statElements[stat];
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    
+                    if (stat === 'efficiency' || stat === 'satisfaction') {
+                        element.textContent = Math.floor(current) + '%';
+                    } else {
+                        element.textContent = Math.floor(current) + (stat === 'city' ? '+' : '');
+                    }
+                }, 30);
+            });
+        }
+        
+    
+        window.addEventListener('load', () => {
+            setTimeout(animateStatistics, 500);
+        });
+        
+       
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        r
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.15)';
+                header.style.padding = '15px 0';
+            } else {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                header.style.padding = '20px 0';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* Responsive Design */
+@media (max-width: 1200px) {
+    :root {
+        --font-3xl: 3.5rem;
+        --font-2xl: 3rem;
+        --font-xl: 2.5rem;
+        --font-lg: 1.75rem;
+        --font-base: 1.125rem;
+    }
+    
+    .hero-content {
+        gap: var(--space-lg);
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--dark-bg);
+        flex-direction: column;
+        padding: var(--space-lg);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow-lg);
+        z-index: 999;
+    }
+    
+    .nav-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .mobile-toggle {
+        display: block;
+    }
+    
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .hero-visual {
+        order: -1;
+        margin-bottom: var(--space-xl);
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+    }
+    
+    .hero-stats {
+        justify-content: center;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --font-3xl: 2.5rem;
+        --font-2xl: 2.2rem;
+        --font-xl: 2rem;
+        --font-lg: 1.5rem;
+        --font-base: 1rem;
+    }
+    
+    .container {
+        padding: 0 var(--space-sm);
+    }
+    
+    .hero {
+        padding: calc(var(--space-xl) * 1.5) 0 var(--space-lg);
+    }
+    
+    .hero-stats {
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+    
+    .tech-grid-3d {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        gap: var(--space-md);
+        text-align: center;
+    }
+    
+    .footer-legal {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    :root {
+        --font-3xl: 2rem;
+        --font-2xl: 1.8rem;
+        --font-xl: 1.6rem;
+        --font-lg: 1.3rem;
+    }
+    
+    .primary-btn, .secondary-btn {
+        width: 100%;
+        padding: var(--space-md);
+    }
+    
+    .section-header {
+        text-align: left;
+    }
+    
+    .section-title::after {
+        left: 0;
+        transform: none;
+    }
+}

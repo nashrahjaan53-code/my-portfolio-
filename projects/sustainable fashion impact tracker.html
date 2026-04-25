@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Fashion Impact Tracker | Sustainability Dashboard</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a2a3a, #2d4a5a);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .impact-visualization {
+            grid-column: span 3;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .sustainability-score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #4CAF50;
+            text-align: center;
+        }
+        
+        .eco-timeline {
+            grid-column: span 2;
+            padding: 20px;
+        }
+        
+        .timeline-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(76, 175, 80, 0.2);
+            border-left: 4px solid #4CAF50;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌱 Sustainable Fashion Impact Tracker</h1>
+    <p>Real-time visualization of environmental impact using Three.js data viz</p>
+    
+    <div class="dashboard">
+        <div class="metric-card">
+            <h3>🌍 Carbon Saved</h3>
+            <div class="sustainability-score" id="carbonScore">1.2T</div>
+            <p>Equivalent to 50 trees planted</p>
+        </div>
+        
+        <div class="metric-card">
+            <h3>💧 Water Saved</h3>
+            <div class="sustainability-score" id="waterScore">25,000L</div>
+            <p>Enough for 150 people for a month</p>
+        </div>
+        
+        <div class="metric-card">
+            <h3>♻️ Waste Reduced</h3>
+            <div class="sustainability-score" id="wasteScore">450kg</div>
+            <p>Compared to fast fashion</p>
+        </div>
+        
+        <div class="impact-visualization" id="eco-viz"></div>
+        
+        <div class="eco-timeline">
+            <h3>📈 Sustainability Timeline</h3>
+            <div class="timeline-item">
+                <strong>Jan 2024:</strong> Switched to organic cotton
+            </div>
+            <div class="timeline-item">
+                <strong>Mar 2024:</strong> Implemented water recycling
+            </div>
+            <div class="timeline-item">
+                <strong>Jun 2024:</strong> Solar panels installed
+            </div>
+        </div>
+        
+        <div class="metric-card">
+            <h3>🏆 Eco Score</h3>
+            <div class="sustainability-score" id="ecoScore">92/100</div>
+            <p>Industry Leader in Sustainability</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // 3D Sustainability Data Visualization
+        const container = document.getElementById('eco-viz');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, container.clientWidth/container.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        container.appendChild(renderer.domElement);
+        
+        // Create Earth model
+        const earthGeometry = new THREE.SphereGeometry(2, 32, 32);
+        const earthMaterial = new THREE.MeshStandardMaterial({
+            color: 0x4CAF50,
+            emissive: 0x1B5E20,
+            roughness: 0.5
+        });
+        const earth = new THREE.Mesh(earthGeometry, earthMaterial);
+        scene.add(earth);
+        
+        // Create data points floating around Earth
+        const dataPoints = [];
+        const metrics = ['🌱 Organic', '💧 Water', '☀️ Solar', '♻️ Recycle', '🌳 Forest'];
+        
+        metrics.forEach((metric, i) => {
+            const angle = (i / metrics.length) * Math.PI * 2;
+            const x = Math.cos(angle) * 4;
+            const y = Math.sin(angle) * 4;
+            
+            // Create data sphere
+            const pointGeometry = new THREE.SphereGeometry(0.3, 16, 16);
+            const pointMaterial = new THREE.MeshStandardMaterial({
+                color: 0x4CAF50,
+                emissive: 0x1B5E20,
+                transparent: true,
+                opacity: 0.8
+            });
+            const point = new THREE.Mesh(pointGeometry, pointMaterial);
+            point.position.set(x, y, 0);
+            scene.add(point);
+            
+            // Create text label (simulated)
+            const label = {
+                metric: metric,
+                value: Math.random() * 100,
+                mesh: point
+            };
+            dataPoints.push(label);
+        });
+        
+        // Connect data points with lines
+        const lineGeometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(dataPoints.length * 3);
+        dataPoints.forEach((point, i) => {
+            positions[i * 3] = point.mesh.position.x;
+            positions[i * 3 + 1] = point.mesh.position.y;
+            positions[i * 3 + 2] = point.mesh.position.z;
+        });
+        lineGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0x4CAF50, transparent: true, opacity: 0.5 });
+        const dataNetwork = new THREE.Line(lineGeometry, lineMaterial);
+        scene.add(dataNetwork);
+        
+        // Add particles for environmental effect
+        const particleCount = 200;
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlePositions = new Float32Array(particleCount * 3);
+        
+        for(let i = 0; i < particleCount * 3; i++) {
+            particlePositions[i] = (Math.random() - 0.5) * 10;
+        }
+        
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            color: 0x4CAF50,
+            size: 0.1,
+            transparent: true,
+            opacity: 0.6
+        });
+        
+        const particleSystem = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particleSystem);
+        
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0x4CAF50, 1);
+        directionalLight.position.set(5, 3, 5);
+        scene.add(directionalLight);
+        
+        camera.position.z = 10;
+        
+        // Update metrics with real-time data
+        function updateMetrics() {
+            const metrics = {
+                carbon: (1.2 + Math.random() * 0.1).toFixed(1) + 'T',
+                water: Math.floor(25000 + Math.random() * 1000) + 'L',
+                waste: Math.floor(450 + Math.random() * 20) + 'kg',
+                score: Math.floor(90 + Math.random() * 5) + '/100'
+            };
+            
+            document.getElementById('carbonScore').textContent = metrics.carbon;
+            document.getElementById('waterScore').textContent = metrics.water;
+            document.getElementById('wasteScore').textContent = metrics.waste;
+            document.getElementById('ecoScore').textContent = metrics.score;
+            
+            // Update data point sizes based on metrics
+            dataPoints.forEach(point => {
+                point.mesh.scale.setScalar(0.5 + Math.random() * 0.5);
+            });
+        }
+        
+        // Animation
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            earth.rotation.y += 0.005;
+            particleSystem.rotation.y += 0.002;
+            
+            // Animate data points
+            dataPoints.forEach((point, i) => {
+                const time = Date.now() * 0.001;
+                point.mesh.position.x = Math.cos(time + i) * 4;
+                point.mesh.position.y = Math.sin(time * 0.7 + i) * 4;
+                point.mesh.position.z = Math.sin(time * 0.3 + i) * 2;
+            });
+            
+            renderer.render(scene, camera);
+        }
+        
+        // Update metrics every 3 seconds
+        setInterval(updateMetrics, 3000);
+        updateMetrics();
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+/* Calendar Booking Styles - Better Proportions */
+
+/* Booking System Layout */
+.booking-system-3d {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    margin-top: var(--space-xl);
+}
+
+@media (max-width: 992px) {
+    .booking-system-3d {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+}
+
+/* Calendar Column - Better Size */
+.calendar-column {
+    padding: var(--space-xl);
+    min-height: 550px; /* Better height */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Month Navigation - Better Size */
+.month-navigation-3d {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md);
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--card-border);
+}
+
+.nav-btn-3d {
+    background: rgba(138, 43, 226, 0.2);
+    border: 2px solid rgba(138, 43, 226, 0.3);
+    color: white;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: var(--font-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    transition: all var(--transition-base);
+}
+
+.nav-btn-3d:hover {
+    background: rgba(138, 43, 226, 0.4);
+    transform: translateY(-2px);
+}
+
+.month-title-3d {
+    font-size: var(--font-lg) !important;
+    margin: 0;
+    text-align: center;
+    color: var(--text-light);
+}
+
+/* Week Days - Better Size */
+.week-days-3d {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--space-sm);
+    margin: var(--space-md) 0;
+    text-align: center;
+}
+
+.week-day {
+    padding: var(--space-sm);
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: var(--font-sm);
+}
+
+/* Calendar Days Grid - Better Size */
+.calendar-days-3d {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+    flex-grow: 1;
+}
+
+.day-3d {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(25, 25, 40, 0.6);
+    border: 2px solid rgba(138, 43, 226, 0.2);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    font-weight: 600;
+    font-size: var(--font-base);
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.day-3d:hover:not(.empty-day):not(.past-day) {
+    background: rgba(138, 43, 226, 0.3);
+    transform: translateZ(10px) scale(1.05);
+    box-shadow: 0 8px 16px rgba(138, 43, 226, 0.3);
+}
+
+.day-3d.selected {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    transform: translateZ(15px);
+    box-shadow: 0 12px 24px rgba(138, 43, 226, 0.4);
+}
+
+.day-3d.today {
+    border-color: var(--primary-color);
+    background: rgba(138, 43, 226, 0.2);
+}
+
+.day-3d.past-day {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.day-3d.empty-day {
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+/* Time Slots Section - Better Size */
+.time-slots-section {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.time-slots-section h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    font-size: var(--font-lg) !important;
+    color: var(--text-light);
+}
+
+.time-slots-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+@media (max-width: 768px) {
+    .time-slots-grid-3d {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .time-slots-grid-3d {
+        grid-template-columns: 1fr;
+    }
+}
+
+.time-slot-3d {
+    padding: var(--space-md);
+    background: rgba(25, 25, 40, 0.6);
+    border: 2px solid rgba(138, 43, 226, 0.2);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-align: center;
+    font-weight: 600;
+    font-size: var(--font-sm);
+    transform-style: preserve-3d;
+}
+
+.time-slot-3d:hover:not(.booked) {
+    background: rgba(138, 43, 226, 0.3);
+    transform: translateZ(5px);
+    box-shadow: 0 6px 12px rgba(138, 43, 226, 0.3);
+}
+
+.time-slot-3d.selected {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    transform: translateZ(10px);
+    box-shadow: 0 8px 16px rgba(138, 43, 226, 0.4);
+}
+
+.time-slot-3d.booked {
+    background: rgba(255, 50, 50, 0.1);
+    border-color: rgba(255, 50, 50, 0.3);
+    color: rgba(255, 255, 255, 0.3);
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.timezone-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--font-sm);
+    color: var(--text-gray);
+    margin-top: var(--space-sm);
+}
+
+/* Form Column - Better Size */
+.form-column {
+    padding: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+
+/* Booking Summary - Better Size */
+.booking-summary-3d {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    border: 1px solid var(--card-border);
+}
+
+.booking-summary-3d h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    font-size: var(--font-xl) !important;
+    color: var(--text-light);
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+    padding: var(--space-md);
+    background: rgba(138, 43, 226, 0.1);
+    border-radius: var(--radius-md);
+}
+
+.summary-item:last-child {
+    margin-bottom: 0;
+}
+
+.summary-item i {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    min-width: 24px;
+}
+
+.summary-item .label {
+    font-weight: 600;
+    display: block;
+    font-size: var(--font-sm);
+    color: var(--text-gray);
+    margin-bottom: 2px;
+}
+
+.summary-item .value {
+    font-size: var(--font-base);
+    font-weight: 500;
+    display: block;
+    color: var(--text-light);
+}
+
+/* Booking Form - Better Size */
+.booking-form-3d h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    font-size: var(--font-lg) !important;
+    color: var(--text-light);
+}
+
+#booking-form-3d {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: 600;
+    font-size: var(--font-sm);
+    color: var(--text-light);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border: 2px solid rgba(138, 43, 226, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    font-size: var(--font-base);
+    font-family: var(--font-body);
+    transition: all var(--transition-base);
+}
+
+body.light-theme .form-group input,
+body.light-theme .form-group select,
+body.light-theme .form-group textarea {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-dark);
+    border: 2px solid rgba(138, 43, 226, 0.2);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+}
+
+.btn-submit-3d {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: var(--font-base);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    transition: all var(--transition-base);
+    margin-top: var(--space-md);
+    box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);
+}
+
+.btn-submit-3d:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4);
+}
+
+/* Process Steps - Better Size */
+.process-steps-3d {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-xl);
+}
+
+.process-step-3d {
+    padding: var(--space-xl);
+    text-align: center;
+    transform-style: preserve-3d;
+    min-height: 220px; /* Consistent height */
+}
+
+.step-number-3d {
+    font-size: var(--font-xl);
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: var(--space-sm);
+}
+
+.step-icon-3d {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: var(--space-md);
+}
+
+.process-step-3d h3 {
+    font-size: var(--font-lg) !important;
+    margin-bottom: var(--space-sm);
+}
+
+.process-step-3d p {
+    font-size: var(--font-base) !important;
+    color: var(--text-gray);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calendar-column,
+    .form-column {
+        padding: var(--space-lg);
+    }
+    
+    .month-navigation-3d {
+        flex-direction: column;
+        gap: var(--space-sm);
+        text-align: center;
+    }
+    
+    .nav-btn-3d {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .calendar-days-3d {
+        gap: var(--space-xs);
+    }
+    
+    .day-3d {
+        font-size: var(--font-sm);
+    }
+    
+    .time-slot-3d {
+        padding: var(--space-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .week-days-3d {
+        gap: var(--space-xs);
+    }
+    
+    .week-day {
+        padding: var(--space-xs);
+        font-size: var(--font-xs);
+    }
+    
+    .day-3d {
+        font-size: var(--font-xs);
+    }
+    
+    .process-steps-3d {
+        grid-template-columns: 1fr;
+    }
+}

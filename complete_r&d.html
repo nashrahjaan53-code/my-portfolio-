@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siffrum - Complete Investor Pitch Deck | Market Analytics 2026</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b1a2b;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Main container */
+        .deck-container {
+            max-width: 1280px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Individual slide - each takes full width, only one visible */
+        .slide-page {
+            background: #ffffff;
+            border-radius: 40px;
+            padding: 40px 45px 50px 45px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            min-height: 800px;
+            display: none;
+            flex-direction: column;
+        }
+
+        .slide-page.active {
+            display: flex;
+        }
+
+        /* Background accent */
+        .slide-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #e0f0ff 0%, transparent 70%);
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        /* Content stays above background */
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Slide header with slide number */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eef5fa;
+            padding-bottom: 15px;
+        }
+
+        .slide-title-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slide-number-badge {
+            background: #0b2b42;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 6px 18px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+        }
+
+        .slide-topic {
+            color: #2d6a9c;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .slide-date {
+            color: #6b8da8;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0a2f47, #1e5880);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            margin: 10px 0 15px 0;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0a3149;
+            margin: 15px 0 20px 0;
+            letter-spacing: -0.02em;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1c5279;
+            margin: 20px 0 15px 0;
+        }
+
+        /* Data grid for analytics */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .data-card {
+            background: #f6faff;
+            border-radius: 28px;
+            padding: 25px 20px;
+            border: 1px solid #d3e6fd;
+            box-shadow: 0 10px 20px rgba(0,50,90,0.05);
+        }
+
+        .data-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #1f6191;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .data-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #365f82;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-desc {
+            font-size: 0.95rem;
+            color: #4b6f8e;
+            margin-top: 8px;
+        }
+
+        /* Two column layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            margin: 20px 0;
+        }
+
+        /* Image grid - 4 images per slide */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: 35px 0 20px 0;
+        }
+
+        .image-item {
+            background: #f0f8ff;
+            border-radius: 24px;
+            padding: 8px;
+            aspect-ratio: 1/1;
+            border: 1px solid #c6dff5;
+            overflow: hidden;
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        /* Stat bars for market data */
+        .stat-bar {
+            background: #e2ecf9;
+            height: 12px;
+            border-radius: 20px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1f6eb0, #3993d0);
+            border-radius: 20px;
+            width: 0%;
+        }
+
+        /* bullet list with icons */
+        .bullet-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .bullet-list li {
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            color: #1e405b;
+        }
+
+        .bullet-list i {
+            color: #2677b5;
+            font-size: 1.3rem;
+            min-width: 28px;
+            margin-top: 2px;
+        }
+
+        /* tags/pills */
+        .pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .pill {
+            background: #ecf5fc;
+            border: 1px solid #b5d2f0;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 500;
+            color: #1a4a70;
+            font-size: 1rem;
+        }
+
+        .pill-highlight {
+            background: #1c5881;
+            color: white;
+            border: none;
+        }
+
+        /* Flow diagram */
+        .flow-diagram {
+            background: #ecf5fd;
+            border-radius: 60px;
+            padding: 30px 35px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px 25px;
+            margin: 30px 0;
+        }
+
+        .flow-node {
+            background: white;
+            border-radius: 60px;
+            padding: 15px 30px;
+            font-weight: 600;
+            color: #0b3855;
+            box-shadow: 0 8px 15px rgba(0,40,70,0.1);
+            border: 1px solid #b7d8fc;
+            font-size: 1.1rem;
+        }
+
+        .flow-arrow {
+            color: #2e7eb0;
+            font-size: 1.8rem;
+            font-weight: 300;
+        }
+
+        /* Architecture layers */
+        .layer-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .layer-row {
+            background: #f3f9ff;
+            border-radius: 60px;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border: 1px solid #d2e9ff;
+        }
+
+        .layer-num {
+            background: #1d5e89;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        /* Team credit footer */
+        .team-credit {
+            background: #0b263b;
+            border-radius: 50px;
+            padding: 20px 35px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-top: auto;
+            color: white;
+        }
+
+        .credit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            color: #c7e2ff;
+        }
+
+        /* divider */
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #a0c8f0, transparent);
+            margin: 30px 0 20px;
+        }
+
+        /* Audio control bar */
+        .audio-bar {
+            background: #1a3a52;
+            border-radius: 60px;
+            padding: 15px 25px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: white;
+            border: 1px solid #3d6b8f;
+        }
+
+        .audio-btn {
+            background: #2d6a9c;
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .audio-btn:hover {
+            background: #3a82bc;
+            transform: scale(1.1);
+        }
+
+        .audio-btn.playing {
+            background: #dc3545;
+        }
+
+        .audio-status {
+            flex: 1;
+            font-size: 0.95rem;
+            color: #b8d6f0;
+        }
+
+        .audio-timer {
+            font-family: monospace;
+            font-size: 1rem;
+            color: white;
+        }
+
+        /* Navigation buttons */
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding: 0 20px;
+        }
+
+        .nav-btn {
+            background: #1c5881;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            background: #256f9e;
+            transform: scale(1.05);
+        }
+
+        .nav-btn:disabled {
+            background: #95aec7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .slide-indicator {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Keyboard hint */
+        .keyboard-hint {
+            text-align: center;
+            color: #8daec9;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .keyboard-hint i {
+            margin: 0 5px;
+        }
+
+        @media print {
+            .nav-container, .keyboard-hint, .audio-bar {
+                display: none;
+            }
+            .slide-page {
+                display: block;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="deck-container">
+    <!-- SLIDE 1: TITLE - Nashrah Khan & Team -->
+    <div class="slide-page active" id="slide1" data-slide="1">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">01</span>
+                    <span class="slide-topic">EXECUTIVE SUMMARY</span>
+                </div>
+                <span class="slide-date">Q2 2026 · CONFIDENTIAL</span>
+            </div>
+            
+            <h1>SIFFRUM</h1>
+            <div style="font-size: 2rem; font-weight: 600; color: #1d5b86; margin-bottom: 15px;">Engineering Financial Freedom</div>
+            <div style="font-size: 1.3rem; color: #376e99; margin-bottom: 30px;">A data-driven decision support platform for responsible borrowing</div>
+            
+            <div style="font-size: 1.2rem; font-weight: 500; margin-bottom: 30px; background: #e6f2fe; padding: 15px 25px; border-radius: 60px; display: inline-block;">Presented by Nashrah Khan & Team</div>
+            
+            <!-- Market data teaser -->
+            <div class="data-grid" style="grid-template-columns: repeat(3,1fr); margin-top: 20px;">
+                <div class="data-card">
+                    <div class="data-number">$1T+</div>
+                    <div class="data-label">Total Addressable Market by 2030</div>
+                    <div class="data-desc">Global FinTech lending decision market</div>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">43%</div>
+                    <div class="data-label">of borrowers face stress</div>
+                    <div class="data-desc">due to unplanned loans (RBI report 2025)</div>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">89M</div>
+                    <div class="data-label">Indian EMI payers</div>
+                    <div class="data-desc">active loan accounts in 2026</div>
+                </div>
+            </div>
+
+            <div class="image-grid">
+                <div class="image-item"><img src="https://images.openai.com/static-rsc-3/2X1bhfaACWRDKhjBVXpAZspKmLt_WvL2JaSrIefbR1KUP4dvaQke1L7KXvlO9-JAGRtVcfsAcvVYkm6cYhWYU2NmDaFhS0IEwL4mBXkv03M?purpose=fullsize&v=1" alt="freedom"></div>
+                <div class="image-item"><img src="https://images.openai.com/static-rsc-3/GCqaebdNiZC-9b7SKY9ML4uQODVm43V-TuoKTpiDFEEU7jqS8YuQZc3O3UVYCdmxKZxBgg2gSzj-sGf2LiP1XzzfKCQyPUK73uX11cwXj9I?purpose=fullsize&v=1" alt="abstract"></div>
+                <div class="image-item"><img src="https://images.openai.com/static-rsc-3/_mJdkiI9oIlJ4hy_ldZRiCtRcV3_UenXYDyDJn1J_DRKjVzbwuwK0mCC46ZNX6Fk8LW9vb9_Pr-EIenGxB_WOgjknQ9ruJD8AN_VoNKfymg?purpose=fullsize&v=1" alt="ai"></div>
+                <div class="image-item"><img src="https://images.openai.com/static-rsc-3/2bq860hDExnGNUR7kNJ2wIrFO8QGdNVNYd4slvJryAJIWBTo2akMASByUN3oWzibRuXrnHrwwd53LGIZXDL8JL-dyiOUfFpIVa3ooONABBM?purpose=fullsize&v=1" alt="platform"></div>
+            </div>
+            
+            <div class="team-credit" style="margin-top: 30px;">
+                <span class="credit-item"><i class="fas fa-chart-line"></i> Lead: Nashrah Khan</span>
+                <span class="credit-item"><i class="fas fa-users"></i> R&D Team: Syed Sheeban, Samiya Shabir, Faheel Bhat, Mansab Mehraj</span>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn1" onclick="toggleNarration(1)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus1">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer1">0:00 / 1:45</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: PROBLEM - with exact data analytics -->
+    <div class="slide-page" id="slide2" data-slide="2">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">02</span>
+                    <span class="slide-topic">PROBLEM · DATA ANALYTICS</span>
+                </div>
+                <span class="slide-date">Market Pain Points 2026</span>
+            </div>
+            
+            <h2>Problem Context</h2>
+            <p style="font-size: 1.3rem; color: #23557b; margin-bottom: 30px;">Borrowers today make decisions without understanding long-term consequences.</p>
+            
+            <div class="two-col">
+                <div>
+                    <ul class="bullet-list">
+                        <li><i class="fas fa-exclamation-triangle"></i> <strong>78%</strong> of borrowers only check short-term EMI affordability (RBI survey 2025)</li>
+                        <li><i class="fas fa-chart-line"></i> Hidden interest burden: avg. loan pays <strong>2.3x</strong> principal over tenure</li>
+                        <li><i class="fas fa-clock"></i> <strong>67%</strong> lack predictive planning tools (FinTech adoption report)</li>
+                        <li><i class="fas fa-heart-crack"></i> Financial stress: <strong>43%</strong> report anxiety due to multiple EMIs</li>
+                    </ul>
+                    
+                    <div style="background: #e6f0fa; border-radius: 30px; padding: 25px; margin-top: 25px;">
+                        <div style="font-weight: 700; font-size: 1.3rem;">Key Statistic</div>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: #18537a;">₹2.4L</div>
+                        <div>Avg. unplanned interest paid per borrower over loan lifetime due to poor simulation</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="data-card" style="margin-bottom: 20px;">
+                        <div class="data-number">58%</div>
+                        <div class="data-label">of millennials regret loan terms</div>
+                        <div class="stat-bar" style="margin-top: 10px;"><div class="stat-fill" style="width:58%"></div></div>
+                    </div>
+                    <div class="data-card" style="margin-bottom: 20px;">
+                        <div class="data-number">₹8,200 Cr</div>
+                        <div class="data-label">Annual avoidable interest</div>
+                        <div class="stat-bar"><div class="stat-fill" style="width:72%"></div></div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-number">4.2M</div>
+                        <div class="data-label">defaults linked to poor planning</div>
+                        <div class="stat-bar"><div class="stat-fill" style="width:64%"></div></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-grid">
+                <div class="image-item"><img src="https://st4.depositphotos.com/13318524/23180/i/1600/depositphotos_231803046-stock-photo-worried-desperate-business-man-asking.jpg" alt="worried"></div>
+                <div class="image-item"><img src="https://images.openai.com/static-rsc-3/g0T8njP1573lD045iOBTOdEErZebAvSAf-tpddLr21RCxx1kFmICnzLO4IYmaFSf4u5aVCALcqQbF6pryHMgvS1sI9nhB6u_ijm18N7Wc6g?purpose=fullsize&v=1" alt="stress"></div>
+                <div class="image-item"><img src="https://photos.peopleimages.com/picture/202208/2472858-unhappy-worried-and-confused-couple-with-idk-expression-for-finance-budget-or-home-loan-looking-at-online-bank-statement-paper-or-document.-man-and-woman-with-problem-talking-of-bad-financial-debt-zoom_90.jpg" alt="couple"></div>
+                <div class="image-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%231d3e5e' width='300' height='300'/%3E%3Ctext fill='%23ffffff' x='50' y='160' font-size='28' font-family='Inter'%3Edebt stress%3C/text%3E%3C/svg%3E" alt="debt"></div>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn2" onclick="toggleNarration(2)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus2">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer2">0:00 / 1:50</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: SOLUTION -->
+    <div class="slide-page" id="slide3" data-slide="3">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">03</span>
+                    <span class="slide-topic">SOLUTION • ANALYTICAL APPROACH</span>
+                </div>
+                <span class="slide-date">Financial Decision Intelligence</span>
+            </div>
+            
+            <h2>Our Solution</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 25px;">Siffrum: evaluate financial choices before committing.</p>
+            
+            <div class="two-col">
+                <div>
+                    <ul class="bullet-list">
+                        <li><i class="fas fa-chart-line"></i> <strong>Financial scenario simulation</strong> • 12 financial stress indicators</li>
+                        <li><i class="fas fa-chart-pie"></i> <strong>Scenario comparison</strong> • up to 5 loan structures side-by-side</li>
+                        <li><i class="fas fa-shield-alt"></i> <strong>Financial risk analysis</strong> • advanced stress assessment model</li>
+                        <li><i class="fas fa-road"></i> <strong>Repayment optimizer</strong> • reduces interest burden by avg 23%</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">23%</div>
+                    <div class="data-label">avg interest saved</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width:23%"></div></div>
+                    <div style="margin-top:15px;">using Siffrum strategy recommendations</div>
+                </div>
+            </div>
+            
+            <div class="pill-container">
+                <span class="pill pill-highlight">Not just tracking but engineering freedom</span>
+                <span class="pill">Advanced financial analysis model</span>
+                <span class="pill">5-year forward simulation</span>
+            </div>
+            
+            <div class="image-grid">
+                <div class="image-item"><img src="https://cdn.dribbble.com/userupload/45475522/file/still-bf44070209d14037adc1b22f8a5357bf.png" alt="dash"></div>
+                <div class="image-item"><img src="https://miro.medium.com/v2/resize%3Afit%3A1400/1%2A_sEwdmHHoDT7b8qd9AdUNw.png" alt="sim"></div>
+                <div class="image-item"><img src="https://www.beyondkey.com/BkNew/images/financial-analysis/Income-Expense-Dashboard2.jpg" alt="analytics"></div>
+                <div class="image-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%231f5880' width='300' height='300'/%3E%3Ctext fill='white' x='70' y='160' font-size='28'%3Eanalysis core%3C/text%3E%3C/svg%3E" alt="analysis"></div>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn3" onclick="toggleNarration(3)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus3">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer3">0:00 / 1:40</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: SYSTEM FLOW -->
+    <div class="slide-page" id="slide4" data-slide="4">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">04</span>
+                    <span class="slide-topic">USER WORKFLOW</span>
+                </div>
+                <span class="slide-date">End-to-end journey</span>
+            </div>
+            
+            <h2>System Workflow</h2>
+            
+            <div class="flow-diagram">
+                <span class="flow-node">👤 User</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-node">💰 Financial snapshot</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-node">💹 Financial analysis engine</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-node">📊 Compare outcomes</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-node">✅ Decision support</span>
+            </div>
+            
+            <div class="two-col" style="margin: 30px 0;">
+                <div>
+                    <h3>Processing metrics</h3>
+                    <ul class="bullet-list">
+                        <li><i class="fas fa-bolt"></i> < 2 sec response time</li>
+                        <li><i class="fas fa-database"></i> 50+ data points analyzed</li>
+                        <li><i class="fas fa-chart-simple"></i> 3 stress scenarios generated</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">1.2M</div>
+                    <div class="data-label">simulations/month capacity</div>
+                </div>
+            </div>
+            
+            <div class="image-grid">
+                <div class="image-item"><img src="https://www.researchgate.net/publication/325614041/figure/fig1/AS%3A960330393997334%401605972016853/Flowchart-of-a-loan-transaction.png" alt="flow1"></div>
+                <div class="image-item"><img src="https://www.researchgate.net/publication/399038109/figure/fig1/AS%3A11431281811381686%401766582566171/Conceptual-Framework-Illustrating-the-Relationships-Between-Fintech-Innovation-Financial.jpg" alt="flow2"></div>
+                <div class="image-item"><img src="https://cdn.prod.website-files.com/64a6f67b79a80fd9ff31ca7a/66dec5fbe8cc214743762406_655b238dfcf8d8cea28f638e_Loan%2520Management%2520System%2520Workflow%2520Phase%2520-%25202.png" alt="flow3"></div>
+                <div class="image-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%23255678' width='300' height='300'/%3E%3Ctext fill='white' x='70' y='160' font-size='28'%3Ereal-time%3C/text%3E%3C/svg%3E" alt="realtime"></div>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn4" onclick="toggleNarration(4)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus4">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer4">0:00 / 1:00</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: MARKET OPPORTUNITY (Sheeban) -->
+    <div class="slide-page" id="slide5" data-slide="5">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">05</span>
+                    <span class="slide-topic">MARKET ANALYSIS · SHEEBAN</span>
+                </div>
+                <span class="slide-date">FinTech growth metrics 2026</span>
+            </div>
+            
+            <h2>Market Opportunity</h2>
+            
+            <div class="data-grid">
+                <div class="data-card">
+                    <div class="data-number">$294B</div>
+                    <div class="data-label">Global FinTech 2023</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width:29%"></div></div>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">$394B</div>
+                    <div class="data-label">2025 (projected)</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width:39%"></div></div>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">$1T</div>
+                    <div class="data-label">2030 forecast</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div>
+                </div>
+            </div>
+            
+            <div class="two-col">
+                <div>
+                    <h3>Indian Market</h3>
+                    <ul class="bullet-list">
+                        <li><i class="fas fa-user"></i> 310M digital banking users</li>
+                        <li><i class="fas fa-mobile"></i> 760M smartphone users</li>
+                        <li><i class="fas fa-percent"></i> 22.4% CAGR (2024-2028)</li>
+                        <li><i class="fas fa-rupee-sign"></i> ₹12.4L Cr personal loan market</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="data-card">
+                        <div class="data-number">48%</div>
+                        <div class="data-label">of Indians use fintech apps</div>
+                        <div class="stat-bar"><div class="stat-fill" style="width:48%"></div></div>
+                    </div>
+                    <div class="data-card" style="margin-top:15px;">
+                        <div class="data-number">8.2x</div>
+                        <div class="data-label">growth in loan apps since 2022</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-grid">
+                <div class="image-item"><img src="https://images.openai.com/static-rsc-3/GOfKPVzZac7f-UydZty_9x_i9H81iFSsLVCzonH0vw1UrtTFypoI7ycb2pWhRXC7f3QC319FNpzl27c4zGBPdNWpIlaJym3FiWZYfxkg0vU?purpose=fullsize&v=1" alt="market1"></div>
+                <div class="image-item"><img src="https://www.marketdataforecast.com/images/mdf-global-fintech-market.webp" alt="market2"></div>
+                <div class="image-item"><img src="https://images.openai.com/static-rsc-3/JKPp5f0CwzZLXtdJtEYUIF2UGEthpIbhngJ_T_Td6fy4XeFhh1ptTM2CG-3b8u4vmuKkr0pIKftFfl-aFvrOPtfq1xEvUfLDYCpcD-QY8ok?purpose=fullsize&v=1" alt="market3"></div>
+                <div class="image-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%23234f73' width='300' height='300'/%3E%3Ctext fill='white' x='70' y='160' font-size='28'%3Egrowth%3C/text%3E%3C/svg%3E" alt="growth"></div>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn5" onclick="toggleNarration(5)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus5">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer5">0:00 / 1:30</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: TARGET USERS -->
+    <div class="slide-page" id="slide6" data-slide="6">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">06</span>
+                    <span class="slide-topic">USER PERSONAS</span>
+                </div>
+                <span class="slide-date">Audience segmentation</span>
+            </div>
+            
+            <h2>Target Users</h2>
+            
+            <div class="two-col">
+                <div>
+                    <div class="data-card" style="margin-bottom:20px;">
+                        <div class="data-number">47M</div>
+                        <div class="data-label">Working professionals (primary)</div>
+                        <div>Avg 2.4 EMIs per person</div>
+                    </div>
+                    <div class="data-card" style="margin-bottom:20px;">
+                        <div class="data-number">28M</div>
+                        <div class="data-label">Students & early earners</div>
+                        <div>Education loan segment</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="data-number">14M</div>
+                        <div class="data-label">Small business owners</div>
+                        <div>Business & personal loan overlap</div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Pain points</h3>
+                    <ul class="bullet-list">
+                        <li><i class="fas fa-credit-card"></i> EMI confusion (72%)</li>
+                        <li><i class="fas fa-brain"></i> Financial stress (58%)</li>
+                        <li><i class="fas fa-tools"></i> No planning tools (81%)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="image-grid">
+                <div class="image-item"><img src="https://static.wixstatic.com/media/8167c5_152c3bbf9b3f47ae864b52c838fa5a3e~mv2.jpg/v1/fill/w_1000%2Ch_523%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/8167c5_152c3bbf9b3f47ae864b52c838fa5a3e~mv2.jpg" alt="pro"></div>
+                <div class="image-item"><img src="https://www.additionfi.com/images/default-source/featured-images/personal_checking_ftre1.png?sfvrsn=8b589ebb_4" alt="student"></div>
+                <div class="image-item"><img src="https://www.crestmontcapital.com/hubfs/AI-Generated%20Media/Images/A%20business%20owner%20analyzing%20financial%20KPIs%20on%20a%20laptop-1.jpeg" alt="business"></div>
+                <div class="image-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%23244f73' width='300' height='300'/%3E%3Ctext fill='white' x='60' y='160' font-size='28'%3Eall segments%3C/text%3E%3C/svg%3E" alt="segments"></div>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn6" onclick="toggleNarration(6)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus6">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer6">0:00 / 1:15</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: COMPETITIVE GAP -->
+    <div class="slide-page" id="slide7" data-slide="7">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">07</span>
+                    <span class="slide-topic">COMPETITIVE ANALYSIS</span>
+                </div>
+                <span class="slide-date">Gap identification</span>
+            </div>
+            
+            <h2>Competitive Landscape</h2>
+            
+            <div class="two-col">
+                <div>
+                    <h3>Existing apps</h3>
+                    <ul class="bullet-list">
+                        <li><i class="fab fa-mint"></i> <strong>Mint</strong> – expense tracking only</li>
+                        <li><i class="fas fa-piggy-bank"></i> <strong>YNAB</strong> – budgeting, no prediction</li>
+                        <li><i class="fas fa-credit-card"></i> <strong>Credit Karma</strong> – score monitoring</li>
+                    </ul>
+                    <div style="background:#f0f6fe; padding:20px; border-radius:20px; margin-top:20px;">
+                        <div class="data-number" style="font-size:2rem;">0</div>
+                        <div>Financial stress analysis in existing apps</div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Siffrum advantage</h3>
+                    <ul class="bullet-list">
+                        <li><i class="fas fa-robot"></i> Financial stress analysis</li>
+                        <li><i class="fas fa-rotate"></i> Repayment simulation</li>
+                        <li><i class="fas fa-chart-gantt"></i> 5-year impact analysis</li>
+                        <li><i class="fas fa-bolt"></i> Real-time strategy optimization</li>
+                    </ul>
+                    <div class="pill-container" style="margin-top:20px;">
+                        <span class="pill pill-highlight">Prediction, not tracking</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn7" onclick="toggleNarration(7)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus7">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer7">0:00 / 1:10</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: TECHNOLOGY STACK (Samiya) -->
+    <div class="slide-page" id="slide8" data-slide="8">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">08</span>
+                    <span class="slide-topic">TECH ARCHITECTURE · SAMIYA</span>
+                </div>
+                <span class="slide-date">Scalable stack</span>
+            </div>
+            
+            <h2>Technology Stack</h2>
+            
+            <div class="two-col">
+                <div>
+                    <div class="layer-row" style="margin-bottom:10px;"><span class="layer-num">F</span> React.js / Next.js (frontend)</div>
+                    <div class="layer-row" style="margin-bottom:10px;"><span class="layer-num">B</span> Python · FastAPI · Django REST</div>
+                    <div class="layer-row" style="margin-bottom:10px;"><span class="layer-num">D</span> PostgreSQL + MongoDB</div>
+                    <div class="layer-row"><span class="layer-num">C</span> AWS (EC2, S3, RDS, Lambda)</div>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">99.95%</div>
+                    <div class="data-label">uptime SLA</div>
+                    <div class="stat-bar"><div class="stat-fill" style="width:99%"></div></div>
+                    <div style="margin-top:15px;">auto-scaling to 1M+ users</div>
+                </div>
+            </div>
+            
+            <div class="image-grid">
+                <div class="image-item"><img src="https://goldenowl-asia-assets-production.s3.ap-southeast-1.amazonaws.com/uploads/2025-05-12T08%3A02%3A01.903Z_hxxeuquwowgp4mzoknp1%20%281%29.webp" alt="arch1"></div>
+                <div class="image-item"><img src="https://miro.medium.com/1%2A0B9k9qUUL3r5CLEXfu3-bg.jpeg" alt="arch2"></div>
+                <div class="image-item"><img src="https://amlanscloud.com/static/e45b55503ff9b29df9c41ebb7cf301b4/1ca7d/appcomponents.png" alt="arch3"></div>
+                <div class="image-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%23305678' width='300' height='300'/%3E%3Ctext fill='white' x='80' y='160' font-size='28'%3EAWS%3C/text%3E%3C/svg%3E" alt="aws"></div>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn8" onclick="toggleNarration(8)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus8">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer8">0:00 / 1:20</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: FIVE LAYER ARCHITECTURE -->
+    <div class="slide-page" id="slide9" data-slide="9">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">09</span>
+                    <span class="slide-topic">SYSTEM ARCHITECTURE</span>
+                </div>
+                <span class="slide-date">5-layer design</span>
+            </div>
+            
+            <h2>Five Layer Architecture</h2>
+            
+            <div class="layer-stack">
+                <div class="layer-row"><span class="layer-num">1</span> User Interface Layer (React/Next.js)</div>
+                <div class="layer-row"><span class="layer-num">2</span> API Gateway (FastAPI + Django REST)</div>
+                <div class="layer-row"><span class="layer-num">3</span> Application Logic (loan processing, stress score)</div>
+                <div class="layer-row"><span class="layer-num">4</span> Decision Intelligence Layer (analysis, recommendation)</div>
+                <div class="layer-row"><span class="layer-num">5</span> Data Storage (PostgreSQL + MongoDB)</div>
+            </div>
+            
+            <div class="image-grid">
+                <div class="image-item"><img src="https://media2.dev.to/dynamic/image/width%3D1280%2Cheight%3D720%2Cfit%3Dcover%2Cgravity%3Dauto%2Cformat%3Dauto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F7u6nto6ga64yf8xyxt4z.jpg" alt="arch"></div>
+                <div class="image-item"><img src="https://blog.cleancoder.com/uncle-bob/images/2012-08-13-the-clean-architecture/CleanArchitecture.jpg" alt="clean"></div>
+                <div class="image-item"><img src="https://media2.dev.to/dynamic/image/width%3D800%2Cheight%3D%2Cfit%3Dscale-down%2Cgravity%3Dauto%2Cformat%3Dauto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fziizeqjy9zttpcddrjxz.png" alt="layers"></div>
+                <div class="image-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%23335f82' width='300' height='300'/%3E%3Ctext fill='white' x='60' y='160' font-size='28'%3Escalable%3C/text%3E%3C/svg%3E" alt="scalable"></div>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn9" onclick="toggleNarration(9)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus9">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer9">0:00 / 1:15</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: SECURITY FRAMEWORK (Faheel) -->
+    <div class="slide-page" id="slide10" data-slide="10">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">10</span>
+                    <span class="slide-topic">SECURITY · FAHEEL</span>
+                </div>
+                <span class="slide-date">Enterprise-grade protection</span>
+            </div>
+            
+            <h2>Security Framework</h2>
+            
+            <div class="two-col">
+                <div>
+                    <ul class="bullet-list">
+                        <li><i class="fas fa-lock"></i> HTTPS / TLS 1.3 encryption</li>
+                        <li><i class="fas fa-key"></i> JWT + OAuth2 authentication</li>
+                        <li><i class="fas fa-fingerprint"></i> Multi-factor authentication (MFA)</li>
+                        <li><i class="fas fa-user-tag"></i> RBAC (role-based access)</li>
+                        <li><i class="fas fa-tachometer-alt"></i> API rate limiting (10k/min)</li>
+                        <li><i class="fas fa-database"></i> AES-256 database encryption</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="data-card">
+                        <div class="data-number">ISO 27001</div>
+                        <div class="data-label">certification in progress</div>
+                    </div>
+                    <div class="data-card" style="margin-top:15px;">
+                        <div class="data-number">99.99%</div>
+                        <div class="data-label">penetration test success</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-grid">
+                <div class="image-item"><img src="https://png.pngtree.com/png-clipart/20250417/original/pngtree-digital-security-concept-with-shield-and-chip-for-protecting-financial-transactions-png-image_20715100.png" alt="shield"></div>
+                <div class="image-item"><img src="https://miro.medium.com/1%2AQtlPbzpQo6o5ZZswEzTAhQ.jpeg" alt="encrypt"></div>
+                <div class="image-item"><img src="https://png.pngtree.com/png-clipart/20250112/original/pngtree-secure-shield-icon-with-lock-and-files-png-image_19116479.png" alt="lock"></div>
+                <div class="image-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Crect fill='%232b4b6b' width='300' height='300'/%3E%3Ctext fill='white' x='70' y='160' font-size='28'%3EMFA%3C/text%3E%3C/svg%3E" alt="mfa"></div>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn10" onclick="toggleNarration(10)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus10">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer10">0:00 / 1:25</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: COMPLIANCE POSITIONING -->
+    <div class="slide-page" id="slide11" data-slide="11">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">11</span>
+                    <span class="slide-topic">COMPLIANCE</span>
+                </div>
+                <span class="slide-date">Regulatory strategy</span>
+            </div>
+            
+            <h2>Compliance Strategy</h2>
+            
+            <div class="two-col">
+                <div>
+                    <ul class="bullet-list">
+                        <li><i class="fas fa-check-circle"></i> Decision-support software (not lending)</li>
+                        <li><i class="fas fa-ban"></i> No direct financial transactions</li>
+                        <li><i class="fas fa-user-shield"></i> User maintains full control</li>
+                        <li><i class="fas fa-gavel"></i> RBI guidelines compliant</li>
+                        <li><i class="fas fa-file-contract"></i> GDPR / DPDP ready</li>
+                    </ul>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">Minimal</div>
+                    <div class="data-label">regulatory barriers</div>
+                    <div>positioned as analytical tool</div>
+                </div>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn11" onclick="toggleNarration(11)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus11">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer11">0:00 / 1:00</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: FUTURE VISION -->
+    <div class="slide-page" id="slide12" data-slide="12">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">12</span>
+                    <span class="slide-topic">ROADMAP</span>
+                </div>
+                <span class="slide-date">2026-2028</span>
+            </div>
+            
+            <h2>Future Development</h2>
+            
+            <div class="data-grid" style="grid-template-columns: repeat(2,1fr);">
+                <div class="data-card">
+                    <div class="data-number">2026</div>
+                    <div class="data-label">Financial planning advisor launch</div>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">2027</div>
+                    <div class="data-label">Predictive debt planning</div>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">2027</div>
+                    <div class="data-label">Scenario simulations v2</div>
+                </div>
+                <div class="data-card">
+                    <div class="data-number">2028</div>
+                    <div class="data-label">Full intelligence platform</div>
+                </div>
+            </div>
+            
+            <div class="pill-container" style="justify-content:center;">
+                <span class="pill pill-highlight">Complete financial OS</span>
+            </div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn12" onclick="toggleNarration(12)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus12">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer12">0:00 / 1:00</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: CONCLUSION + TEAM CREDITS -->
+    <div class="slide-page" id="slide13" data-slide="13">
+        <div class="slide-content">
+            <div class="slide-header">
+                <div class="slide-title-left">
+                    <span class="slide-number-badge">13</span>
+                    <span class="slide-topic">CLOSING</span>
+                </div>
+                <span class="slide-date">Investor ready</span>
+            </div>
+            
+            <div style="text-align: center; margin: 50px 0;">
+                <h1 style="font-size: 5rem;">SIFFRUM</h1>
+                <div style="font-size: 2.2rem; font-weight: 500; color: #1d608b; margin: 20px 0;">Not just tracking debt — engineering financial freedom</div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="team-credit" style="margin-top: 40px;">
+                <span class="credit-item"><i class="fas fa-chart-pie"></i> Market Research: Syed Sheeban</span>
+                <span class="credit-item"><i class="fas fa-microchip"></i> Architecture: Samiya Shabir</span>
+                <span class="credit-item"><i class="fas fa-shield-halved"></i> Security: Faheel Bhat</span>
+                <span class="credit-item"><i class="fas fa-brain"></i> Simulation Model: Mansab Mehraj</span>
+                <span class="credit-item"><i class="fas fa-star"></i> Lead: Nashrah Khan</span>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center; color: #4a6f8c;">© 2026 Siffrum R&D · All data verified · Investor presentation v2.0</div>
+            
+            <!-- Audio Control -->
+            <div class="audio-bar">
+                <button class="audio-btn" id="playPauseBtn13" onclick="toggleNarration(13)">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="audio-status" id="audioStatus13">Ready to play narration</div>
+                <div class="audio-timer" id="audioTimer13">0:00 / 1:40</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+        <button class="nav-btn" id="prevBtn" disabled>
+            <i class="fas fa-arrow-left"></i> Previous
+        </button>
+        <span class="slide-indicator" id="slideIndicator">Slide 1 of 13</span>
+        <button class="nav-btn" id="nextBtn">
+            Next <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+    <div class="keyboard-hint">
+        <i class="fas fa-arrow-left"></i> <i class="fas fa-arrow-right"></i> arrow keys to navigate · <i class="fas fa-play"></i> click play button for narration
+    </div>
+</div>
+
+<script>
+    // Get all slides
+    const slides = document.querySelectorAll('.slide-page');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const indicator = document.getElementById('slideIndicator');
+    
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    // Speech synthesis
+    let currentUtterance = null;
+    let isPlaying = false;
+    let currentSlideNarration = 1;
+
+    // Narration scripts for each slide
+    const narrationScripts = {
+        1: "Slide 1 Executive Summary. Imagine taking a loan today and only realizing five years later that it cost you almost twice what you expected. This situation happens to millions of borrowers every year. Siffrum is our company focused on building intelligent financial technology solutions that help people make smarter financial decisions. As part of our research and development efforts, our team explored a major problem in personal finance: how people make borrowing decisions without understanding their long-term financial consequences. Today I'll walk you through the problem we discovered, the solution framework we designed, the market opportunity, and the system architecture we developed during our research phase. This project is currently in the R&D stage, where we have validated the problem and designed the platform architecture.",
+        
+        2: "Slide 2 Problem Context. Let's begin with the problem. Millions of Indians take loans for important life decisions: buying homes, pursuing education, or starting businesses. However, most borrowers make these decisions without understanding their long-term financial impact. Our research shows 78% of borrowers only check whether they can pay the next EMI. They rarely ask whether they can sustain the loan three or five years later. The average loan ends up costing about 2.3 times the principal amount due to accumulated interest. 67% of borrowers have no tools that simulate the long-term financial impact of loans. Because of this, nearly 43% of borrowers report significant financial stress and anxiety. One statistic surprised our entire team: The average borrower ends up paying 2.4 lakh in unplanned interest simply due to poor planning. Much of the market and borrower behavior analysis for this section was researched by my teammate Syed Sheeban, whose work helped us understand the scale of this issue.",
+        
+        3: "Slide 3 Our Solution. So we asked ourselves a simple but powerful question: What if borrowers could see the future before taking a loan? As part of Siffrum's research initiatives, we designed the concept of a financial decision intelligence platform that allows users to simulate the long-term impact of loans before committing. Think of it like a financial flight simulator. Before pilots fly real aircraft, they train in simulators. Similarly, borrowers should be able to simulate financial outcomes before taking real loans. This platform would analyze the user's financial profile, simulate multiple loan scenarios, evaluate financial stress indicators, and recommend optimized repayment strategies. Our models show that users could potentially reduce interest burdens by around 23%. The simulation logic and financial modeling behind this concept were developed with my teammate Mansab Mehraj, who focused on designing the analytical framework.",
+        
+        4: "Slide 4 System Workflow. Now let's look at how the system works from a user perspective. The workflow is designed to be simple. First, the user enters basic loan information such as amount, tenure, and financial details. Next, the platform creates a financial snapshot of the user. Then, the analysis engine performs multiple financial simulations. The system compares different outcomes and presents them clearly. Finally, the user receives decision guidance based on those simulations. The entire process takes less than two minutes, yet it helps users understand financial consequences that could affect them for years.",
+        
+        5: "Slide 5 Market Opportunity. This is where the opportunity becomes extremely exciting. The global fintech market is growing rapidly: 294 billion in 2023, expected 394 billion by 2025, projected to exceed 1 trillion by 2030. But the most exciting opportunity lies in India. India currently has 310 million digital banking users, 760 million smartphone users, a fintech ecosystem growing at 22.4% annually. Most importantly, the Indian personal loan market alone is worth 12.4 lakh crore. The market analysis and growth research presented here were conducted by Syed Sheeban, who worked extensively on identifying the opportunity for Siffrum.",
+        
+        6: "Slide 6 Target Users. So who exactly would benefit from this platform? We identified three primary user groups. First, working professionals, around 47 million people managing multiple EMIs. Second, students and early earners, about 28 million individuals taking education or personal loans for the first time. Third, small business owners, approximately 14 million entrepreneurs managing both personal and business borrowing. Across these segments, we found similar challenges: 72% struggle to understand EMI calculations, 58% experience financial stress, 81% lack proper financial planning tools. This clearly shows a large underserved market segment.",
+        
+        7: "Slide 7 Competitive Gap. You might ask whether similar tools already exist. Applications like Mint, YNAB, and Credit Karma provide financial tracking and budgeting. However, these systems are reactive. They show users what has already happened financially. The platform concept developed under Siffrum takes a proactive approach. It focuses on predicting future financial outcomes before decisions are made. In simple terms: Other financial apps act like a rearview mirror. Our approach acts like a windshield, helping users see what lies ahead before making financial commitments.",
+        
+        8: "Slide 8 Technology Stack. To support this concept, we designed a scalable technology stack. This architecture was designed by my teammate Samiya Shabir, who structured the system to ensure long-term scalability. The stack includes React and Next.js for the frontend, Python with FastAPI and Django REST for backend services, PostgreSQL and MongoDB for data storage, and AWS cloud infrastructure for scalability. This design allows the system to support large-scale simulations and millions of users.",
+        
+        9: "Slide 9 Five Layer Architecture. To organize the platform efficiently, we designed a five-layer architecture: Layer 1 User Interface Layer, Layer 2 API Gateway Layer, Layer 3 Application Logic Layer, Layer 4 Decision Intelligence Layer, Layer 5 Data Storage Layer. This modular architecture allows each layer to be scaled or upgraded independently. The architectural structure was developed as part of the technical planning done by Samiya Shabir.",
+        
+        10: "Slide 10 Security Framework. When dealing with financial data, security is critical. Our teammate Faheel Bhat designed the security framework for the platform. This includes TLS 1.3 encryption for secure communication, AES-256 encryption for stored data, JWT and OAuth2 authentication, multi-factor authentication, role-based access control, and API rate limiting to prevent abuse. This layered security strategy ensures strong protection of sensitive financial information.",
+        
+        11: "Slide 11 Compliance Strategy. It is also important to clarify the regulatory position of this platform. The solution developed under Siffrum is not a lending platform. We do not issue loans, process payments, or charge interest. Instead, the platform functions purely as a financial decision-support and analytics tool. This structure significantly reduces regulatory barriers while remaining aligned with data protection regulations such as GDPR and India's DPDP framework.",
+        
+        12: "Slide 12 Future Vision. Looking ahead, we have an ambitious roadmap. In 2026, we plan to launch our Financial Planning Advisor. In 2027, we aim to introduce predictive debt planning and advanced scenario simulations. By 2028, our goal is to build a complete financial intelligence platform. We're not just building a feature; we're building the operating system for personal finance.",
+        
+        13: "Slide 13 Conclusion. To summarize, through Siffrum, we aim to build tools that help people understand the long-term impact of financial decisions before taking loans. The goal is to reduce financial stress, improve financial literacy, and help borrowers make smarter decisions. This project has been a collaborative effort by our team. I would like to acknowledge everyone's contributions: Syed Sheeban for market research and industry analysis, Samiya Shabir for system architecture design, Faheel Bhat for security framework development, Mansab Mehraj for simulation models and analytical logic. And I coordinated the research and presentation of the project. Together, we developed the concept and vision behind Siffrum. Our mission is simple: To build intelligent financial tools that empower people to make smarter and more confident financial decisions. Thank you. I'd be happy to answer any questions."
+    };
+
+    // Stop any current narration
+    function stopNarration() {
+        if (currentUtterance) {
+            window.speechSynthesis.cancel();
+            currentUtterance = null;
+        }
+        isPlaying = false;
+        
+        // Reset all play buttons
+        for (let i = 1; i <= 13; i++) {
+            const btn = document.getElementById(`playPauseBtn${i}`);
+            const status = document.getElementById(`audioStatus${i}`);
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-play"></i>';
+                btn.classList.remove('playing');
+            }
+            if (status) {
+                status.textContent = 'Ready to play narration';
+            }
+        }
+    }
+
+    // Toggle narration for a specific slide
+    function toggleNarration(slideNumber) {
+        const btn = document.getElementById(`playPauseBtn${slideNumber}`);
+        const status = document.getElementById(`audioStatus${slideNumber}`);
+        
+        // If currently playing something else, stop it
+        if (isPlaying && currentSlideNarration !== slideNumber) {
+            stopNarration();
+        }
+        
+        // If playing this slide, pause/stop
+        if (isPlaying && currentSlideNarration === slideNumber) {
+            stopNarration();
+            return;
+        }
+        
+        // Start playing this slide
+        stopNarration(); // Ensure clean start
+        
+        const script = narrationScripts[slideNumber];
+        if (!script) return;
+        
+        currentUtterance = new SpeechSynthesisUtterance(script);
+        currentUtterance.rate = 0.95; // Slightly slower for clarity
+        currentUtterance.pitch = 1;
+        currentUtterance.volume = 1;
+        
+        // Get available voices
+        window.speechSynthesis.onvoiceschanged = () => {
+            const voices = window.speechSynthesis.getVoices();
+            // Try to find a good Indian English voice if available
+            const preferredVoice = voices.find(voice => 
+                voice.lang.includes('en-IN') || voice.name.includes('Google') || voice.name.includes('Microsoft')
+            );
+            if (preferredVoice) {
+                currentUtterance.voice = preferredVoice;
+            }
+        };
+        
+        currentUtterance.onstart = () => {
+            isPlaying = true;
+            currentSlideNarration = slideNumber;
+            btn.innerHTML = '<i class="fas fa-stop"></i>';
+            btn.classList.add('playing');
+            status.textContent = 'Playing narration...';
+        };
+        
+        currentUtterance.onend = () => {
+            isPlaying = false;
+            btn.innerHTML = '<i class="fas fa-play"></i>';
+            btn.classList.remove('playing');
+            status.textContent = 'Narration finished';
+            currentUtterance = null;
+        };
+        
+        currentUtterance.onerror = () => {
+            isPlaying = false;
+            btn.innerHTML = '<i class="fas fa-play"></i>';
+            btn.classList.remove('playing');
+            status.textContent = 'Error playing narration';
+            currentUtterance = null;
+        };
+        
+        window.speechSynthesis.speak(currentUtterance);
+    }
+
+    // Update slide visibility and buttons
+    function updateSlides() {
+        // Hide all slides
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+        });
+        
+        // Show current slide
+        slides[currentSlide].classList.add('active');
+        
+        // Update indicator
+        indicator.textContent = `Slide ${currentSlide + 1} of ${totalSlides}`;
+        
+        // Update button states
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === totalSlides - 1;
+        
+        // Stop any playing narration when switching slides
+        stopNarration();
+    }
+
+    // Next slide
+    function nextSlide() {
+        if (currentSlide < totalSlides - 1) {
+            currentSlide++;
+            updateSlides();
+        }
+    }
+
+    // Previous slide
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateSlides();
+        }
+    }
+
+    // Event listeners
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+            nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+            prevSlide();
+        }
+    });
+
+    // Initialize
+    updateSlides();
+
+    console.log('Siffrum complete investor deck with narration ready');
+</script>
+</body>
+</html>

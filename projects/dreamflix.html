@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamFlix | Barbie Streaming Paradise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a1a;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Netflix-inspired with Barbie Twist */
+        :root {
+            --pink-dark: #e60073;
+            --pink-medium: #ff4d94;
+            --pink-light: #ff85b3;
+            --pink-pastel: #ffc2d6;
+            --dark-bg: #141414;
+            --card-bg: #1f1f1f;
+            --text-light: #e5e5e5;
+            --text-muted: #808080;
+        }
+        
+        /* Header & Navigation */
+        .header {
+            background: linear-gradient(to bottom, rgba(20,20,20,0.9), transparent);
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+        
+        .header.scrolled {
+            background: rgba(20,20,20,0.95);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            font-size: 2.8rem;
+            color: var(--pink-medium);
+            text-shadow: 0 0 10px rgba(230, 0, 115, 0.5);
+        }
+        
+        .logo-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--pink-medium);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--pink-light);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--pink-medium);
+            border-radius: 3px;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .user-btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 5px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .login-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .signup-btn {
+            background: var(--pink-medium);
+            color: white;
+            border: 1px solid var(--pink-medium);
+        }
+        
+        .user-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.3);
+        }
+        
+        .signup-btn:hover {
+            background: var(--pink-dark);
+        }
+        
+        /* Page System */
+        .page {
+            display: none;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* HOME PAGE */
+        #home-page {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1925&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 4rem;
+            max-width: 800px;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--pink-light), var(--pink-medium));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .hero-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .play-btn {
+            background: white;
+            color: black;
+        }
+        
+        .info-btn {
+            background: rgba(109, 109, 110, 0.7);
+            color: white;
+        }
+        
+        .hero-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .play-btn:hover {
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .info-btn:hover {
+            background: rgba(109, 109, 110, 0.9);
+        }
+        
+        /* Content Rows - Netflix Style */
+        .content-section {
+            padding: 2rem 4rem;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .view-all {
+            color: var(--pink-light);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .view-all:hover {
+            color: var(--pink-medium);
+            transform: translateX(5px);
+        }
+        
+        .content-row {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--pink-medium) transparent;
+        }
+        
+        .content-row::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .content-row::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .content-row::-webkit-scrollbar-thumb {
+            background: var(--pink-medium);
+            border-radius: 4px;
+        }
+        
+        .content-card {
+            min-width: 220px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .content-card:hover {
+            transform: scale(1.05);
+            z-index: 10;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+        }
+        
+        .content-card:hover .card-info {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+        }
+        
+        .card-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .card-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .card-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .card-btn:hover {
+            background: white;
+            color: black;
+            border-color: white;
+        }
+        
+        /* MOVIES PAGE */
+        .movies-header {
+            padding: 8rem 4rem 2rem;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1535016120720-40c646be5580?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--pink-light), var(--pink-medium));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            padding: 2rem 4rem;
+        }
+        
+        .movie-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+        }
+        
+        .movie-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .movie-info {
+            padding: 1.5rem;
+        }
+        
+        .movie-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .movie-genre {
+            color: var(--pink-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .movie-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #ffd700;
+            font-size: 0.9rem;
+        }
+        
+        /* SERIES PAGE */
+        .series-header {
+            padding: 8rem 4rem 2rem;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1616530940355-351fabd9524b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .series-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            padding: 2rem 4rem;
+        }
+        
+        /* KIDS PAGE */
+        .kids-header {
+            padding: 8rem 4rem 2rem;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1931&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .kids-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+            padding: 2rem 4rem;
+        }
+        
+        /* MY LIST PAGE */
+        .mylist-header {
+            padding: 8rem 4rem 2rem;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .mylist-empty {
+            text-align: center;
+            padding: 5rem;
+            color: var(--text-muted);
+        }
+        
+        .mylist-empty i {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            color: var(--pink-medium);
+        }
+        
+        /* User Profile */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .profile-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--pink-medium), var(--pink-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .profile-menu {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            background: var(--dark-bg);
+            border-radius: 5px;
+            padding: 1rem;
+            min-width: 200px;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            z-index: 1001;
+        }
+        
+        .profile-menu.active {
+            display: block;
+        }
+        
+        .profile-menu-item {
+            padding: 0.8rem 1rem;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .profile-menu-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--pink-light);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark-bg);
+            padding: 3rem 4rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--pink-light);
+        }
+        
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--pink-light);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--pink-light);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* Modal Windows */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--dark-bg);
+            border-radius: 10px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .modal-title {
+            font-size: 2.5rem;
+            color: var(--pink-medium);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 5px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--pink-medium);
+            box-shadow: 0 0 0 2px rgba(255, 77, 148, 0.2);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--pink-medium);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .submit-btn:hover {
+            background: var(--pink-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 77, 148, 0.3);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+        }
+        
+        .form-footer a {
+            color: var(--pink-light);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Content Detail Modal */
+        .content-detail-modal {
+            max-width: 800px;
+        }
+        
+        .detail-content {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .detail-image {
+            flex: 1;
+        }
+        
+        .detail-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        
+        .detail-info {
+            flex: 2;
+        }
+        
+        .detail-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .detail-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+        
+        .detail-rating {
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .detail-description {
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+        
+        .detail-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .detail-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .play-detail-btn {
+            background: white;
+            color: black;
+        }
+        
+        .add-list-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .detail-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .header, .hero-section, .content-section, 
+            .movies-header, .series-header, .kids-header, .mylist-header,
+            .movies-grid, .series-grid, .kids-grid,
+            .footer {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-menu {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .detail-content {
+                flex-direction: column;
+            }
+            
+            .movies-grid, .series-grid, .kids-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+            
+            .content-card {
+                min-width: 180px;
+            }
+            
+            .card-image {
+                height: 270px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-section, .content-section,
+            .movies-header, .series-header, .kids-header, .mylist-header {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .movies-grid, .series-grid, .kids-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="#" class="logo" data-page="home">
+            <div class="logo-icon">
+                <i class="fas fa-film"></i>
+            </div>
+            <div class="logo-text">DreamFlix</div>
+        </a>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" class="nav-link" data-page="movies"><i class="fas fa-video"></i> Movies</a></li>
+                <li><a href="#" class="nav-link" data-page="series"><i class="fas fa-tv"></i> TV Series</a></li>
+                <li><a href="#" class="nav-link" data-page="kids"><i class="fas fa-child"></i> Kids</a></li>
+                <li><a href="#" class="nav-link" data-page="mylist"><i class="fas fa-heart"></i> My List</a></li>
+            </ul>
+        </nav>
+        
+        <div class="user-actions">
+            <div id="guest-buttons">
+                <button class="user-btn login-btn" id="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                <button class="user-btn signup-btn" id="signup-btn">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+            </div>
+            
+            <div id="user-profile" style="display: none;">
+                <div class="user-profile">
+                    <div class="profile-avatar" id="profile-toggle">
+                        <i class="fas fa-user"></i>
+                        <div class="profile-menu" id="profile-menu">
+                            <a href="#" class="profile-menu-item" data-page="mylist">
+                                <i class="fas fa-heart"></i> My List
+                            </a>
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-cog"></i> Account Settings
+                            </a>
+                            <a href="#" class="profile-menu-item" id="logout-btn">
+                                <i class="fas fa-sign-out-alt"></i> Sign Out
+                            </a>
+                        </div>
+                    </div>
+                    <span class="user-greeting" id="username-display">User</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ========== HOME PAGE ========== -->
+    <div class="page active" id="home-page">
+        <div class="hero-section">
+            <h1 class="hero-title">Unlimited Movies, TV Shows, and Magical Adventures</h1>
+            <p class="hero-subtitle">Watch anywhere. Cancel anytime. Ready to watch? Enter your email to create or restart your membership.</p>
+            <div class="hero-buttons">
+                <button class="hero-btn play-btn" id="get-started-btn">
+                    <i class="fas fa-play"></i> Get Started
+                </button>
+                <button class="hero-btn info-btn">
+                    <i class="fas fa-info-circle"></i> More Info
+                </button>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Trending Now</h2>
+                <a href="#" class="view-all">View All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="content-row" id="trending-row">
+                <!-- Trending content will be loaded here -->
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Popular Movies</h2>
+                <a href="#" class="view-all" data-page="movies">View All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="content-row" id="movies-row">
+                <!-- Movies content will be loaded here -->
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Top TV Series</h2>
+                <a href="#" class="view-all" data-page="series">View All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="content-row" id="series-row">
+                <!-- Series content will be loaded here -->
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">For Kids</h2>
+                <a href="#" class="view-all" data-page="kids">View All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="content-row" id="kids-row">
+                <!-- Kids content will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- ========== MOVIES PAGE ========== -->
+    <div class="page" id="movies-page">
+        <div class="movies-header">
+            <h1 class="page-title">Movies</h1>
+            <p class="page-subtitle">Discover thousands of movies across every genre. From action to romance, comedy to thriller, find your next favorite film.</p>
+        </div>
+        
+        <div class="movies-grid" id="movies-grid">
+            <!-- Movies will be loaded dynamically -->
+        </div>
+    </div>
+    
+    <!-- ========== SERIES PAGE ========== -->
+    <div class="page" id="series-page">
+        <div class="series-header">
+            <h1 class="page-title">TV Series</h1>
+            <p class="page-subtitle">Binge-watch your favorite TV shows. New episodes added regularly, complete seasons available.</p>
+        </div>
+        
+        <div class="series-grid" id="series-grid">
+            <!-- Series will be loaded dynamically -->
+        </div>
+    </div>
+    
+    <!-- ========== KIDS PAGE ========== -->
+    <div class="page" id="kids-page">
+        <div class="kids-header">
+            <h1 class="page-title">Kids</h1>
+            <p class="page-subtitle">Safe, fun, and educational content for children of all ages. Create profiles for kids with parental controls.</p>
+        </div>
+        
+        <div class="kids-grid" id="kids-grid">
+            <!-- Kids content will be loaded dynamically -->
+        </div>
+    </div>
+    
+    <!-- ========== MY LIST PAGE ========== -->
+    <div class="page" id="mylist-page">
+        <div class="mylist-header">
+            <h1 class="page-title">My List</h1>
+            <p class="page-subtitle">Your personal collection of movies and TV shows. Add content to watch later.</p>
+        </div>
+        
+        <div id="mylist-content">
+            <!-- My List content will be loaded dynamically -->
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>DreamFlix</h3>
+                <p>Your ultimate streaming destination with thousands of movies, TV shows, and exclusive original content.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#" data-page="home">Home</a></li>
+                    <li><a href="#" data-page="movies">Movies</a></li>
+                    <li><a href="#" data-page="series">TV Series</a></li>
+                    <li><a href="#" data-page="kids">Kids</a></li>
+                    <li><a href="#" data-page="mylist">My List</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Help & Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Account</a></li>
+                    <li><a href="#">Media Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Cookie Preferences</a></li>
+                    <li><a href="#">Corporate Information</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 DreamFlix. All rights reserved. | A magical streaming experience</p>
+        </div>
+    </footer>
+    
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-login">&times;</button>
+            <h2 class="modal-title">Welcome Back!</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Sign In</button>
+                <div class="form-footer">
+                    <p>New to DreamFlix? <a href="#" id="show-signup">Sign up now</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Signup Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-signup">&times;</button>
+            <h2 class="modal-title">Join DreamFlix</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" class="form-control" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" class="form-control" placeholder="Create a password (min. 6 characters)" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" class="form-control" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+                <div class="form-footer">
+                    <p>Already have an account? <a href="#" id="show-login">Sign in</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Content Detail Modal -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-content content-detail-modal">
+            <button class="close-modal" id="close-detail">&times;</button>
+            <div class="detail-content">
+                <div class="detail-image">
+                    <img id="detail-img" src="" alt="Content Image">
+                </div>
+                <div class="detail-info">
+                    <h2 class="detail-title" id="detail-title"></h2>
+                    <div class="detail-meta">
+                        <span id="detail-year"></span>
+                        <span id="detail-duration"></span>
+                        <span class="detail-rating" id="detail-rating"></span>
+                        <span id="detail-genre"></span>
+                    </div>
+                    <p class="detail-description" id="detail-description"></p>
+                    <div class="detail-buttons">
+                        <button class="detail-btn play-detail-btn" id="play-now-btn">
+                            <i class="fas fa-play"></i> Play Now
+                        </button>
+                        <button class="detail-btn add-list-btn" id="add-to-list-btn">
+                            <i class="fas fa-plus"></i> Add to My List
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Netflix-style Streaming Content Data
+        const contentData = {
+            trending: [
+                { id: 1, title: "Barbie: Dreamtopia", year: "2023", duration: "1h 58m", rating: 4.8, genre: "Fantasy", description: "Join Barbie on a magical journey through Dreamtopia, where anything is possible and dreams come true in the most spectacular ways.", image: "https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&auto=format&fit=crop&w=987&q=80" },
+                { id: 2, title: "Pink Paradise", year: "2022", duration: "2h 15m", rating: 4.5, genre: "Romance", description: "A heartwarming story of friendship, love, and self-discovery in a beautiful pink-themed resort.", image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1854&q=80" },
+                { id: 3, title: "Sparkle & Shine", year: "2023", duration: "1h 45m", rating: 4.7, genre: "Musical", description: "A magical musical adventure about a group of friends who discover their inner sparkle through music and dance.", image: "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=987&q=80" },
+                { id: 4, title: "Fashion Fairytale", year: "2021", duration: "1h 52m", rating: 4.3, genre: "Comedy", description: "A hilarious comedy about a fashion designer who gets transported into her own fairytale designs.", image: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" },
+                { id: 5, title: "Crystal Kingdom", year: "2023", duration: "2h 5m", rating: 4.9, genre: "Adventure", description: "An epic adventure through a kingdom made of crystals, where a young princess must save her realm from darkness.", image: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=987&q=80" }
+            ],
+            movies: [
+                { id: 6, title: "Starlight Dreams", year: "2023", duration: "2h 8m", rating: 4.6, genre: "Fantasy", description: "When stars fall from the sky, a young girl discovers she can catch dreams and make them come true.", image: "https://images.unsplash.com/photo-1536323760109-ca8c07450053?ixlib=rb-4.0.3&auto=format&fit=crop&w=987&q=80" },
+                { id: 7, title: "Pink Promises", year: "2022", duration: "1h 55m", rating: 4.4, genre: "Romance", description: "A romantic comedy about promises made under pink skies and the journey to keep them.", image: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=987&q=80" },
+                { id: 8, title: "Magic Mansion", year: "2023", duration: "1h 48m", rating: 4.7, genre: "Mystery", description: "A group of friends discover a mansion where every room holds a different magical world.", image: "https://images.unsplash.com/photo-1574267432553-4b4628081c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1031&q=80" },
+                { id: 9, title: "Dance Divas", year: "2021", duration: "1h 52m", rating: 4.2, genre: "Musical", description: "A competitive dance team learns that true success comes from teamwork and friendship.", image: "https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1052&q=80" },
+                { id: 10, title: "Unicorn Academy", year: "2023", duration: "1h 45m", rating: 4.8, genre: "Fantasy", description: "At a magical academy, students learn to bond with unicorns and master ancient spells.", image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=986&q=80" }
+            ],
+            series: [
+                { id: 11, title: "Dream House Diaries", year: "2022-2023", duration: "4 Seasons", rating: 4.5, genre: "Reality", description: "Follow the lives of roommates living in the most magical dream house you can imagine.", image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" },
+                { id: 12, title: "Pink Detectives", year: "2023", duration: "2 Seasons", rating: 4.6, genre: "Mystery", description: "Two best friends solve mysteries while wearing the most fabulous pink outfits.", image: "https://images.unsplash.com/photo-1574267432553-4b4628081c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1031&q=80" },
+                { id: 13, title: "Fashion Forward", year: "2021-2023", duration: "3 Seasons", rating: 4.3, genre: "Drama", description: "A drama series following young fashion designers competing for the ultimate prize.", image: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" },
+                { id: 14, title: "Cooking with Sparkles", year: "2023", duration: "1 Season", rating: 4.7, genre: "Reality", description: "Magical cooking competition where every dish has to be as beautiful as it is delicious.", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=1065&q=80" },
+                { id: 15, title: "Animal Rescue Heroes", year: "2022-2023", duration: "2 Seasons", rating: 4.9, genre: "Adventure", description: "A team of friends rescue and care for magical animals in need.", image: "https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=962&q=80" }
+            ],
+            kids: [
+                { id: 16, title: "Rainbow Friends", year: "2023", duration: "1h 35m", rating: 4.8, genre: "Animation", description: "Colorful friends learn about diversity and friendship in Rainbow Valley.", image: "https://images.unsplash.com/photo-1598890777032-9eae6ae9f034?ixlib=rb-4.0.3&auto=format&fit=crop&w=987&q=80" },
+                { id: 17, title: "Numberland", year: "2022", duration: "1h 42m", rating: 4.4, genre: "Educational", description: "Fun adventures that teach basic math concepts in a magical land of numbers.", image: "https://images.unsplash.com/photo-1574267432553-4b4628081c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1031&q=80" },
+                { id: 18, title: "Alphabet Zoo", year: "2023", duration: "1h 28m", rating: 4.6, genre: "Educational", description: "Each animal represents a letter of the alphabet in this educational adventure.", image: "https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=962&q=80" },
+                { id: 19, title: "Tiny Chefs", year: "2021", duration: "1h 50m", rating: 4.3, genre: "Cooking", description: "Little chefs create magical recipes with the help of their fairy kitchen friends.", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=1065&q=80" },
+                { id: 20, title: "Dance Party", year: "2023", duration: "1h 45m", rating: 4.7, genre: "Music", description: "A non-stop dance party that teaches kids about different music styles and dance moves.", image: "https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1052&q=80" }
+            ]
+        };
+        
+        // Application State
+        let currentUser = null;
+        let myList = [];
+        
+        // DOM Elements
+        const pages = {
+            home: document.getElementById('home-page'),
+            movies: document.getElementById('movies-page'),
+            series: document.getElementById('series-page'),
+            kids: document.getElementById('kids-page'),
+            mylist: document.getElementById('mylist-page')
+        };
+        
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageLinks = document.querySelectorAll('[data-page]');
+        
+        const loginModal = document.getElementById('login-modal');
+        const signupModal = document.getElementById('signup-modal');
+        const detailModal = document.getElementById('detail-modal');
+        
+        const loginBtn = document.getElementById('login-btn');
+        const signupBtn = document.getElementById('signup-btn');
+        const closeLogin = document.getElementById('close-login');
+        const closeSignup = document.getElementById('close-signup');
+        const closeDetail = document.getElementById('close-detail');
+        
+        const showSignup = document.getElementById('show-signup');
+        const showLogin = document.getElementById('show-login');
+        
+        const guestButtons = document.getElementById('guest-buttons');
+        const userProfile = document.getElementById('user-profile');
+        const profileToggle = document.getElementById('profile-toggle');
+        const profileMenu = document.getElementById('profile-menu');
+        const logoutBtn = document.getElementById('logout-btn');
+        const usernameDisplay = document.getElementById('username-display');
+        
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        
+        const getStartedBtn = document.getElementById('get-started-btn');
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+            loadContent();
+            checkUserLogin();
+            updateHeaderOnScroll();
+        });
+        
+        function initializeApp() {
+            // Show home page by default
+            showPage('home');
+            
+            // Check for URL hash
+            if (window.location.hash) {
+                const pageId = window.location.hash.substring(1);
+                if (pages[pageId]) {
+                    showPage(pageId);
+                    updateActiveNav(pageId);
+                }
+            }
+            
+            // Load user's list from localStorage
+            const savedList = localStorage.getItem('dreamflix_mylist');
+            if (savedList) {
+                myList = JSON.parse(savedList);
+            }
+        }
+        
+        function setupEventListeners() {
+            // Page Navigation
+            pageLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    if (pageId && pages[pageId]) {
+                        showPage(pageId);
+                        updateActiveNav(pageId);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // Modal Controls
+            loginBtn.addEventListener('click', () => openModal(loginModal));
+            signupBtn.addEventListener('click', () => openModal(signupModal));
+            getStartedBtn.addEventListener('click', () => openModal(signupModal));
+            
+            closeLogin.addEventListener('click', () => closeModal(loginModal));
+            closeSignup.addEventListener('click', () => closeModal(signupModal));
+            closeDetail.addEventListener('click', () => closeModal(detailModal));
+            
+            // Modal switching
+            showSignup.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(loginModal);
+                openModal(signupModal);
+            });
+            
+            showLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(signupModal);
+                openModal(loginModal);
+            });
+            
+            // Close modals when clicking outside
+            [loginModal, signupModal, detailModal].forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal(modal);
+                    }
+                });
+            });
+            
+            // User Authentication
+            loginForm.addEventListener('submit', handleLogin);
+            signupForm.addEventListener('submit', handleSignup);
+            logoutBtn.addEventListener('click', handleLogout);
+            
+            // Profile Menu
+            profileToggle.addEventListener('click', toggleProfileMenu);
+            
+            // Close profile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!profileToggle.contains(e.target) && !profileMenu.contains(e.target)) {
+                    profileMenu.classList.remove('active');
+                }
+            });
+            
+            // View All buttons
+            document.querySelectorAll('.view-all').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    if (pageId && pages[pageId]) {
+                        showPage(pageId);
+                        updateActiveNav(pageId);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+        
+        function loadContent() {
+            // Load trending content
+            loadContentRow('trending-row', contentData.trending);
+            loadContentRow('movies-row', contentData.movies);
+            loadContentRow('series-row', contentData.series);
+            loadContentRow('kids-row', contentData.kids);
+            
+            // Load full pages
+            loadContentGrid('movies-grid', contentData.movies);
+            loadContentGrid('series-grid', contentData.series);
+            loadContentGrid('kids-grid', contentData.kids);
+            
+            // Load My List
+            updateMyList();
+        }
+        
+        function loadContentRow(rowId, contentArray) {
+            const row = document.getElementById(rowId);
+            if (!row) return;
+            
+            row.innerHTML = '';
+            
+            contentArray.forEach(item => {
+                const card = createContentCard(item);
+                row.appendChild(card);
+            });
+        }
+        
+        function loadContentGrid(gridId, contentArray) {
+            const grid = document.getElementById(gridId);
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            
+            contentArray.forEach(item => {
+                const card = createMovieCard(item);
+                grid.appendChild(card);
+            });
+        }
+        
+        function createContentCard(item) {
+            const card = document.createElement('div');
+            card.className = 'content-card';
+            card.dataset.id = item.id;
+            
+            card.innerHTML = `
+                <img src="${item.image}" alt="${item.title}" class="card-image">
+                <div class="card-info">
+                    <h3 class="card-title">${item.title}</h3>
+                    <div class="card-meta">
+                        <span>${item.year}</span>
+                        <span>${item.duration}</span>
+                        <span>${'★'.repeat(Math.floor(item.rating))} ${item.rating}</span>
+                    </div>
+                    <div class="card-buttons">
+                        <button class="card-btn play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="card-btn info-btn">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                        <button class="card-btn add-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners
+            const playBtn = card.querySelector('.play-btn');
+            const infoBtn = card.querySelector('.info-btn');
+            const addBtn = card.querySelector('.add-btn');
+            
+            playBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playContent(item);
+            });
+            
+            infoBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showContentDetail(item);
+            });
+            
+            addBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                addToMyList(item);
+            });
+            
+            card.addEventListener('click', () => {
+                showContentDetail(item);
+            });
+            
+            return card;
+        }
+        
+        function createMovieCard(item) {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            card.dataset.id = item.id;
+            
+            card.innerHTML = `
+                <img src="${item.image}" alt="${item.title}" class="movie-image">
+                <div class="movie-info">
+                    <h3 class="movie-title">${item.title}</h3>
+                    <p class="movie-genre">${item.genre}</p>
+                    <div class="movie-rating">
+                        ${'★'.repeat(Math.floor(item.rating))}
+                        <span>${item.rating}</span>
+                    </div>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => {
+                showContentDetail(item);
+            });
+            
+            return card;
+        }
+        
+        function playContent(item) {
+            if (!currentUser) {
+                showNotification('Please sign in to watch content');
+                openModal(loginModal);
+                return;
+            }
+            
+            showNotification(`Now playing: ${item.title}`);
+            // In a real app, this would open a video player
+        }
+        
+        function showContentDetail(item) {
+            document.getElementById('detail-img').src = item.image;
+            document.getElementById('detail-title').textContent = item.title;
+            document.getElementById('detail-year').textContent = item.year;
+            document.getElementById('detail-duration').textContent = item.duration;
+            document.getElementById('detail-rating').innerHTML = `${'★'.repeat(Math.floor(item.rating))} ${item.rating}`;
+            document.getElementById('detail-genre').textContent = item.genre;
+            document.getElementById('detail-description').textContent = item.description;
+            
+            // Update button event listeners
+            document.getElementById('play-now-btn').onclick = () => playContent(item);
+            document.getElementById('add-to-list-btn').onclick = () => addToMyList(item);
+            
+            openModal(detailModal);
+        }
+        
+        function addToMyList(item) {
+            if (!currentUser) {
+                showNotification('Please sign in to add to My List');
+                openModal(loginModal);
+                return;
+            }
+            
+            // Check if already in list
+            if (!myList.some(listItem => listItem.id === item.id)) {
+                myList.push(item);
+                localStorage.setItem('dreamflix_mylist', JSON.stringify(myList));
+                updateMyList();
+                showNotification(`"${item.title}" added to My List`);
+            } else {
+                showNotification(`"${item.title}" is already in your list`);
+            }
+        }
+        
+        function updateMyList() {
+            const myListContent = document.getElementById('mylist-content');
+            if (!myListContent) return;
+            
+            if (myList.length === 0) {
+                myListContent.innerHTML = `
+                    <div class="mylist-empty">
+                        <i class="fas fa-heart"></i>
+                        <h3>Your list is empty</h3>
+                        <p>Add movies and TV shows to your list to watch them later</p>
+                    </div>
+                `;
+            } else {
+                myListContent.innerHTML = `
+                    <div class="movies-grid">
+                        ${myList.map(item => `
+                            <div class="movie-card" data-id="${item.id}">
+                                <img src="${item.image}" alt="${item.title}" class="movie-image">
+                                <div class="movie-info">
+                                    <h3 class="movie-title">${item.title}</h3>
+                                    <p class="movie-genre">${item.genre}</p>
+                                    <div class="movie-rating">
+                                        ${'★'.repeat(Math.floor(item.rating))}
+                                        <span>${item.rating}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                // Add click events to My List items
+                myListContent.querySelectorAll('.movie-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        const itemId = parseInt(this.dataset.id);
+                        const item = myList.find(item => item.id === itemId);
+                        if (item) {
+                            showContentDetail(item);
+                        }
+                    });
+                });
+            }
+        }
+        
+        function showPage(pageId) {
+            // Hide all pages
+            Object.values(pages).forEach(page => {
+                if (page) page.classList.remove('active');
+            });
+            
+            // Show selected page
+            if (pages[pageId]) {
+                pages[pageId].classList.add('active');
+            }
+            
+            // Update URL hash
+            window.location.hash = pageId;
+        }
+        
+        function updateActiveNav(pageId) {
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+        
+        function openModal(modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        function toggleProfileMenu() {
+            profileMenu.classList.toggle('active');
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                showNotification('Please fill in all fields');
+                return;
+            }
+            
+            // Simulate login
+            currentUser = {
+                name: email.split('@')[0],
+                email: email
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('dreamflix_user', JSON.stringify(currentUser));
+            
+            // Update UI
+            updateUserUI();
+            
+            // Close modal and show welcome
+            closeModal(loginModal);
+            showNotification(`Welcome back, ${currentUser.name}!`);
+            
+            // Clear form
+            loginForm.reset();
+        }
+        
+        function handleSignup(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm').value;
+            
+            // Validation
+            if (!name || !email || !password || !confirmPassword) {
+                showNotification('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters');
+                return;
+            }
+            
+            // Simulate signup
+            currentUser = {
+                name: name,
+                email: email
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('dreamflix_user', JSON.stringify(currentUser));
+            
+            // Update UI
+            updateUserUI();
+            
+            // Close modal and show welcome
+            closeModal(signupModal);
+            showNotification(`Welcome to DreamFlix, ${name}! Enjoy your free month!`);
+            
+            // Clear form
+            signupForm.reset();
+        }
+        
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('dreamflix_user');
+            updateUserUI();
+            showNotification('You have been signed out');
+            profileMenu.classList.remove('active');
+            
+            // If on My List page, redirect to Home
+            if (pages.mylist.classList.contains('active')) {
+                showPage('home');
+                updateActiveNav('home');
+            }
+        }
+        
+        function checkUserLogin() {
+            const savedUser = localStorage.getItem('dreamflix_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserUI();
+            }
+        }
+        
+        function updateUserUI() {
+            if (currentUser) {
+                guestButtons.style.display = 'none';
+                userProfile.style.display = 'flex';
+                usernameDisplay.textContent = currentUser.name;
+            } else {
+                guestButtons.style.display = 'flex';
+                userProfile.style.display = 'none';
+            }
+        }
+        
+        function updateHeaderOnScroll() {
+            const header = document.querySelector('.header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+        
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: var(--pink-medium);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 5px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 2000;
+                animation: slideIn 0.3s ease;
+                font-weight: 600;
+                max-width: 300px;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Add CSS for notification animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

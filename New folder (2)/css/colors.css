@@ -1,0 +1,15 @@
+:root {
+  --purple: #a855f7;
+  --black: #0b0b12;
+  --white: #ffffff;
+}
+
+body.dark {
+  background: var(--black);
+  color: var(--white);
+}
+
+body.light {
+  background: #f6f6f6;
+  color: #111;
+}

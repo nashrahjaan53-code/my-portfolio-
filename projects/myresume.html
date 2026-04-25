@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahila Rashid - Resume</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #3b82f6;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --text: #334155;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,122.7C960,117,1056,171,1152,197.3C1248,224,1344,224,1392,224L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--accent);
+            margin: 0 auto 20px;
+            background-color: #cbd5e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-img i {
+            font-size: 70px;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-item i {
+            color: var(--accent);
+        }
+
+        .resume-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            color: var(--accent);
+        }
+
+        .skill-category {
+            margin-bottom: 20px;
+        }
+
+        .skill-category h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: var(--light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .education-item {
+            margin-bottom: 25px;
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .education-item h3 {
+            color: var(--secondary);
+        }
+
+        .education-date {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin: 5px 0;
+            font-style: italic;
+        }
+
+        .education-details {
+            margin-top: 5px;
+        }
+
+        .attributes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .attribute {
+            flex: 1 1 calc(50% - 15px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .attribute i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .learning-focus {
+            margin-bottom: 20px;
+        }
+
+        .learning-focus h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .focus-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .focus-item {
+            background: #e0f2fe;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .print-btn:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .resume-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .attribute {
+                flex: 1 1 100%;
+            }
+        }
+
+        @media print {
+            .print-btn {
+                display: none;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #e2e8f0;
+            }
+            
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="profile-img">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <h1>Rahila Rashid</h1>
+            <p class="title">BCA Student | Aspiring Cybersecurity Professional</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+91 8082313140</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>rahila rashid3131@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Kunzer, Jammu & Kashmir</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span>linkedin.com/in/Rahila Rashid</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="resume-content">
+            <div class="left-column">
+                <div class="card">
+                    <h2><i class="fas fa-user"></i> Career Objective</h2>
+                    <p>Highly motivated and hardworking BCA student with a strong foundation in programming and web technologies. Passionate about cybersecurity and eager to build expertise in this field. Currently focusing on strengthening my fundamentals in computer science while developing skills in Python, C, and web design. Seeking opportunities to learn and grow in the cybersecurity domain.</p>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                    
+                    <div class="education-item">
+                        <h3>Bachelor of Computer Applications (BCA)</h3>
+                        <div class="education-date">2024 - Present</div>
+                        <div class="education-details">
+                            <p>Iqbal Institute of Technology and Management, Hyderpora, Jammu & Kashmir</p>
+                            <p><strong>Relevant Coursework:</strong> Programming Fundamentals, Data Structures, Web Technologies, Database Management Systems, Computer Networks</p>
+                        </div>
+                    </div>
+                    
+                    <div class="education-item">
+                        <h3>Higher Secondary Education (12th)</h3>
+                        <div class="education-date">2022 - 2024</div>
+                        <div class="education-details">
+                            <p>Govt. Higher Secondary School, Kunzer, Jammu & Kashmir</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-laptop-code"></i> Current Learning Focus</h2>
+                    
+                    <div class="learning-focus">
+                        <h3>Building Strong Fundamentals</h3>
+                        <div class="focus-items">
+                            <div class="focus-item">Programming Concepts</div>
+                            <div class="focus-item">Data Structures</div>
+                            <div class="focus-item">Web Development Basics</div>
+                            <div class="focus-item">Computer Networks</div>
+                            <div class="focus-item">Database Management</div>
+                        </div>
+                    </div>
+                    
+                    <div class="learning-focus">
+                        <h3>Cybersecurity Foundation</h3>
+                        <p>Currently learning the basics of cybersecurity concepts, ethical hacking principles, and network security fundamentals through online resources and academic coursework.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="card">
+                    <h2><i class="fas fa-cogs"></i> Technical Skills</h2>
+                    
+                    <div class="skill-category">
+                        <h3>Programming Languages</h3>
+                        <div class="skills">
+                            <div class="skill">Python</div>
+                            <div class="skill">C Programming</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Web Technologies</h3>
+                        <div class="skills">
+                            <div class="skill">HTML</div>
+                            <div class="skill">CSS</div>
+                            <div class="skill">JavaScript (Basics)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3>Operating Systems</h3>
+                        <div class="skills">
+                            <div class="skill">Windows</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-star"></i> Key Attributes</h2>
+                    
+                    <div class="attributes">
+                        <div class="attribute">
+                            <i class="fas fa-bolt"></i>
+                            <span>Fast Learner</span>
+                        </div>
+                        <div class="attribute">
+                            <i class="fas fa-dumbbell"></i>
+                            <span>Hardworking</span>
+                        </div>
+                        <div class="attribute">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>Problem Solver</span>
+                        </div>
+                        <div class="attribute">
+                            <i class="fas fa-search"></i>
+                            <span>Detail-Oriented</span>
+                        </div>
+                        <div class="attribute">
+                            <i class="fas fa-users"></i>
+                            <span>Team Player</span>
+                        </div>
+                        <div class="attribute">
+                            <i class="fas fa-bullseye"></i>
+                            <span>Focused</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-language"></i> Languages</h2>
+                    
+                    <div class="skills">
+                        <div class="skill">English</div>
+                        <div class="skill">Kashmiri</div>
+                        <div class="skill">Urdu</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2><i class="fas fa-bullseye"></i> Career Goals</h2>
+                    <p>My immediate goal is to build a strong foundation in computer science fundamentals and develop expertise in cybersecurity. I plan to pursue relevant certifications and gain practical experience through internships and projects in the cybersecurity field.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-print"></i> Print Resume
+    </button>
+
+    <script>
+       
+        document.addEventListener('DOMContentLoaded', () => {
+            const skills = document.querySelectorAll('.skill, .focus-item');
+            skills.forEach((skill, index) => {
+                setTimeout(() => {
+                    skill.style.opacity = '1';
+                    skill.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+
+        document.querySelectorAll('.skill, .focus-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s, transform 0.5s';
+        });
+    </script>
+</body>
+</html>

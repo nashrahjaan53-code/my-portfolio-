@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Masterclass - Presented by [Your Name]</title>
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --dark: #292f36;
+            --light: #f7fff7;
+            --accent: #ffd166;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        
+        .slide h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slide h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .slide p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .code-block {
+            background-color: #1e1e1e;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            text-align: left;
+            margin: 1rem 0;
+            max-width: 800px;
+            width: 90%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .tag {
+            color: #f92672;
+        }
+        
+        .attribute {
+            color: #a6e22e;
+        }
+        
+        .value {
+            color: #e6db74;
+        }
+        
+        .comment {
+            color: #75715e;
+        }
+        
+        .nav-buttons {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 10;
+        }
+        
+        .nav-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-btn:hover {
+            background-color: var(--secondary);
+            transform: scale(1.1);
+        }
+        
+        .nav-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background-color: var(--accent);
+            z-index: 10;
+            transition: width 0.3s ease;
+        }
+        
+        .slide-counter {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            font-size: 1rem;
+            color: var(--light);
+            z-index: 10;
+        }
+        
+        .table-example {
+            border-collapse: collapse;
+            margin: 1.5rem auto;
+            width: 80%;
+        }
+        
+        .table-example th, .table-example td {
+            border: 1px solid var(--secondary);
+            padding: 0.8rem;
+            text-align: center;
+        }
+        
+        .table-example th {
+            background-color: rgba(78, 205, 196, 0.2);
+        }
+        
+        .form-example {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 80%;
+            max-width: 400px;
+            margin: 1.5rem auto;
+            padding: 1.5rem;
+            background-color: rgba(255, 107, 107, 0.1);
+            border-radius: 8px;
+        }
+        
+        .form-example input {
+            padding: 0.8rem;
+            border: 1px solid var(--secondary);
+            border-radius: 4px;
+            background-color: var(--dark);
+            color: var(--light);
+        }
+        
+        .form-example input[type="submit"] {
+            background-color: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .form-example input[type="submit"]:hover {
+            background-color: var(--secondary);
+        }
+        
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .tag-item {
+            background-color: rgba(255, 214, 102, 0.2);
+            padding: 0.8rem 1.2rem;
+            border-radius: 20px;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+        
+        .tag-item:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+        
+        .floating-tags {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .floating-tag {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.05);
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            user-select: none;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .slide h1 {
+                font-size: 2rem;
+            }
+            
+            .slide h2 {
+                font-size: 1.5rem;
+            }
+            
+            .code-block {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .nav-buttons {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .nav-btn {
+                padding: 0.6rem 1rem;
+                font-size: 1rem;
+            }
+        }
+
+        .presenter-name {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1rem;
+            color: var(--accent);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar"></div>
+    <div class="slide-counter">1 / 12</div>
+    
+    <div class="floating-tags" id="floatingTags"></div>
+    
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>HTML: The Skeleton of the Web</h1>
+            <h2>Complete HTML</h2>
+            <p>Presented by: <strong>Nashrah Khan</strong></p>
+            <div class="code-block">
+                <span class="tag">&lt;!</span><span class="attribute">DOCTYPE</span> <span class="value">html</span><span class="tag">&gt;</span><br>
+                <span class="tag">&lt;html&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;head&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>My Presentation<span class="tag">&lt;/title&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;body&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span>Welcome!<span class="tag">&lt;/h1&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;/body&gt;</span><br>
+                <span class="tag">&lt;/html&gt;</span>
+            </div>
+        </div>
+        
+        <!-- Slide 2: What is HTML? -->
+        <div class="slide">
+            <h1>What is HTML?</h1>
+            <p><strong>Definition:</strong> HTML (HyperText Markup Language) is the standard markup language used to create and structure content on the web.</p>
+            
+            <div class="code-block">
+                <span class="comment">&lt;!-- HTML is made up of elements --&gt;</span><br>
+                <span class="tag">&lt;tagname</span> <span class="attribute">attribute</span>=<span class="value">"value"</span><span class="tag">&gt;</span>Content<span class="tag">&lt;/tagname&gt;</span>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <h2>Key Features:</h2>
+                <p>• <strong>HyperText</strong>: Links documents together</p>
+                <p>• <strong>Markup</strong>: Uses tags to define elements</p>
+                <p>• <strong>Platform Independent</strong>: Works across devices</p>
+                <p>• <strong>Structure Only</strong> (Styling is handled by CSS)</p>
+            </div>
+        </div>
+        
+        <!-- Slide 3: History of HTML -->
+        <div class="slide">
+            <h1>History of HTML</h1>
+            <div class="table-example">
+                <tr>
+                    <th>Year</th>
+                    <th>Version</th>
+                    <th>Significance</th>
+                </tr>
+                <tr>
+                    <td>1991</td>
+                    <td>HTML 1.0</td>
+                    <td>Created by Tim Berners-Lee</td>
+                </tr>
+                <tr>
+                    <td>1995</td>
+                    <td>HTML 2.0</td>
+                    <td>First standardized version</td>
+                </tr>
+                <tr>
+                    <td>1997</td>
+                    <td>HTML 4.0</td>
+                    <td>Added CSS support</td>
+                </tr>
+                <tr>
+                    <td>2014</td>
+                    <td>HTML5</td>
+                    <td>Modern semantic elements</td>
+                </tr>
+            </div>
+            <p style="margin-top: 1.5rem;"><strong>Fun Fact:</strong> The first website (info.cern.ch) is still online!</p>
+        </div>
+        
+        <!-- Slide 4: Basic Structure -->
+        <div class="slide">
+            <h1>Basic HTML Document Structure</h1>
+            <div class="code-block">
+                <span class="comment">&lt;!-- Document Type Declaration --&gt;</span><br>
+                <span class="tag">&lt;!</span><span class="attribute">DOCTYPE</span> <span class="value">html</span><span class="tag">&gt;</span><br><br>
+                <span class="comment">&lt;!-- Root HTML Element --&gt;</span><br>
+                <span class="tag">&lt;html</span> <span class="attribute">lang</span>=<span class="value">"en"</span><span class="tag">&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;head&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">&lt;!-- Meta Information --&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;meta</span> <span class="attribute">charset</span>=<span class="value">"UTF-8"</span><span class="tag">&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;meta</span> <span class="attribute">name</span>=<span class="value">"viewport"</span> <span class="attribute">content</span>=<span class="value">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>Document Title<span class="tag">&lt;/title&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;body&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">&lt;!-- Visible Content Goes Here --&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span>Hello World<span class="tag">&lt;/h1&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;/body&gt;</span><br>
+                <span class="tag">&lt;/html&gt;</span>
+            </div>
+            <p style="margin-top: 1rem;"><strong>Key Parts:</strong> DOCTYPE, html, head (metadata), body (content)</p>
+        </div>
+        
+        <!-- Slide 5: Text Formatting -->
+        <div class="slide">
+            <h1>Text Formatting Tags</h1>
+            <table class="table-example">
+                <tr>
+                    <th>Tag</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td>&lt;h1&gt;-&lt;h6&gt;</td>
+                    <td>Headings (h1 is most important)</td>
+                    <td>&lt;h1&gt;Main Title&lt;/h1&gt;</td>
+                </tr>
+                <tr>
+                    <td>&lt;p&gt;</td>
+                    <td>Paragraph</td>
+                    <td>&lt;p&gt;Some text&lt;/p&gt;</td>
+                </tr>
+                <tr>
+                    <td>&lt;strong&gt;</td>
+                    <td>Important text (bold)</td>
+                    <td>&lt;strong&gt;Warning!&lt;/strong&gt;</td>
+                </tr>
+                <tr>
+                    <td>&lt;em&gt;</td>
+                    <td>Emphasized text (italic)</td>
+                    <td>&lt;em&gt;Please note&lt;/em&gt;</td>
+                </tr>
+                <tr>
+                    <td>&lt;br&gt;</td>
+                    <td>Line break (empty tag)</td>
+                    <td>First line&lt;br&gt;Second line</td>
+                </tr>
+                <tr>
+                    <td>&lt;hr&gt;</td>
+                    <td>Thematic break (horizontal line)</td>
+                    <td>&lt;hr&gt;</td>
+                </tr>
+            </table>
+            <p style="margin-top: 1rem;"><strong>Note:</strong> &lt;b&gt; and &lt;i&gt; exist but &lt;strong&gt; and &lt;em&gt; are preferred for accessibility.</p>
+        </div>
+        
+        <!-- Slide 6: Links & Images -->
+        <div class="slide">
+            <h1>Links & Images</h1>
+            <div class="code-block">
+                <span class="comment">&lt;!-- Anchor Tag (Link) --&gt;</span><br>
+                <span class="tag">&lt;a</span> <span class="attribute">href</span>=<span class="value">"https://example.com"</span> <span class="attribute">target</span>=<span class="value">"_blank"</span><span class="tag">&gt;</span><br>
+                &nbsp;&nbsp;Visit Example.com<br>
+                <span class="tag">&lt;/a&gt;</span><br><br>
+                
+                <span class="comment">&lt;!-- Image Tag --&gt;</span><br>
+                <span class="tag">&lt;img</span> <span class="attribute">src</span>=<span class="value">"image.jpg"</span> <span class="attribute">alt</span>=<span class="value">"Description"</span> <span class="attribute">width</span>=<span class="value">"200"</span><span class="tag">&gt;</span>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <h2>Key Attributes:</h2>
+                <p>• <strong>href</strong>: The URL for links</p>
+                <p>• <strong>src</strong>: Image source file</p>
+                <p>• <strong>alt</strong>: Alternative text (required for accessibility)</p>
+                <p>• <strong>target="_blank"</strong>: Opens link in new tab</p>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Lists -->
+        <div class="slide">
+            <h1>Lists in HTML</h1>
+            <div style="display: flex; justify-content: center; gap: 3rem; margin: 2rem 0; flex-wrap: wrap;">
+                <div>
+                    <h3>Unordered List (Bullets)</h3>
+                    <div class="code-block">
+                        <span class="tag">&lt;ul&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;li&gt;</span>First item<span class="tag">&lt;/li&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;li&gt;</span>Second item<span class="tag">&lt;/li&gt;</span><br>
+                        <span class="tag">&lt;/ul&gt;</span>
+                    </div>
+                </div>
+                <div>
+                    <h3>Ordered List (Numbers)</h3>
+                    <div class="code-block">
+                        <span class="tag">&lt;ol&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;li&gt;</span>Step 1<span class="tag">&lt;/li&gt;</span><br>
+                        &nbsp;&nbsp;<span class="tag">&lt;li&gt;</span>Step 2<span class="tag">&lt;/li&gt;</span><br>
+                        <span class="tag">&lt;/ol&gt;</span>
+                    </div>
+                </div>
+            </div>
+            <div class="code-block">
+                <span class="comment">&lt;!-- Description List --&gt;</span><br>
+                <span class="tag">&lt;dl&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;dt&gt;</span>HTML<span class="tag">&lt;/dt&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;dd&gt;</span>HyperText Markup Language<span class="tag">&lt;/dd&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;dt&gt;</span>CSS<span class="tag">&lt;/dt&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;dd&gt;</span>Cascading Style Sheets<span class="tag">&lt;/dd&gt;</span><br>
+                <span class="tag">&lt;/dl&gt;</span>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Tables -->
+        <div class="slide">
+            <h1>HTML Tables</h1>
+            <p>Tables organize data into rows and columns.</p>
+            
+            <div class="code-block">
+                <span class="tag">&lt;table&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;tr&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;th&gt;</span>Month<span class="tag">&lt;/th&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;th&gt;</span>Savings<span class="tag">&lt;/th&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;/tr&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;tr&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;td&gt;</span>January<span class="tag">&lt;/td&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;td&gt;</span>$100<span class="tag">&lt;/td&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;/tr&gt;</span><br>
+                <span class="tag">&lt;/table&gt;</span>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <h2>Table Structure:</h2>
+                <p>• <strong>&lt;table&gt;</strong>: Defines the table</p>
+                <p>• <strong>&lt;tr&gt;</strong>: Table row</p>
+                <p>• <strong>&lt;th&gt;</strong>: Table header cell</p>
+                <p>• <strong>&lt;td&gt;</strong>: Table data cell</p>
+                <p>• <strong>&lt;caption&gt;</strong>: Table title</p>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Forms -->
+        <div class="slide">
+            <h1>HTML Forms</h1>
+            <p>Forms collect user input to send to a server.</p>
+            
+            <form class="form-example">
+                <h3>Registration Form</h3>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter username" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+                
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" min="13" max="120">
+                
+                <input type="submit" value="Register">
+            </form>
+            
+            <div style="margin-top: 1.5rem;">
+                <h2>Common Input Types:</h2>
+                <p>• <strong>text</strong>, <strong>password</strong>, <strong>email</strong>, <strong>number</strong></p>
+                <p>• <strong>checkbox</strong>, <strong>radio</strong>, <strong>date</strong>, <strong>file</strong></p>
+                <p>• <strong>submit</strong>, <strong>reset</strong>, <strong>button</strong></p>
+            </div>
+        </div>
+        
+        <!-- Slide 10: Semantic HTML5 -->
+        <div class="slide">
+            <h1>Semantic HTML5 Elements</h1>
+            <p>Semantic elements clearly describe their meaning to both browsers and developers.</p>
+            
+            <div class="code-block">
+                <span class="tag">&lt;header&gt;</span><span class="comment">&lt;!-- Top section --&gt;</span><span class="tag">&lt;/header&gt;</span><br>
+                <span class="tag">&lt;nav&gt;</span><span class="comment">&lt;!-- Navigation links --&gt;</span><span class="tag">&lt;/nav&gt;</span><br>
+                <span class="tag">&lt;main&gt;</span><span class="comment">&lt;!-- Primary content --&gt;</span><span class="tag">&lt;/main&gt;</span><br>
+                <span class="tag">&lt;section&gt;</span><span class="comment">&lt;!-- Thematic grouping --&gt;</span><span class="tag">&lt;/section&gt;</span><br>
+                <span class="tag">&lt;article&gt;</span><span class="comment">&lt;!-- Independent content --&gt;</span><span class="tag">&lt;/article&gt;</span><br>
+                <span class="tag">&lt;aside&gt;</span><span class="comment">&lt;!-- Side content --&gt;</span><span class="tag">&lt;/aside&gt;</span><br>
+                <span class="tag">&lt;footer&gt;</span><span class="comment">&lt;!-- Bottom section --&gt;</span><span class="tag">&lt;/footer&gt;</span>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <h2>Why Use Semantic HTML?</h2>
+                <p>• <strong>Better Accessibility</strong>: Screen readers understand structure</p>
+                <p>• <strong>Improved SEO</strong>: Search engines prioritize semantic markup</p>
+                <p>• <strong>Cleaner Code</strong>: Easier to read and maintain</p>
+            </div>
+        </div>
+        
+        <!-- Slide 11: HTML Best Practices -->
+        <div class="slide">
+            <h1>HTML Best Practices</h1>
+            <div style="text-align: left; max-width: 800px; margin: 1rem auto;">
+                <p>✅ <strong>Always declare DOCTYPE</strong></p>
+                <p>✅ <strong>Use lowercase for tags/attributes</strong></p>
+                <p>✅ <strong>Quote all attribute values</strong> (href="value")</p>
+                <p>✅ <strong>Include alt text for images</strong></p>
+                <p>✅ <strong>Close all tags properly</strong></p>
+                <p>✅ <strong>Use semantic elements when possible</strong></p>
+                <p>✅ <strong>Validate your HTML</strong> (validator.w3.org)</p>
+                <p>❌ <strong>Avoid deprecated tags</strong> (&lt;font&gt;, &lt;center&gt;)</p>
+                <p>❌ <strong>Don't use tables for layout</strong></p>
+            </div>
+        </div>
+        
+        <!-- Slide 12: Conclusion -->
+        <div class="slide">
+            <h1>Thank YOU ! 🎉</h1>
+            <h2>That was all from me ... See you next time!</h2>
+            
+            <div style="margin: 2rem 0;">
+                <p>Presented by: <strong>Nashrah Khan</strong></p>
+            </div>
+            
+            <div class="code-block">
+                <span class="tag">&lt;html&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;head&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>My First Website<span class="tag">&lt;/title&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;body&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span>Hello World!<span class="tag">&lt;/h1&gt;</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;p&gt;</span>I just learned HTML!<span class="tag">&lt;/p&gt;</span><br>
+                &nbsp;&nbsp;<span class="tag">&lt;/body&gt;</span><br>
+                <span class="tag">&lt;/html&gt;</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" disabled>←</button>
+        <button class="nav-btn" id="nextBtn">→</button>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressBar = document.querySelector('.progress-bar');
+            const slideCounter = document.querySelector('.slide-counter');
+            const floatingTags = document.getElementById('floatingTags');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            // Create floating HTML tags in the background
+            const tags = ['<div>', '<p>', '<a>', '<img>', '<ul>', '<li>', '<table>', '<form>', '<input>', '<h1>', '<span>', '<header>', '<footer>'];
+            for (let i = 0; i < 20; i++) {
+                const tag = document.createElement('div');
+                tag.className = 'floating-tag';
+                tag.textContent = tags[Math.floor(Math.random() * tags.length)];
+                tag.style.left = `${Math.random() * 100}%`;
+                tag.style.top = `${Math.random() * 100}%`;
+                tag.style.animation = `float ${10 + Math.random() * 20}s linear infinite`;
+                tag.style.animationDelay = `${Math.random() * 5}s`;
+                floatingTags.appendChild(tag);
+            }
+            
+            // Update slide counter
+            function updateCounter() {
+                slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            }
+            
+            // Update progress bar
+            function updateProgress() {
+                const progress = ((currentSlide + 1) / totalSlides) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Show current slide
+            function showSlide(n) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                slides[n].classList.add('active');
+                
+                // Update button states
+                prevBtn.disabled = n === 0;
+                nextBtn.disabled = n === slides.length - 1;
+                
+                updateCounter();
+                updateProgress();
+            }
+            
+            // Next/previous controls
+            function nextSlide() {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            }
+            
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            }
+            
+            // Button event listeners
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+            });
+            
+            // Initialize
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Loan Consultant 2.0 · Strategy & Execution Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f5fa;
+            color: #142b3c;
+            padding: 1.5rem;
+        }
+
+        .deck {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        /* slide styles */
+        .slide {
+            background: white;
+            border-radius: 2.2rem;
+            box-shadow: 0 25px 45px -15px rgba(0,35,70,0.25);
+            padding: 2.5rem 3rem;
+            border: 1px solid rgba(255,255,255,0.7);
+            transition: all 0.2s;
+        }
+
+        .slide:hover {
+            box-shadow: 0 30px 55px -15px rgba(0,60,120,0.3);
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #0d2d47, #1c5885);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #123b57;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-left: 6px solid #2a7faa;
+            padding-left: 1.2rem;
+        }
+
+        h2 i {
+            color: #1f6e9f;
+            font-size: 2rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #154662;
+            margin-bottom: 0.8rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .badge {
+            background: #1f6e9f;
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .pill {
+            background: #e2effa;
+            color: #094770;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .qa-card {
+            background: #f6faff;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #d2e3f0;
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            font-weight: 700;
+            color: #1a4c72;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .question i {
+            color: #d97706;
+            font-size: 1.2rem;
+        }
+
+        .answer {
+            color: #2c3e50;
+            line-height: 1.6;
+            padding-left: 2rem;
+            border-left: 3px solid #1f6e9f;
+        }
+
+        .metric-box {
+            background: linear-gradient(145deg, #0d3050, #164e78);
+            color: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            text-align: center;
+        }
+
+        .metric-number {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #e9f0f7;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1d4c77;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #1f6e9f;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .timeline-dot {
+            width: 1rem;
+            height: 1rem;
+            background: #1f6e9f;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #4b6f8c;
+            margin-top: 2rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="deck">
+
+        <!-- TITLE SLIDE: Strategy & Execution -->
+        <div class="slide">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <span class="badge">STRATEGY · EXECUTION · FUNDING REQUEST</span>
+                <span class="pill">CONFIDENTIAL</span>
+            </div>
+            <h1>Digital Loan Consultant 2.0</h1>
+            <h2 style="border-left: none; font-size: 2rem; color: #1f5a83; margin-bottom: 2rem;">Strategy, Market & Execution Plan</h2>
+            
+            <div class="grid-2" style="margin-top: 2rem;">
+                <div>
+                    <p style="font-size: 1.3rem; font-weight: 300;">Presenting to: <strong>Management Team</strong></p>
+                    <p style="font-size: 1.1rem; margin-top: 0.5rem;">Agenda:</p>
+                    <ul style="list-style: none;">
+                        <li>✓ Market Opportunity & Competition</li>
+                        <li>✓ Product Differentiation</li>
+                        <li>✓ Business Model & Revenue</li>
+                        <li>✓ Risk Mitigation</li>
+                        <li>✓ Team & Budget Request</li>
+                    </ul>
+                </div>
+                <div style="background: #e7f1fa; border-radius: 2rem; padding: 1.5rem;">
+                    <p><i class="fas fa-clock"></i> 20 min presentation · 30 min Q&A</p>
+                    <p style="margin-top: 1rem;"><i class="fas fa-calendar"></i> Feb 2026e · Quarterly Review</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MARKET OVERVIEW with interactive tabs -->
+        <div class="slide">
+            <h2><i class="fas fa-chart-line"></i> Market Opportunity Deep Dive</h2>
+            
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('tam')">TAM/SAM/SOM</button>
+                <button class="tab-btn" onclick="showTab('competition')">Competition</button>
+                <button class="tab-btn" onclick="showTab('validation')">Validation</button>
+            </div>
+
+            <div id="tam" class="tab-content active">
+                <div class="grid-3">
+                    <div class="metric-box">
+                        <div class="metric-number">₹240L Cr</div>
+                        <p>Indian Retail Loan Market</p>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-number">122M</div>
+                        <p>Borrowers needing advisory (68%)</p>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-number">45M</div>
+                        <p>Urban smartphone users with loans</p>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; background: #e0effa; padding: 1rem; border-radius: 1rem;">
+                    <strong>SOM (Year 3):</strong> 500,000 paid users → ₹1.2 Cr/month subscription + B2B = ₹50 Cr ARR potential
+                </p>
+            </div>
+
+            <div id="competition" class="tab-content">
+                <div class="grid-2">
+                    <div class="qa-card">
+                        <div class="question"><i class="fas fa-building"></i> Loan trackers (CRED, Paytm)</div>
+                        <div class="answer">Reactive, only show EMI dates. We're predictive with Time Machine.</div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="question"><i class="fas fa-calculator"></i> Static calculators</div>
+                        <div class="answer">No life integration. We have 10 life scenarios + AI that learns.</div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="question"><i class="fas fa-university"></i> Bank apps</div>
+                        <div class="answer">Siloed (one loan). We're holistic across all loans & goals.</div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="question"><i class="fas fa-crown"></i> Our Moat</div>
+                        <div class="answer">Time Machine + behavioral nudges + hyper-personalization</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="validation" class="tab-content">
+                <div class="grid-3">
+                    <div class="qa-card">
+                        <div class="question">82%</div>
+                        <div class="answer">Would use a 'what-if' simulator (survey, n=200)</div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="question">68%</div>
+                        <div class="answer">Say generic EMI reminders aren't helpful</div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="question">47%</div>
+                        <div class="answer">Would pay ₹200/month for personalized strategy</div>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; background: #dcfce7; padding: 1rem; border-radius: 1rem;">
+                    <i class="fas fa-check-circle" style="color:#059669;"></i> Landing page waitlist: 1,200 signups in 2 weeks (zero ads)
+                </p>
+            </div>
+        </div>
+
+        <!-- BUSINESS MODEL & REVENUE -->
+        <div class="slide">
+            <h2><i class="fas fa-coins"></i> Business Model: 3 Revenue Streams</h2>
+            
+            <div class="grid-3">
+                <div class="qa-card" style="background: #f1f9ff;">
+                    <div class="question">💰 Subscription (60%)</div>
+                    <div class="answer">
+                        <p>Premium: ₹199/month – All scenarios + AI</p>
+                        <p>Family: ₹349/month – Couples plan</p>
+                        <p><strong>Target:</strong> 500k paid users = ₹1.2 Cr/month</p>
+                    </div>
+                </div>
+                <div class="qa-card" style="background: #f1f9ff;">
+                    <div class="question">🤝 Marketplace (30%)</div>
+                    <div class="answer">
+                        <p>Balance transfer commissions: 0.5% of loan</p>
+                        <p>Avg loan: ₹50L → ₹2,500/transfer</p>
+                        <p><strong>Target:</strong> 10k/year = ₹2.5 Cr</p>
+                    </div>
+                </div>
+                <div class="qa-card" style="background: #f1f9ff;">
+                    <div class="question">🏢 B2B SaaS (10%)</div>
+                    <div class="answer">
+                        <p>White-label for banks: ₹15L setup + ₹2L/month</p>
+                        <p>Risk APIs: ₹5/query</p>
+                        <p><strong>Target:</strong> 20 partners by Year 4</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; background: #1a3550; color: white; border-radius: 1.5rem; padding: 1.5rem;">
+                <p><strong>💰 Gross Margin: 78%</strong> – Highly scalable, cloud + support only</p>
+                <p class="pill" style="background: #ffd966; color: #1a3550; margin-top: 0.5rem;">CAC: ₹450 · Break-even: 4 months · LTV: ₹5,200</p>
+            </div>
+        </div>
+
+        <!-- PRODUCT & TECH DEEP DIVE -->
+        <div class="slide">
+            <h2><i class="fas fa-microchip"></i> How Our AI Works (3 Layers)</h2>
+            
+            <div class="grid-3">
+                <div class="qa-card">
+                    <div class="question">1. Data Layer</div>
+                    <div class="answer">
+                        - Account Aggregator / manual entry<br>
+                        - Bank statements (income patterns)<br>
+                        - Loan statements (interest, tenure)<br>
+                        - Spending analysis
+                    </div>
+                </div>
+                <div class="qa-card">
+                    <div class="question">2. Prediction Engine</div>
+                    <div class="answer">
+                        - Monte Carlo (10k scenarios)<br>
+                        - RBI rate trends<br>
+                        - Income projections<br>
+                        - Life event impacts
+                    </div>
+                </div>
+                <div class="qa-card">
+                    <div class="question">3. Recommendation Engine</div>
+                    <div class="answer">
+                        - Reinforcement learning<br>
+                        - Avalanche vs Snowball<br>
+                        - Behavioral optimization<br>
+                        - Explainable AI
+                    </div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 1.5rem; background: #def1ff; padding: 1rem; border-radius: 1rem;">
+                <i class="fas fa-shield-alt"></i> <strong>Security:</strong> AES-256, TLS 1.3, India servers, read-only architecture, RBI compliance, Consent Manager
+            </p>
+        </div>
+
+        <!-- KEY QUESTIONS MANAGER WILL ASK (with answers) -->
+        <div class="slide">
+            <h2><i class="fas fa-question-circle"></i> Anticipated Questions & Answers</h2>
+            
+            <div style="max-height: 500px; overflow-y: auto; padding-right: 0.5rem;">
+                <div class="qa-card">
+                    <div class="question"><i class="fas fa-user-tie"></i> "Who are competitors? How are we different?"</div>
+                    <div class="answer">
+                        <strong>Loan trackers (CRED):</strong> Reactive → we're predictive.<br>
+                        <strong>Calculators:</strong> Static → we're life-integrated.<br>
+                        <strong>Bank apps:</strong> Siloed → we're holistic.<br>
+                        <span class="pill">Our moat: Time Machine + nudges + hyper-personalization</span>
+                    </div>
+                </div>
+                
+                <div class="qa-card">
+                    <div class="question"><i class="fas fa-hand-holding-usd"></i> "How do we make money?"</div>
+                    <div class="answer">
+                        3 streams: Subscription (₹199/mo), Marketplace commissions (0.5%), B2B white-label.<br>
+                        <strong>Year 3 projection:</strong> ₹1.2 Cr/mo subscription + ₹2.5 Cr commissions + SaaS = ₹50 Cr ARR.
+                    </div>
+                </div>
+                
+                <div class="qa-card">
+                    <div class="question"><i class="fas fa-exclamation-triangle"></i> "What's the biggest risk?"</div>
+                    <div class="answer">
+                        <strong>1. Data trust:</strong> Solved by read-only + consent manager + RBI compliance.<br>
+                        <strong>2. Low engagement:</strong> Solved by nudges + gamification + Freedom Day countdown.<br>
+                        <strong>3. Bank competition:</strong> Solved by being bank-agnostic + B2B partnerships.
+                    </div>
+                </div>
+                
+                <div class="qa-card">
+                    <div class="question"><i class="fas fa-users"></i> "Do we have the right team?"</div>
+                    <div class="answer">
+                        Current: Product (you), AI/ML engineer, Full-stack dev, RBI compliance advisor.<br>
+                        Hiring post-funding: Head of Growth, UX Designer, Customer Success.
+                    </div>
+                </div>
+                
+                <div class="qa-card">
+                    <div class="question"><i class="fas fa-clock"></i> "Why now?"</div>
+                    <div class="answer">
+                        1. RBI Account Aggregator framework (2022) enables data access.<br>
+                        2. Post-COVID loan boom + demand for advisory.<br>
+                        3. AI costs dropped 80% – we can run Monte Carlo at pennies.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACQUISITION STRATEGY -->
+        <div class="slide">
+            <h2><i class="fas fa-users"></i> User Acquisition & CAC</h2>
+            
+            <div class="grid-3">
+                <div class="qa-card">
+                    <div class="question">Organic (40%)</div>
+                    <div class="answer">
+                        - Viral content: "Save ₹2L on home loan"<br>
+                        - SEO: 'Loan prepayment calculator'<br>
+                        - Referral: 1 month free
+                    </div>
+                </div>
+                <div class="qa-card">
+                    <div class="question">Paid (30%)</div>
+                    <div class="answer">
+                        - FB/Insta: 'home loan' + 'EMI' interests<br>
+                        - Google: 'balance transfer' keywords<br>
+                        - CAC: ₹450
+                    </div>
+                </div>
+                <div class="qa-card">
+                    <div class="question">Partnerships (30%)</div>
+                    <div class="answer">
+                        - Housing.com, Magicbricks integration<br>
+                        - Corporate wellness programs<br>
+                        - Bank co-branding
+                    </div>
+                </div>
+            </div>
+            
+            <p style="margin-top: 1.5rem; background: #e4f0e4; padding: 1rem; border-radius: 1rem;">
+                <i class="fas fa-chart-line"></i> Retention: 68% stay 12+ months · LTV:CAC = 11.5x (healthy)
+            </p>
+        </div>
+
+        <!-- ROADMAP & TIMELINE -->
+        <div class="slide">
+            <h2><i class="fas fa-road"></i> Execution Roadmap</h2>
+            
+            <div class="grid-4" style="text-align: center;">
+                <div>
+                    <span class="badge">Q2 2024</span>
+                    <p>Beta launch<br>500 users</p>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div>
+                    <span class="badge">Q4 2024</span>
+                    <p>Pilot complete<br>5,000 users</p>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div>
+                    <span class="badge">Q2 2025</span>
+                    <p>Full market<br>50,000 users</p>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div>
+                    <span class="badge">2026</span>
+                    <p>Revenue positive<br>₹8 Cr ARR</p>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+            
+            <hr style="margin: 2rem 0; border-color: #cbdae9;">
+            
+            <div class="grid-2">
+                <div>
+                    <h3>Budget Request</h3>
+                    <ul style="list-style: none;">
+                        <li>✓ 2 Developers: ₹24L</li>
+                        <li>✓ 1 UX Designer: ₹12L</li>
+                        <li>✓ Cloud infrastructure: ₹6L</li>
+                        <li>✓ Marketing pilot: ₹3L</li>
+                        <li><strong>Total: ₹45L for Q3-Q4</strong></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Commitments</h3>
+                    <ul style="list-style: none;">
+                        <li>✅ MVP by June 2024</li>
+                        <li>✅ 500 pilot users by Sep</li>
+                        <li>✅ ₹50L revenue run rate by Mar 2025</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXIT STRATEGY -->
+        <div class="slide">
+            <h2><i class="fas fa-door-open"></i> Exit Scenarios (5 Year Horizon)</h2>
+            
+            <div class="grid-3">
+                <div class="qa-card">
+                    <div class="question">🏦 Acquisition by Fintech</div>
+                    <div class="answer">CRED, PhonePe, Paytm – buy for AI engine + user base. Valuation: 5-8x revenue.</div>
+                </div>
+                <div class="qa-card">
+                    <div class="question">🏛️ Acquisition by Bank</div>
+                    <div class="answer">HDFC, ICICI – buy technology and prevent competition.</div>
+                </div>
+                <div class="qa-card">
+                    <div class="question">📈 IPO</div>
+                    <div class="answer">If 2M+ paid users, public as India's first AI financial advisor.</div>
+                </div>
+            </div>
+            <p style="margin-top: 1rem; text-align: center; font-style: italic;">"First, let's build something users love. Exit is 5 years away."</p>
+        </div>
+
+        <!-- CLOSING SLIDE: THE ASK -->
+        <div class="slide" style="background: linear-gradient(145deg, #0a2942, #1f4f78); color: white;">
+            <h2 style="color: white; border-left-color: #ffd966;"><i class="fas fa-handshake" style="color: #ffd966;"></i> The Ask</h2>
+            
+            <div class="grid-2">
+                <div>
+                    <p style="font-size: 1.5rem;">I need three things:</p>
+                    <ol style="margin-top: 1.5rem; font-size: 1.2rem;">
+                        <li>✅ Approval to proceed – build full product</li>
+                        <li>💰 Budget: ₹45L for Q3-Q4 (team + infra)</li>
+                        <li>🤝 Intros to 2-3 bank partners for pilots</li>
+                    </ol>
+                </div>
+                <div style="border-left: 2px solid #ffffff40; padding-left: 2rem;">
+                    <p><i class="fas fa-envelope"></i> lifeinsiffrum@gmail.com</p>
+                    <p><i class="fas fa-phone-alt"></i> +91 78945612</p>
+                    <p style="margin-top: 1.5rem;"><span class="badge" style="background: #ffd966; color: #0a2942;">Let's build this</span></p>
+                </div>
+            </div>
+            
+            <hr style="border-color: #ffffff30; margin: 2rem 0;">
+            
+            <p style="text-align: center;">Digital Loan Consultant 2.0 · Engineering Financial Freedom Through AI</p>
+            <p style="text-align: center; opacity: 0.7; font-size: 0.9rem;">Confidential – © 2026</p>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            // hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // show selected tab
+            document.getElementById(tabId).classList.add('active');
+            // add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // interactive hover effects for metric boxes
+        document.querySelectorAll('.metric-box').forEach(box => {
+            box.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = '0.2s';
+            });
+            box.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+    <div class="footer-note">
+        Presentation ready · 15-20 min delivery · Anticipate Q&A
+    </div>
+</body>
+</html>

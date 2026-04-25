@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Virtual Closet | Try Before You Buy</title>
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        
+        .ar-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        #webcam {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+        
+        #ar-canvas {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: calc(100% - 40px);
+            pointer-events: none;
+        }
+        
+        .ar-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .ar-btn {
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .ar-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .ar-outfits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+        }
+        
+        .outfit-item {
+            padding: 15px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .outfit-item:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>🧥 AR Virtual Closet</h1>
+    <p>Try clothes on using your webcam! Works with Three.js + TensorFlow.js</p>
+    
+    <div class="ar-container">
+        <video id="webcam" autoplay playsinline></video>
+        <canvas id="ar-canvas"></canvas>
+    </div>
+    
+    <div class="ar-controls">
+        <button class="ar-btn" onclick="startWebcam()">📷 Start Camera</button>
+        <button class="ar-btn" onclick="tryOutfit('tshirt')">👕 T-Shirt</button>
+        <button class="ar-btn" onclick="tryOutfit('jacket')">🧥 Jacket</button>
+        <button class="ar-btn" onclick="tryOutfit('hat')">🧢 Hat</button>
+        <button class="ar-btn" onclick="tryOutfit('glasses')">👓 Glasses</button>
+    </div>
+    
+    <div class="ar-outfits">
+        <div class="outfit-item" onclick="tryOutfit('formal')">🎩 Formal Wear</div>
+        <div class="outfit-item" onclick="tryOutfit('casual')">👟 Casual Wear</div>
+        <div class="outfit-item" onclick="tryOutfit('party')">🕺 Party Wear</div>
+        <div class="outfit-item" onclick="tryOutfit('sports')">⚽ Sports Wear</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // AR Virtual Try-On System
+        let scene, camera, renderer, currentOutfit;
+        const webcam = document.getElementById('webcam');
+        const arCanvas = document.getElementById('ar-canvas');
+        
+        async function startWebcam() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: "user" } 
+                });
+                webcam.srcObject = stream;
+                initAR();
+            } catch (err) {
+                alert("Webcam access required for AR experience");
+                // Fallback to 3D avatar
+                init3DFallback();
+            }
+        }
+        
+        function initAR() {
+            // Set up Three.js scene
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, webcam.clientWidth/webcam.clientHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ 
+                canvas: arCanvas,
+                alpha: true,
+                antialias: true 
+            });
+            renderer.setSize(webcam.clientWidth, webcam.clientHeight);
+            
+            // Add lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(5, 5, 5);
+            scene.add(directionalLight);
+            
+            camera.position.z = 5;
+            
+            // Create initial outfit
+            createOutfit('tshirt');
+            
+            // Start animation
+            animate();
+        }
+        
+        function createOutfit(type) {
+            // Remove previous outfit
+            if (currentOutfit) scene.remove(currentOutfit);
+            
+            // Create new outfit based on type
+            const group = new THREE.Group();
+            
+            switch(type) {
+                case 'tshirt':
+                    const shirtGeometry = new THREE.BoxGeometry(2, 2.5, 0.3);
+                    const shirtMaterial = new THREE.MeshStandardMaterial({ 
+                        color: 0x3498db,
+                        transparent: true,
+                        opacity: 0.8 
+                    });
+                    const shirt = new THREE.Mesh(shirtGeometry, shirtMaterial);
+                    group.add(shirt);
+                    break;
+                    
+                case 'jacket':
+                    const jacketGeometry = new THREE.BoxGeometry(2.2, 2.7, 0.4);
+                    const jacketMaterial = new THREE.MeshStandardMaterial({ 
+                        color: 0x2c3e50,
+                        metalness: 0.3 
+                    });
+                    const jacket = new THREE.Mesh(jacketGeometry, jacketMaterial);
+                    group.add(jacket);
+                    break;
+                    
+                case 'hat':
+                    const hatGeometry = new THREE.ConeGeometry(1, 0.5, 8);
+                    const hatMaterial = new THREE.MeshStandardMaterial({ color: 0xe74c3c });
+                    const hat = new THREE.Mesh(hatGeometry, hatMaterial);
+                    hat.position.y = 2;
+                    group.add(hat);
+                    break;
+                    
+                case 'formal':
+                    // Create suit
+                    const suitGeometry = new THREE.BoxGeometry(2, 3, 0.4);
+                    const suitMaterial = new THREE.MeshStandardMaterial({ 
+                        color: 0x1a1a1a,
+                        metalness: 0.5 
+                    });
+                    const suit = new THREE.Mesh(suitGeometry, suitMaterial);
+                    group.add(suit);
+                    
+                    // Add tie
+                    const tieGeometry = new THREE.ConeGeometry(0.3, 1, 4);
+                    const tieMaterial = new THREE.MeshStandardMaterial({ color: 0xc0392b });
+                    const tie = new THREE.Mesh(tieGeometry, tieMaterial);
+                    tie.position.y = 0.5;
+                    group.add(tie);
+                    break;
+            }
+            
+            currentOutfit = group;
+            scene.add(currentOutfit);
+        }
+        
+        function tryOutfit(type) {
+            createOutfit(type);
+            document.getElementById('ar-status').textContent = `Trying: ${type}`;
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Rotate outfit slowly
+            if (currentOutfit) {
+                currentOutfit.rotation.y += 0.01;
+            }
+            
+            renderer.render(scene, camera);
+        }
+        
+        // Fallback 3D mode if no webcam
+        function init3DFallback() {
+            alert("Using 3D avatar mode instead of webcam");
+            // Similar to initAR but with 3D avatar
+        }
+        
+        // Start on page load
+        window.addEventListener('load', startWebcam);
+    </script>
+    
+    <p id="ar-status">Click "Start Camera" to begin AR experience</p>
+</body>
+</html>

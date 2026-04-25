@@ -1,0 +1,30 @@
+:root {
+    /* Purple & Off-White Theme */
+    --primary-purple: #7C3AED;
+    --dark-purple: #5B21B6;
+    --light-purple: #8B5CF6;
+    --off-white: #F9FAFB;
+    --bg-white: #FFFFFF;
+    --text-dark: #1F2937;
+    --text-gray: #6B7280;
+    --border-color: #E5E7EB;
+    --success: #10B981;
+    --error: #EF4444;
+    
+    /* 3D Effects */
+    --glow-purple: rgba(124, 58, 237, 0.5);
+    --neon-glow: 0 0 20px var(--glow-purple);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+[data-theme="dark"] {
+    --off-white: #111827;
+    --bg-white: #1F2937;
+    --text-dark: #F9FAFB;
+    --text-gray: #D1D5DB;
+    --border-color: #374151;
+}

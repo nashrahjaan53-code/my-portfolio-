@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siffrum - Technology Solutions</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/3d-effects.css">
+    <link rel="stylesheet" href="css/colors.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <h1><span class="logo-green">SIFF</span><span class="logo-black">RUM</span></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="industries.html">INDUSTRIES</a></li>
+                <li><a href="projects.html">PROJECTS</a></li>
+                <li><a href="insights.html">INSIGHTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="#schedule-call" class="schedule-btn">SCHEDULE A CALL</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+      
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Transforming Businesses with <span class="green-text">AI & Cloud</span> Solutions</h1>
+            <p class="hero-subtitle">Enterprise technology solutions for the digital age</p>
+            <a href="#applications" class="cta-button">Start Your Application</a>
+        </div>
+        
+        <div class="scene-3d" id="scene3d">
+            <!-- 3D Objects will be inserted here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Main Content Sections -->
+    <section class="content-section industries-preview">
+        <h2>Industries We Serve</h2>
+        <div class="industries-grid">
+            <div class="industry-card">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Healthcare</h3>
+                <p>Digital health solutions and telemedicine platforms</p>
+            </div>
+            <div class="industry-card">
+                <i class="fas fa-university"></i>
+                <h3>Finance</h3>
+                <p>Fintech solutions and blockchain integration</p>
+            </div>
+            <div class="industry-card">
+                <i class="fas fa-industry"></i>
+                <h3>Manufacturing</h3>
+                <p>Industry 4.0 and smart factory solutions</p>
+            </div>
+            <div class="industry-card">
+                <i class="fas fa-truck"></i>
+                <h3>Logistics</h3>
+                <p>Supply chain optimization and tracking systems</p>
+            </div>
+        </div>
+    </section>
+
+
+
+    
+
+
+    <section class="content-section application-section" id="applications">
+        <h2>Join Our Team</h2>
+        <form id="quickApplicationForm" class="application-form">
+            <div class="form-step active" data-step="1">
+                <h3>Step 1: Upload Your Resume</h3>
+                <div class="form-group">
+                    <div class="file-upload-area" id="resumeDropArea">
+                        <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop your resume or <span class="browse-link">browse</span></p>
+                        <p class="file-info">Supported: PDF, DOC, DOCX (Max 5MB)</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-next" onclick="nextFormStep(2)">Continue with Resume</button>
+            </div>
+            
+            <div class="form-step" data-step="2">
+                <h3>Step 2: Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="position">Position Applying For *</label>
+                        <select id="position" name="position" required>
+                            <option value="">Select a position</option>
+                            <option value="software-engineer">Software Engineer</option>
+                            <option value="data-scientist">Data Scientist</option>
+                            <option value="devops">DevOps Engineer</option>
+                            <option value="cloud-architect">Cloud Architect</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" class="btn-prev" onclick="prevFormStep(1)">Back</button>
+                    <button type="submit" class="btn-submit">Submit Application</button>
+                </div>
+            </div>
+            
+            <div class="form-progress">
+                <div class="progress-step active" data-step="1">Resume</div>
+                <div class="progress-step" data-step="2">Details</div>
+            </div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SIFFRUM</h3>
+                <p>Technology solutions for enterprise transformation</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> contact@siffrum.com</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="about.html">About Us</a>
+                <a href="projects.html">Our Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Siffrum. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/3d-landing.js"></script>
+    <script src="js/form-handler.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/three-effects.js"></script>
+</body>
+</html>

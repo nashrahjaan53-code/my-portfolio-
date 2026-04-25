@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PianoMaster | Interactive Piano Learning Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Game Theme Colors */
+        :root {
+            --primary: #7b2cbf;
+            --primary-light: #9d4edd;
+            --secondary: #00bbf9;
+            --accent: #f15bb5;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --danger: #ef476f;
+            --key-white: #ffffff;
+            --key-black: #121212;
+            --key-active: #ff6b6b;
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary-light);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .logo-text {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        /* Page System */
+        .page {
+            display: none;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* HOME PAGE */
+        #home-page {
+            padding: 120px 3rem 3rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .game-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary-light), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(123, 44, 191, 0.3);
+        }
+        
+        .game-subtitle {
+            font-size: 1.3rem;
+            color: #b0b0d0;
+            max-width: 600px;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+        
+        /* Game Modes Grid */
+        .game-modes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            margin-top: 3rem;
+        }
+        
+        .mode-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 2px solid rgba(123, 44, 191, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        
+        .mode-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-light);
+            box-shadow: 0 20px 40px rgba(123, 44, 191, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .mode-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-light);
+        }
+        
+        .mode-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .mode-description {
+            color: #b0b0d0;
+            line-height: 1.6;
+        }
+        
+        /* PIANO PAGE */
+        #piano-page {
+            padding: 120px 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Piano Container */
+        .piano-container {
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(123, 44, 191, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Piano Keys */
+        .piano {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(to bottom, #222, #000);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+        
+        .white-keys {
+            display: flex;
+            height: 100%;
+        }
+        
+        .white-key {
+            flex: 1;
+            background: linear-gradient(to bottom, #fff, #f0f0f0);
+            border: 1px solid #ccc;
+            border-radius: 0 0 8px 8px;
+            margin: 0 2px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            z-index: 1;
+        }
+        
+        .white-key.active {
+            background: linear-gradient(to bottom, var(--key-active), #ff8e8e);
+            transform: scale(0.98);
+            box-shadow: inset 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+        
+        .black-keys {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 65%;
+            pointer-events: none;
+        }
+        
+        .black-key {
+            position: absolute;
+            width: 6%;
+            height: 100%;
+            background: linear-gradient(to bottom, #000, #333);
+            border-radius: 0 0 6px 6px;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.1s ease;
+            pointer-events: all;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .black-key.active {
+            background: linear-gradient(to bottom, var(--key-active), #ff5252);
+            transform: scale(0.95);
+            box-shadow: inset 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+        
+        /* Note Labels */
+        .note-label {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .black-key .note-label {
+            color: #fff;
+            bottom: 10px;
+        }
+        
+        /* Game Controls */
+        .game-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .control-btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 180px;
+            justify-content: center;
+        }
+        
+        .primary-btn {
+            background: linear-gradient(45deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+        
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid var(--primary-light);
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(123, 44, 191, 0.3);
+        }
+        
+        /* Game Stats */
+        .game-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            min-width: 200px;
+            text-align: center;
+            border: 1px solid rgba(123, 44, 191, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #b0b0d0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Song List */
+        .song-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        .song-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .song-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .song-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .song-difficulty {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .difficulty-easy { background: rgba(6, 214, 160, 0.2); color: var(--success); }
+        .difficulty-medium { background: rgba(255, 209, 102, 0.2); color: var(--warning); }
+        .difficulty-hard { background: rgba(239, 71, 111, 0.2); color: var(--danger); }
+        
+        /* Practice Mode */
+        .practice-container {
+            max-width: 800px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+        
+        .note-sequence {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .note-display {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: rgba(123, 44, 191, 0.2);
+            border: 2px solid var(--primary-light);
+            color: white;
+        }
+        
+        .note-display.active {
+            background: var(--primary-light);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(123, 44, 191, 0.5);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .game-title { font-size: 3rem; }
+            .piano { height: 250px; }
+        }
+        
+        @media (max-width: 768px) {
+            .header { padding: 1rem 1.5rem; }
+            #home-page, #piano-page { padding: 100px 1.5rem 1.5rem; }
+            .game-title { font-size: 2.5rem; }
+            .game-modes { grid-template-columns: 1fr; }
+            .piano { height: 200px; }
+            .stat-card { min-width: 150px; }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text { font-size: 1.5rem; }
+            .game-title { font-size: 2rem; }
+            .control-btn { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="#" class="logo" data-page="home">
+            <div class="logo-icon">
+                <i class="fas fa-music"></i>
+            </div>
+            <div class="logo-text">PianoMaster</div>
+        </a>
+        
+        <nav>
+            <ul class="nav-menu" style="display: flex; gap: 2rem; list-style: none;">
+                <li><a href="#" class="nav-link active" data-page="home" style="color: white; text-decoration: none;">Home</a></li>
+                <li><a href="#" class="nav-link" data-page="piano" style="color: white; text-decoration: none;">Play Piano</a></li>
+                <li><a href="#" class="nav-link" data-page="lessons" style="color: white; text-decoration: none;">Lessons</a></li>
+                <li><a href="#" class="nav-link" data-page="songs" style="color: white; text-decoration: none;">Songs</a></li>
+                <li><a href="#" class="nav-link" data-page="challenges" style="color: white; text-decoration: none;">Challenges</a></li>
+            </ul>
+        </nav>
+        
+        <div class="user-actions">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="background: rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 20px;">
+                    <i class="fas fa-star" style="color: var(--warning);"></i>
+                    <span style="margin-left: 0.5rem; font-weight: 600;">1250</span>
+                </div>
+                <button class="control-btn secondary-btn" style="padding: 0.5rem 1rem;">
+                    <i class="fas fa-user"></i>
+                    Player
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- HOME PAGE -->
+    <div class="page active" id="home-page">
+        <h1 class="game-title">Master the Piano Through Play</h1>
+        <p class="game-subtitle">Learn piano with interactive games, challenges, and real-time feedback. Perfect for beginners to advanced players.</p>
+        
+        <div class="game-modes">
+            <div class="mode-card" data-page="piano">
+                <div class="mode-icon">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <h3 class="mode-title">Free Play</h3>
+                <p class="mode-description">Explore the piano freely. Play any note and experiment with sounds.</p>
+            </div>
+            
+            <div class="mode-card" data-page="lessons">
+                <div class="mode-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 class="mode-title">Interactive Lessons</h3>
+                <p class="mode-description">Step-by-step lessons from basic notes to advanced techniques.</p>
+            </div>
+            
+            <div class="mode-card" data-page="songs">
+                <div class="mode-icon">
+                    <i class="fas fa-list-music"></i>
+                </div>
+                <h3 class="mode-title">Learn Songs</h3>
+                <p class="mode-description">Play popular songs with guided note-by-note instructions.</p>
+            </div>
+            
+            <div class="mode-card" data-page="challenges">
+                <div class="mode-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 class="mode-title">Daily Challenges</h3>
+                <p class="mode-description">Complete daily challenges to earn points and level up.</p>
+            </div>
+        </div>
+        
+        <div class="game-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="total-players">10,458</div>
+                <div class="stat-label">Active Players</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="songs-learned">245</div>
+                <div class="stat-label">Songs Available</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="lessons-completed">1,250</div>
+                <div class="stat-label">Lessons Completed</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PIANO PAGE -->
+    <div class="page" id="piano-page">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem; text-align: center; color: white;">Interactive Piano</h2>
+        <p style="text-align: center; color: #b0b0d0; margin-bottom: 2rem;">Click keys or use your keyboard (A,S,D,F,G,H,J for white keys, W,E,T,Y,U for black keys)</p>
+        
+        <div class="piano-container">
+            <div class="game-controls">
+                <button class="control-btn primary-btn" id="start-lesson">
+                    <i class="fas fa-play"></i> Start Lesson
+                </button>
+                <button class="control-btn secondary-btn" id="record-btn">
+                    <i class="fas fa-circle"></i> Record
+                </button>
+                <button class="control-btn secondary-btn" id="metronome-btn">
+                    <i class="fas fa-clock"></i> Metronome
+                </button>
+                <button class="control-btn secondary-btn" id="change-sound">
+                    <i class="fas fa-sliders-h"></i> Sound
+                </button>
+            </div>
+            
+            <!-- Piano -->
+            <div class="piano">
+                <div class="white-keys" id="white-keys">
+                    <!-- White keys will be generated here -->
+                </div>
+                <div class="black-keys" id="black-keys">
+                    <!-- Black keys will be generated here -->
+                </div>
+            </div>
+            
+            <div class="game-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="current-note">C4</div>
+                    <div class="stat-label">Current Note</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="accuracy">0%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="streak">0</div>
+                    <div class="stat-label">Note Streak</div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 3rem; text-align: center;">
+            <h3 style="margin-bottom: 1rem; color: white;">Try This Chord Progression:</h3>
+            <div class="note-sequence" id="chord-progression">
+                <!-- Chord progression will be shown here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- SONGS PAGE -->
+    <div class="page" id="songs-page" style="padding: 120px 3rem 3rem;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 2rem; text-align: center; color: white;">Learn Popular Songs</h2>
+        
+        <div class="song-list" id="song-list">
+            <!-- Songs will be loaded here -->
+        </div>
+    </div>
+    
+    <!-- PRACTICE MODE PAGE -->
+    <div class="page" id="practice-page" style="padding: 120px 2rem 2rem;">
+        <div class="practice-container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem; text-align: center; color: white;">Practice Mode</h2>
+            <p style="text-align: center; color: #b0b0d0; margin-bottom: 2rem;">Play the notes in the correct sequence</p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="practice-progress"></div>
+            </div>
+            
+            <div class="note-sequence" id="practice-sequence">
+                <!-- Practice sequence will be shown here -->
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <div style="font-size: 1.2rem; margin-bottom: 1rem; color: white;">
+                    Score: <span id="practice-score">0</span>
+                </div>
+                <button class="control-btn primary-btn" id="next-sequence">
+                    <i class="fas fa-forward"></i> Next Sequence
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Piano Game Data
+        const pianoData = {
+            whiteKeys: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
+            blackKeys: ['C#', 'D#', 'F#', 'G#', 'A#'],
+            octaves: [3, 4, 5],
+            keyBindings: {
+                // White keys: A,S,D,F,G,H,J
+                'KeyA': 'C4', 'KeyS': 'D4', 'KeyD': 'E4', 'KeyF': 'F4',
+                'KeyG': 'G4', 'KeyH': 'A4', 'KeyJ': 'B4',
+                // Black keys: W,E,T,Y,U
+                'KeyW': 'C#4', 'KeyE': 'D#4', 'KeyT': 'F#4',
+                'KeyY': 'G#4', 'KeyU': 'A#4'
+            },
+            songs: [
+                { id: 1, title: "Twinkle Twinkle", difficulty: "easy", notes: ['C4', 'C4', 'G4', 'G4', 'A4', 'A4', 'G4'] },
+                { id: 2, title: "Happy Birthday", difficulty: "medium", notes: ['C4', 'C4', 'D4', 'C4', 'F4', 'E4'] },
+                { id: 3, title: "Ode to Joy", difficulty: "easy", notes: ['E4', 'E4', 'F4', 'G4', 'G4', 'F4', 'E4', 'D4'] },
+                { id: 4, title: "Für Elise", difficulty: "hard", notes: ['E5', 'D#5', 'E5', 'D#5', 'E5', 'B4', 'D5', 'C5'] }
+            ],
+            lessons: [
+                { id: 1, title: "Basic Notes", description: "Learn C, D, E, F, G" },
+                { id: 2, title: "Major Chords", description: "C Major, G Major, F Major" },
+                { id: 3, title: "Scales", description: "C Major Scale Practice" },
+                { id: 4, title: "Rhythm Basics", description: "4/4 Time Signature" }
+            ]
+        };
+        
+        // Game State
+        let gameState = {
+            currentPage: 'home',
+            activeKeys: new Set(),
+            currentLesson: null,
+            practiceSequence: [],
+            practiceIndex: 0,
+            score: 0,
+            streak: 0,
+            accuracy: 0,
+            totalNotes: 0,
+            correctNotes: 0
+        };
+        
+        // DOM Elements
+        const pages = {
+            home: document.getElementById('home-page'),
+            piano: document.getElementById('piano-page'),
+            songs: document.getElementById('songs-page'),
+            practice: document.getElementById('practice-page')
+        };
+        
+        // Initialize the game
+        document.addEventListener('DOMContentLoaded', function() {
+            initGame();
+            setupEventListeners();
+            generatePiano();
+            loadSongs();
+        });
+        
+        function initGame() {
+            // Set initial active page
+            showPage('home');
+            
+            // Initialize game stats
+            updateGameStats();
+        }
+        
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('[data-page]').forEach(element => {
+                element.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            
+            // Game mode cards
+            document.querySelectorAll('.mode-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update nav
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('data-page') === pageId) {
+                            link.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Keyboard events for piano
+            document.addEventListener('keydown', handleKeyDown);
+            document.addEventListener('keyup', handleKeyUp);
+            
+            // Game controls
+            document.getElementById('start-lesson').addEventListener('click', startLesson);
+            document.getElementById('next-sequence').addEventListener('click', generatePracticeSequence);
+        }
+        
+        function showPage(pageId) {
+            // Hide all pages
+            Object.values(pages).forEach(page => {
+                if (page) page.classList.remove('active');
+            });
+            
+            // Show selected page
+            if (pages[pageId]) {
+                pages[pageId].classList.add('active');
+                gameState.currentPage = pageId;
+                
+                // Page-specific setup
+                if (pageId === 'piano') {
+                    generatePiano();
+                } else if (pageId === 'practice') {
+                    generatePracticeSequence();
+                }
+            }
+        }
+        
+        function generatePiano() {
+            const whiteKeysContainer = document.getElementById('white-keys');
+            const blackKeysContainer = document.getElementById('black-keys');
+            
+            // Clear existing keys
+            whiteKeysContainer.innerHTML = '';
+            blackKeysContainer.innerHTML = '';
+            
+            // Generate white keys (C4 to B4)
+            pianoData.whiteKeys.forEach((note, index) => {
+                const key = document.createElement('div');
+                key.className = 'white-key';
+                key.dataset.note = note + '4';
+                key.dataset.type = 'white';
+                
+                // Add note label
+                const label = document.createElement('div');
+                label.className = 'note-label';
+                label.textContent = note + '4';
+                key.appendChild(label);
+                
+                // Add click event
+                key.addEventListener('mousedown', () => playNote(note + '4', key));
+                key.addEventListener('mouseup', () => stopNote(note + '4', key));
+                key.addEventListener('mouseleave', () => stopNote(note + '4', key));
+                
+                whiteKeysContainer.appendChild(key);
+            });
+            
+            // Generate black keys (positions between white keys)
+            const blackKeyPositions = [0.7, 1.7, 3.7, 4.7, 5.7]; // Positions between white keys
+            
+            pianoData.blackKeys.forEach((note, index) => {
+                const key = document.createElement('div');
+                key.className = 'black-key';
+                key.dataset.note = note.replace('#', 'Sharp') + '4';
+                key.dataset.type = 'black';
+                
+                // Position the black key
+                key.style.left = `${blackKeyPositions[index] * (100 / 7)}%`;
+                key.style.width = `${6}%`;
+                
+                // Add note label
+                const label = document.createElement('div');
+                label.className = 'note-label';
+                label.textContent = note + '4';
+                key.appendChild(label);
+                
+                // Add click event
+                key.addEventListener('mousedown', () => playNote(note + '4', key));
+                key.addEventListener('mouseup', () => stopNote(note + '4', key));
+                key.addEventListener('mouseleave', () => stopNote(note + '4', key));
+                
+                blackKeysContainer.appendChild(key);
+            });
+        }
+        
+        function playNote(note, element) {
+            if (!gameState.activeKeys.has(note)) {
+                gameState.activeKeys.add(note);
+                element.classList.add('active');
+                
+                // Update current note display
+                document.getElementById('current-note').textContent = note;
+                
+                // Update game stats
+                gameState.totalNotes++;
+                updateGameStats();
+                
+                // Play sound (in a real app, this would use Web Audio API)
+                playNoteSound(note);
+                
+                // Check if in practice mode
+                if (gameState.currentPage === 'practice' && gameState.practiceSequence.length > 0) {
+                    checkPracticeNote(note);
+                }
+            }
+        }
+        
+        function stopNote(note, element) {
+            gameState.activeKeys.delete(note);
+            element.classList.remove('active');
+        }
+        
+        function playNoteSound(note) {
+            // In a real implementation, this would use Web Audio API
+            // For now, we'll just log and update UI
+            console.log('Playing note:', note);
+            
+            // Create a simple oscillator sound using Web Audio API if available
+            if (window.AudioContext) {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    // Set frequency based on note
+                    const frequency = getNoteFrequency(note);
+                    oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+                    
+                    // Configure sound
+                    oscillator.type = 'sine';
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    
+                    // Connect and play
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                } catch (e) {
+                    console.log('Audio error:', e);
+                }
+            }
+        }
+        
+        function getNoteFrequency(note) {
+            // Base frequencies for A4 = 440Hz
+            const frequencies = {
+                'C4': 261.63, 'C#4': 277.18, 'D4': 293.66, 'D#4': 311.13,
+                'E4': 329.63, 'F4': 349.23, 'F#4': 369.99, 'G4': 392.00,
+                'G#4': 415.30, 'A4': 440.00, 'A#4': 466.16, 'B4': 493.88
+            };
+            return frequencies[note] || 440;
+        }
+        
+        function handleKeyDown(event) {
+            const note = pianoData.keyBindings[event.code];
+            if (note) {
+                event.preventDefault();
+                const element = document.querySelector(`[data-note="${note.replace('#', 'Sharp')}4"]`);
+                if (element) {
+                    playNote(note, element);
+                }
+            }
+        }
+        
+        function handleKeyUp(event) {
+            const note = pianoData.keyBindings[event.code];
+            if (note) {
+                event.preventDefault();
+                const element = document.querySelector(`[data-note="${note.replace('#', 'Sharp')}4"]`);
+                if (element) {
+                    stopNote(note, element);
+                }
+            }
+        }
+        
+        function loadSongs() {
+            const songList = document.getElementById('song-list');
+            if (!songList) return;
+            
+            pianoData.songs.forEach(song => {
+                const songCard = document.createElement('div');
+                songCard.className = 'song-card';
+                songCard.innerHTML = `
+                    <h3 class="song-title">${song.title}</h3>
+                    <div class="song-difficulty difficulty-${song.difficulty}">
+                        ${song.difficulty.charAt(0).toUpperCase() + song.difficulty.slice(1)}
+                    </div>
+                    <p style="color: #b0b0d0; font-size: 0.9rem;">
+                        ${song.notes.length} notes to learn
+                    </p>
+                    <button class="control-btn secondary-btn" style="margin-top: 1rem; width: 100%;" onclick="startSongPractice(${song.id})">
+                        <i class="fas fa-play"></i> Practice This Song
+                    </button>
+                `;
+                songList.appendChild(songCard);
+            });
+        }
+        
+        function startSongPractice(songId) {
+            const song = pianoData.songs.find(s => s.id === songId);
+            if (song) {
+                gameState.practiceSequence = [...song.notes];
+                gameState.practiceIndex = 0;
+                showPage('practice');
+                updatePracticeDisplay();
+            }
+        }
+        
+        function startLesson() {
+            // Simple chord progression lesson
+            gameState.practiceSequence = ['C4', 'E4', 'G4', 'C4', 'F4', 'A4', 'C4', 'G4', 'B4', 'D4'];
+            gameState.practiceIndex = 0;
+            showPage('practice');
+            updatePracticeDisplay();
+        }
+        
+        function generatePracticeSequence() {
+            // Generate random practice sequence
+            const notes = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'];
+            const sequence = [];
+            
+            for (let i = 0; i < 5; i++) {
+                const randomNote = notes[Math.floor(Math.random() * notes.length)];
+                sequence.push(randomNote);
+            }
+            
+            gameState.practiceSequence = sequence;
+            gameState.practiceIndex = 0;
+            gameState.score = 0;
+            
+            updatePracticeDisplay();
+            updateGameStats();
+        }
+        
+        function updatePracticeDisplay() {
+            const sequenceContainer = document.getElementById('practice-sequence');
+            const progressBar = document.getElementById('practice-progress');
+            const scoreElement = document.getElementById('practice-score');
+            
+            if (!sequenceContainer || !progressBar || !scoreElement) return;
+            
+            // Clear existing sequence
+            sequenceContainer.innerHTML = '';
+            
+            // Display sequence
+            gameState.practiceSequence.forEach((note, index) => {
+                const noteDisplay = document.createElement('div');
+                noteDisplay.className = 'note-display';
+                if (index === gameState.practiceIndex) {
+                    noteDisplay.classList.add('active');
+                }
+                noteDisplay.textContent = note;
+                sequenceContainer.appendChild(noteDisplay);
+            });
+            
+            // Update progress
+            const progress = (gameState.practiceIndex / gameState.practiceSequence.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            // Update score
+            scoreElement.textContent = gameState.score;
+        }
+        
+        function checkPracticeNote(playedNote) {
+            const expectedNote = gameState.practiceSequence[gameState.practiceIndex];
+            
+            if (playedNote === expectedNote) {
+                // Correct note
+                gameState.correctNotes++;
+                gameState.streak++;
+                gameState.score += 10 * gameState.streak;
+                gameState.practiceIndex++;
+                
+                // Visual feedback
+                showFeedback('Correct!', 'success');
+                
+                // Check if sequence complete
+                if (gameState.practiceIndex >= gameState.practiceSequence.length) {
+                    setTimeout(() => {
+                        showFeedback('Sequence Complete! +100 Bonus', 'success');
+                        gameState.score += 100;
+                        generatePracticeSequence();
+                    }, 500);
+                }
+            } else {
+                // Incorrect note
+                gameState.streak = 0;
+                showFeedback('Try Again', 'error');
+            }
+            
+            updatePracticeDisplay();
+            updateGameStats();
+        }
+        
+        function showFeedback(message, type) {
+            // Create feedback element
+            const feedback = document.createElement('div');
+            feedback.textContent = message;
+            feedback.style.cssText = `
+                position: fixed;
+                top: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                font-weight: 600;
+                z-index: 2000;
+                animation: slideDown 0.3s ease;
+                background: ${type === 'success' ? 'rgba(6, 214, 160, 0.9)' : 'rgba(239, 71, 111, 0.9)'};
+                color: white;
+            `;
+            
+            document.body.appendChild(feedback);
+            
+            // Remove after 2 seconds
+            setTimeout(() => {
+                feedback.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(feedback);
+                }, 300);
+            }, 2000);
+            
+            // Add CSS for animations
+            if (!document.getElementById('feedback-styles')) {
+                const style = document.createElement('style');
+                style.id = 'feedback-styles';
+                style.textContent = `
+                    @keyframes slideDown {
+                        from { opacity: 0; transform: translate(-50%, -20px); }
+                        to { opacity: 1; transform: translate(-50%, 0); }
+                    }
+                    @keyframes slideUp {
+                        from { opacity: 1; transform: translate(-50%, 0); }
+                        to { opacity: 0; transform: translate(-50%, -20px); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        function updateGameStats() {
+            // Update accuracy
+            if (gameState.totalNotes > 0) {
+                gameState.accuracy = Math.round((gameState.correctNotes / gameState.totalNotes) * 100);
+            }
+            
+            // Update display elements
+            const accuracyElement = document.getElementById('accuracy');
+            const streakElement = document.getElementById('streak');
+            
+            if (accuracyElement) accuracyElement.textContent = gameState.accuracy + '%';
+            if (streakElement) streakElement.textContent = gameState.streak;
+        }
+    </script>
+</body>
+</html>

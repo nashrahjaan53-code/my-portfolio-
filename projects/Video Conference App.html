@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeetFlow | Video Conference</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            /* Light Theme */
+            --primary: #4285F4;
+            --primary-dark: #3367D6;
+            --secondary: #34A853;
+            --danger: #EA4335;
+            --warning: #FBBC05;
+            --dark: #202124;
+            --light: #FFFFFF;
+            --gray: #5F6368;
+            --light-gray: #F1F3F4;
+            --border: #DADCE0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.2);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            /* Dark Theme */
+            --primary: #5C9BFF;
+            --primary-dark: #4A8CF0;
+            --secondary: #4CD964;
+            --danger: #FF5A5F;
+            --warning: #FFCC00;
+            --dark: #FFFFFF;
+            --light: #1A1D28;
+            --gray: #8E8E93;
+            --light-gray: #2C2C2E;
+            --border: #3A3A3C;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            transition: var(--transition);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 300px;
+            background: var(--light);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .dark-mode .sidebar {
+            background: var(--light);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--light-gray);
+        }
+
+        .dark-mode .main-content {
+            background: #1C1C1E;
+        }
+
+        /* ===== VIDEO GRID ===== */
+        .video-container {
+            flex: 1;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        .video-item {
+            background: var(--light);
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .dark-mode .video-item {
+            background: var(--light);
+        }
+
+        .video-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-item.pinned {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            height: 200px;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-info {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .user-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--secondary);
+        }
+
+        .status-dot.muted {
+            background: var(--danger);
+        }
+
+        .video-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .control-btn.active {
+            background: var(--primary);
+        }
+
+        .control-btn.danger {
+            background: var(--danger);
+        }
+
+        .pin-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            z-index: 2;
+        }
+
+        /* ===== CONTROLS BAR ===== */
+        .controls-bar {
+            padding: 20px;
+            background: var(--light);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .dark-mode .controls-bar {
+            background: var(--light);
+        }
+
+        .main-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #D32F2F;
+        }
+
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2E7D32;
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        /* ===== CHAT PANEL ===== */
+        .chat-panel {
+            width: 350px;
+            background: var(--light);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .dark-mode .chat-panel {
+            background: var(--light);
+        }
+
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: var(--light-gray);
+            color: var(--dark);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--light-gray);
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* ===== WHITEBOARD ===== */
+        .whiteboard-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--light);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .whiteboard-container.active {
+            display: flex;
+        }
+
+        .whiteboard-header {
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .whiteboard-tools {
+            padding: 15px;
+            background: var(--light-gray);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border);
+            background: var(--light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tool-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .whiteboard-canvas {
+            flex: 1;
+            background: white;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        /* ===== MODALS ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .dark-mode .modal {
+            background: var(--light);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-body {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--light-gray);
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* ===== PARTICIPANTS LIST ===== */
+        .participants-list {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .participant-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            background: var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .participant-item:hover {
+            background: var(--border);
+        }
+
+        .participant-info {
+            flex: 1;
+        }
+
+        .participant-name {
+            font-weight: 600;
+        }
+
+        .participant-role {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* ===== UTILITY ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .loading i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 3000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 250px;
+            }
+            
+            .chat-panel {
+                width: 300px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                position: fixed;
+                left: -300px;
+                top: 0;
+                bottom: 0;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .chat-panel {
+                position: fixed;
+                right: -350px;
+                top: 0;
+                bottom: 0;
+            }
+            
+            .chat-panel.active {
+                right: 0;
+            }
+            
+            .video-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .controls-bar {
+                padding: 15px;
+            }
+            
+            .btn {
+                min-width: auto;
+                padding: 10px 20px;
+            }
+            
+            .video-container {
+                padding: 10px;
+            }
+            
+            .video-wrapper {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-video logo-icon"></i>
+                    <h1>MeetFlow</h1>
+                </div>
+                
+                <div class="user-info">
+                    <div class="avatar" id="userAvatar">U</div>
+                    <div>
+                        <div id="userName">Guest User</div>
+                        <div class="user-status">
+                            <span class="status-dot" id="userStatus"></span>
+                            <span id="statusText">Connecting...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Participants List -->
+            <div class="participants-list" id="participantsList">
+                <div class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p>Loading participants...</p>
+                </div>
+            </div>
+
+            <!-- Meeting Controls in Sidebar -->
+            <div style="padding: 20px; border-top: 1px solid var(--border);">
+                <button class="btn btn-primary" style="width: 100%;" id="toggleWhiteboard">
+                    <i class="fas fa-chalkboard"></i> Whiteboard
+                </button>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;" id="toggleRecording">
+                    <i class="fas fa-circle"></i> Start Recording
+                </button>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;" id="scheduleMeeting">
+                    <i class="fas fa-calendar-plus"></i> Schedule Meeting
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Video Grid -->
+            <div class="video-container" id="videoGrid">
+                <!-- Local video will be here -->
+                <div class="video-item pinned" id="localVideoContainer">
+                    <div class="video-wrapper">
+                        <video id="localVideo" autoplay muted playsinline></video>
+                        <div class="video-controls">
+                            <button class="control-btn" id="toggleVideo">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button class="control-btn" id="toggleAudio">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="control-btn" id="toggleScreenShare">
+                                <i class="fas fa-desktop"></i>
+                            </button>
+                        </div>
+                        <button class="pin-btn">
+                            <i class="fas fa-thumbtack"></i>
+                        </button>
+                    </div>
+                    <div class="video-info">
+                        <div class="user-name">You</div>
+                        <div class="user-status">
+                            <span class="status-dot" id="localVideoStatus"></span>
+                            <span>Live</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Remote videos will be added here -->
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="controls-bar">
+                <div class="main-controls">
+                    <button class="btn btn-primary" id="joinCall">
+                        <i class="fas fa-phone"></i> Join Call
+                    </button>
+                    <button class="btn btn-danger" id="leaveCall" style="display: none;">
+                        <i class="fas fa-phone-slash"></i> Leave Call
+                    </button>
+                    <button class="btn btn-secondary" id="toggleChat">
+                        <i class="fas fa-comments"></i> Chat
+                    </button>
+                    <button class="btn btn-secondary" id="toggleSidebar">
+                        <i class="fas fa-users"></i> Participants
+                    </button>
+                </div>
+                
+                <div class="meeting-info">
+                    <span id="meetingId">Meeting ID: Generating...</span>
+                    <span id="participantCount" style="margin-left: 20px;">0 participants</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Chat Panel -->
+        <aside class="chat-panel" id="chatPanel">
+            <div class="chat-header">
+                <h3><i class="fas fa-comments"></i> Meeting Chat</h3>
+                <button class="control-btn" id="closeChat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message received">
+                    <div>Welcome to the meeting! Say hello to everyone.</div>
+                    <div class="message-time">System • Just now</div>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type a message...">
+                <button class="btn btn-primary" id="sendMessage">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Whiteboard -->
+        <div class="whiteboard-container" id="whiteboardContainer">
+            <div class="whiteboard-header">
+                <h3><i class="fas fa-chalkboard"></i> Collaborative Whiteboard</h3>
+                <div>
+                    <button class="btn btn-secondary" id="clearWhiteboard">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                    <button class="btn btn-danger" id="closeWhiteboard" style="margin-left: 10px;">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            </div>
+            
+            <div class="whiteboard-tools">
+                <button class="tool-btn active" data-tool="pencil">
+                    <i class="fas fa-pencil-alt"></i> Pencil
+                </button>
+                <button class="tool-btn" data-tool="line">
+                    <i class="fas fa-minus"></i> Line
+                </button>
+                <button class="tool-btn" data-tool="rectangle">
+                    <i class="fas fa-square"></i> Rectangle
+                </button>
+                <button class="tool-btn" data-tool="circle">
+                    <i class="fas fa-circle"></i> Circle
+                </button>
+                <button class="tool-btn" data-tool="text">
+                    <i class="fas fa-font"></i> Text
+                </button>
+                <button class="tool-btn" data-tool="eraser">
+                    <i class="fas fa-eraser"></i> Eraser
+                </button>
+                
+                <input type="color" id="drawColor" value="#4285F4" style="width: 50px; height: 40px;">
+                <input type="range" id="drawSize" min="1" max="20" value="3" style="width: 100px;">
+            </div>
+            
+            <canvas class="whiteboard-canvas" id="whiteboardCanvas"></canvas>
+        </div>
+
+        <!-- Modals -->
+        <!-- Join Meeting Modal -->
+        <div class="modal-overlay" id="joinModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-phone"></i> Join Meeting</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="meetingCodeInput">Meeting Code</label>
+                        <input type="text" id="meetingCodeInput" class="form-control" placeholder="Enter meeting code">
+                    </div>
+                    <div class="form-group">
+                        <label for="userNameInput">Your Name</label>
+                        <input type="text" id="userNameInput" class="form-control" placeholder="Enter your name">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="joinWithCode">
+                        <i class="fas fa-sign-in-alt"></i> Join
+                    </button>
+                    <button class="btn btn-secondary" id="createNewMeeting">
+                        <i class="fas fa-plus"></i> Create New
+                    </button>
+                    <button class="btn btn-secondary" id="cancelJoin">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule Meeting Modal -->
+        <div class="modal-overlay" id="scheduleModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-calendar-plus"></i> Schedule Meeting</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="meetingTitle">Meeting Title</label>
+                        <input type="text" id="meetingTitle" class="form-control" placeholder="Team sync, Client call, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="meetingDate">Date & Time</label>
+                        <input type="datetime-local" id="meetingDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="meetingDuration">Duration (minutes)</label>
+                        <input type="number" id="meetingDuration" class="form-control" value="60" min="15" max="480">
+                    </div>
+                    <div class="form-group">
+                        <label for="meetingDescription">Description</label>
+                        <textarea id="meetingDescription" class="form-control" rows="3" placeholder="Meeting agenda..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="confirmSchedule">
+                        <i class="fas fa-calendar-check"></i> Schedule
+                    </button>
+                    <button class="btn btn-secondary" id="cancelSchedule">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recording Modal -->
+        <div class="modal-overlay" id="recordingModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2><i class="fas fa-circle"></i> Recording</h2>
+                </div>
+                <div class="modal-body">
+                    <div style="text-align: center; padding: 20px;">
+                        <i class="fas fa-circle" style="font-size: 3rem; color: var(--danger); margin-bottom: 20px;"></i>
+                        <h3 id="recordingTimer">00:00:00</h3>
+                        <p>Recording in progress...</p>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-danger" id="stopRecording">
+                        <i class="fas fa-stop"></i> Stop Recording
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== APP STATE =====
+        let localStream = null;
+        let screenStream = null;
+        let remoteStreams = new Map();
+        let peerConnections = new Map();
+        let socket = null;
+        let meetingId = null;
+        let userId = generateUserId();
+        let userName = 'Guest User';
+        let isVideoEnabled = true;
+        let isAudioEnabled = true;
+        let isScreenSharing = false;
+        let isRecording = false;
+        let recordingStartTime = null;
+        let recordingInterval = null;
+        let isWhiteboardActive = false;
+        let scheduledMeetings = JSON.parse(localStorage.getItem('meetflow_scheduled') || '[]');
+        let chatHistory = JSON.parse(localStorage.getItem('meetflow_chat') || '[]');
+
+        // Whiteboard state
+        let whiteboardCtx = null;
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let currentTool = 'pencil';
+        let currentColor = '#4285F4';
+        let currentSize = 3;
+
+        // ===== DOM ELEMENTS =====
+        const localVideo = document.getElementById('localVideo');
+        const localVideoContainer = document.getElementById('localVideoContainer');
+        const videoGrid = document.getElementById('videoGrid');
+        const toggleVideoBtn = document.getElementById('toggleVideo');
+        const toggleAudioBtn = document.getElementById('toggleAudio');
+        const toggleScreenShareBtn = document.getElementById('toggleScreenShare');
+        const joinCallBtn = document.getElementById('joinCall');
+        const leaveCallBtn = document.getElementById('leaveCall');
+        const toggleChatBtn = document.getElementById('toggleChat');
+        const toggleSidebarBtn = document.getElementById('toggleSidebar');
+        const chatPanel = document.getElementById('chatPanel');
+        const sidebar = document.getElementById('sidebar');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessageBtn = document.getElementById('sendMessage');
+        const meetingIdSpan = document.getElementById('meetingId');
+        const participantCountSpan = document.getElementById('participantCount');
+        const participantsList = document.getElementById('participantsList');
+        const userAvatar = document.getElementById('userAvatar');
+        const userNameSpan = document.getElementById('userName');
+        const userStatus = document.getElementById('userStatus');
+        const statusText = document.getElementById('statusText');
+
+        // Modals
+        const joinModal = document.getElementById('joinModal');
+        const scheduleModal = document.getElementById('scheduleModal');
+        const recordingModal = document.getElementById('recordingModal');
+        const whiteboardContainer = document.getElementById('whiteboardContainer');
+
+        // Whiteboard elements
+        const whiteboardCanvas = document.getElementById('whiteboardCanvas');
+        const closeWhiteboardBtn = document.getElementById('closeWhiteboard');
+        const clearWhiteboardBtn = document.getElementById('clearWhiteboard');
+        const toggleWhiteboardBtn = document.getElementById('toggleWhiteboard');
+
+        // ===== INITIALIZE APP =====
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeApp();
+            setupEventListeners();
+            setupWhiteboard();
+            loadScheduledMeetings();
+            updateUI();
+        });
+
+        function initializeApp() {
+            // Generate a random meeting ID for demo
+            meetingId = generateMeetingId();
+            meetingIdSpan.textContent = `Meeting ID: ${meetingId}`;
+            
+            // Set user name from localStorage or default
+            const savedName = localStorage.getItem('meetflow_username');
+            if (savedName) {
+                userName = savedName;
+                userNameSpan.textContent = userName;
+                document.getElementById('userNameInput').value = userName;
+            }
+            
+            // Set avatar based on name
+            userAvatar.textContent = userName.charAt(0).toUpperCase();
+            
+            // Initialize mock socket connection
+            initializeMockSocket();
+        }
+
+        function initializeMockSocket() {
+            // In a real app, you would connect to a WebSocket server
+            // For demo purposes, we'll simulate socket behavior
+            console.log('Initializing mock WebSocket connection...');
+            
+            // Simulate connection
+            setTimeout(() => {
+                userStatus.style.background = '#34A853';
+                statusText.textContent = 'Connected';
+                showNotification('Connected to meeting server');
+            }, 1000);
+        }
+
+        // ===== MEDIA STREAM MANAGEMENT =====
+        async function startLocalStream() {
+            try {
+                const constraints = {
+                    video: {
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 },
+                        frameRate: { ideal: 30 }
+                    },
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true
+                    }
+                };
+                
+                localStream = await navigator.mediaDevices.getUserMedia(constraints);
+                localVideo.srcObject = localStream;
+                
+                // Update UI
+                toggleVideoBtn.innerHTML = '<i class="fas fa-video"></i>';
+                toggleAudioBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                document.getElementById('localVideoStatus').style.background = '#34A853';
+                
+                showNotification('Camera and microphone enabled');
+            } catch (error) {
+                console.error('Error accessing media devices:', error);
+                showNotification('Could not access camera/microphone', 'error');
+                
+                // Fallback: Use mock video for demo
+                createMockLocalStream();
+            }
+        }
+
+        function createMockLocalStream() {
+            // Create a colored canvas as mock video stream
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 480;
+            const ctx = canvas.getContext('2d');
+            
+            // Draw gradient background
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#4285F4');
+            gradient.addColorStop(1, '#34A853');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw user initial
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 100px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(userName.charAt(0).toUpperCase(), canvas.width / 2, canvas.height / 2);
+            
+            // Create mock stream
+            const stream = canvas.captureStream(30);
+            localVideo.srcObject = stream;
+            localStream = stream;
+            
+            // Update canvas continuously
+            setInterval(() => {
+                // Slightly animate the gradient
+                const time = Date.now() / 1000;
+                gradient.addColorStop(0, `hsl(${time * 10 % 360}, 70%, 60%)`);
+                gradient.addColorStop(1, `hsl(${(time * 10 + 180) % 360}, 70%, 60%)`);
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'white';
+                ctx.fillText(userName.charAt(0).toUpperCase(), canvas.width / 2, canvas.height / 2);
+            }, 100);
+        }
+
+        async function toggleVideo() {
+            if (!localStream) return;
+            
+            isVideoEnabled = !isVideoEnabled;
+            const videoTrack = localStream.getVideoTracks()[0];
+            
+            if (videoTrack) {
+                videoTrack.enabled = isVideoEnabled;
+                toggleVideoBtn.innerHTML = isVideoEnabled 
+                    ? '<i class="fas fa-video"></i>'
+                    : '<i class="fas fa-video-slash"></i>';
+                toggleVideoBtn.classList.toggle('active', !isVideoEnabled);
+                
+                // In a real app, send update to peers
+                if (socket) {
+                    socket.emit('video-toggle', { userId, enabled: isVideoEnabled });
+                }
+                
+                showNotification(isVideoEnabled ? 'Video enabled' : 'Video disabled');
+            }
+        }
+
+        async function toggleAudio() {
+            if (!localStream) return;
+            
+            isAudioEnabled = !isAudioEnabled;
+            const audioTrack = localStream.getAudioTracks()[0];
+            
+            if (audioTrack) {
+                audioTrack.enabled = isAudioEnabled;
+                toggleAudioBtn.innerHTML = isAudioEnabled 
+                    ? '<i class="fas fa-microphone"></i>'
+                    : '<i class="fas fa-microphone-slash"></i>';
+                toggleAudioBtn.classList.toggle('active', !isAudioEnabled);
+                
+                // Update user status
+                const statusDot = document.querySelector(`#userStatus`);
+                if (statusDot) {
+                    statusDot.classList.toggle('muted', !isAudioEnabled);
+                }
+                
+                // In a real app, send update to peers
+                if (socket) {
+                    socket.emit('audio-toggle', { userId, enabled: isAudioEnabled });
+                }
+                
+                showNotification(isAudioEnabled ? 'Microphone enabled' : 'Microphone muted');
+            }
+        }
+
+        async function toggleScreenShare() {
+            if (isScreenSharing) {
+                stopScreenShare();
+            } else {
+                await startScreenShare();
+            }
+        }
+
+        async function startScreenShare() {
+            try {
+                screenStream = await navigator.mediaDevices.getDisplayMedia({
+                    video: {
+                        cursor: "always",
+                        displaySurface: "monitor"
+                    },
+                    audio: false
+                });
+                
+                // Replace video track with screen share
+                const videoTrack = screenStream.getVideoTracks()[0];
+                const sender = getPeerConnectionSender('video');
+                
+                if (sender && videoTrack) {
+                    sender.replaceTrack(videoTrack);
+                    localVideo.srcObject = screenStream;
+                    isScreenSharing = true;
+                    toggleScreenShareBtn.classList.add('active');
+                    toggleScreenShareBtn.innerHTML = '<i class="fas fa-stop"></i>';
+                    
+                    showNotification('Screen sharing started');
+                    
+                    // Handle when user stops sharing via browser UI
+                    videoTrack.onended = () => {
+                        stopScreenShare();
+                    };
+                }
+            } catch (error) {
+                console.error('Error starting screen share:', error);
+                showNotification('Could not start screen sharing', 'error');
+            }
+        }
+
+        function stopScreenShare() {
+            if (screenStream) {
+                screenStream.getTracks().forEach(track => track.stop());
+                screenStream = null;
+            }
+            
+            // Restore camera track
+            if (localStream) {
+                const videoTrack = localStream.getVideoTracks()[0];
+                const sender = getPeerConnectionSender('video');
+                
+                if (sender && videoTrack) {
+                    sender.replaceTrack(videoTrack);
+                    localVideo.srcObject = localStream;
+                }
+            }
+            
+            isScreenSharing = false;
+            toggleScreenShareBtn.classList.remove('active');
+            toggleScreenShareBtn.innerHTML = '<i class="fas fa-desktop"></i>';
+            
+            showNotification('Screen sharing stopped');
+        }
+
+        function getPeerConnectionSender(kind) {
+            // In a real app, this would get the RTCRtpSender from peer connections
+            return null;
+        }
+
+        // ===== MEETING MANAGEMENT =====
+        async function joinMeeting() {
+            if (!localStream) {
+                await startLocalStream();
+            }
+            
+            // Show join modal
+            joinModal.classList.add('active');
+        }
+
+        function createNewMeeting() {
+            meetingId = generateMeetingId();
+            meetingIdSpan.textContent = `Meeting ID: ${meetingId}`;
+            
+            // Save user name
+            const nameInput = document.getElementById('userNameInput').value.trim();
+            if (nameInput) {
+                userName = nameInput;
+                userNameSpan.textContent = userName;
+                userAvatar.textContent = userName.charAt(0).toUpperCase();
+                localStorage.setItem('meetflow_username', userName);
+            }
+            
+            // Update UI
+            joinModal.classList.remove('active');
+            joinCallBtn.style.display = 'none';
+            leaveCallBtn.style.display = 'inline-flex';
+            
+            // Add mock participants for demo
+            addMockParticipants();
+            
+            showNotification('Meeting created! Share the ID with others.');
+        }
+
+        function joinWithCode() {
+            const codeInput = document.getElementById('meetingCodeInput').value.trim();
+            const nameInput = document.getElementById('userNameInput').value.trim();
+            
+            if (!codeInput) {
+                showNotification('Please enter a meeting code', 'error');
+                return;
+            }
+            
+            if (nameInput) {
+                userName = nameInput;
+                userNameSpan.textContent = userName;
+                userAvatar.textContent = userName.charAt(0).toUpperCase();
+                localStorage.setItem('meetflow_username', userName);
+            }
+            
+            meetingId = codeInput;
+            meetingIdSpan.textContent = `Meeting ID: ${meetingId}`;
+            
+            // Update UI
+            joinModal.classList.remove('active');
+            joinCallBtn.style.display = 'none';
+            leaveCallBtn.style.display = 'inline-flex';
+            
+            // Add mock participants for demo
+            addMockParticipants();
+            
+            showNotification(`Joined meeting ${meetingId}`);
+        }
+
+        function leaveMeeting() {
+            // Stop all media tracks
+            if (localStream) {
+                localStream.getTracks().forEach(track => track.stop());
+            }
+            if (screenStream) {
+                screenStream.getTracks().forEach(track => track.stop());
+            }
+            
+            // Clear remote streams
+            remoteStreams.clear();
+            videoGrid.innerHTML = '';
+            videoGrid.appendChild(localVideoContainer);
+            
+            // Update UI
+            joinCallBtn.style.display = 'inline-flex';
+            leaveCallBtn.style.display = 'none';
+            
+            // Clear participants list
+            participantsList.innerHTML = '<div class="loading"><i class="fas fa-spinner"></i><p>Loading participants...</p></div>';
+            
+            // Reset meeting ID
+            meetingId = generateMeetingId();
+            meetingIdSpan.textContent = `Meeting ID: ${meetingId}`;
+            
+            showNotification('Left the meeting');
+        }
+
+        // ===== MOCK PARTICIPANTS (FOR DEMO) =====
+        function addMockParticipants() {
+            // Clear existing remote videos except local
+            const remoteVideos = videoGrid.querySelectorAll('.video-item:not(#localVideoContainer)');
+            remoteVideos.forEach(v => v.remove());
+            
+            // Add mock participants
+            const mockParticipants = [
+                { name: 'Alex Johnson', videoEnabled: true, audioEnabled: true },
+                { name: 'Sam Wilson', videoEnabled: true, audioEnabled: false },
+                { name: 'Taylor Swift', videoEnabled: false, audioEnabled: true },
+                { name: 'Jamie Smith', videoEnabled: true, audioEnabled: true }
+            ];
+            
+            mockParticipants.forEach((participant, index) => {
+                addRemoteVideo(participant.name, index + 1);
+            });
+            
+            // Update participants list
+            updateParticipantsList();
+        }
+
+        function addRemoteVideo(name, id) {
+            const videoItem = document.createElement('div');
+            videoItem.className = 'video-item';
+            videoItem.id = `remoteVideo${id}`;
+            
+            videoItem.innerHTML = `
+                <div class="video-wrapper">
+                    <video id="remoteVideo${id}" autoplay playsinline></video>
+                    <div class="video-controls">
+                        <button class="control-btn">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <button class="pin-btn">
+                            <i class="fas fa-thumbtack"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <div class="user-name">${name}</div>
+                    <div class="user-status">
+                        <span class="status-dot"></span>
+                        <span>Speaking</span>
+                    </div>
+                </div>
+            `;
+            
+            // Add to video grid
+            videoGrid.appendChild(videoItem);
+            
+            // Create mock video stream
+            createMockRemoteStream(id, name);
+            
+            // Add pin functionality
+            const pinBtn = videoItem.querySelector('.pin-btn');
+            pinBtn.addEventListener('click', () => {
+                videoGrid.querySelectorAll('.video-item').forEach(item => {
+                    item.classList.remove('pinned');
+                });
+                videoItem.classList.add('pinned');
+            });
+            
+            // Update participant count
+            updateParticipantCount();
+        }
+
+        function createMockRemoteStream(id, name) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 480;
+            const ctx = canvas.getContext('2d');
+            
+            // Different color for each participant
+            const colors = ['#EA4335', '#FBBC05', '#34A853', '#4285F4'];
+            const color = colors[id % colors.length];
+            
+            // Draw gradient background
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, color);
+            gradient.addColorStop(1, lightenColor(color, 30));
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw user initial
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 100px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(name.charAt(0).toUpperCase(), canvas.width / 2, canvas.height / 2);
+            
+            // Create mock stream
+            const stream = canvas.captureStream(15); // Lower FPS for demo
+            const videoElement = document.getElementById(`remoteVideo${id}`);
+            if (videoElement) {
+                videoElement.srcObject = stream;
+            }
+            
+            // Animate the video
+            setInterval(() => {
+                const time = Date.now() / 1000;
+                gradient.addColorStop(0, `hsl(${(time * 5 + id * 90) % 360}, 70%, 60%)`);
+                gradient.addColorStop(1, `hsl(${(time * 5 + id * 90 + 180) % 360}, 70%, 60%)`);
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'white';
+                ctx.fillText(name.charAt(0).toUpperCase(), canvas.width / 2, canvas.height / 2);
+            }, 200);
+        }
+
+        function updateParticipantsList() {
+            participantsList.innerHTML = '';
+            
+            // Add local user
+            const localParticipant = document.createElement('div');
+            localParticipant.className = 'participant-item';
+            localParticipant.innerHTML = `
+                <div class="avatar" style="background: ${getUserColor('You')}">Y</div>
+                <div class="participant-info">
+                    <div class="participant-name">You (Host)</div>
+                    <div class="participant-role">${isAudioEnabled ? 'Speaking' : 'Muted'}</div>
+                </div>
+                <div class="user-status">
+                    <span class="status-dot ${isAudioEnabled ? '' : 'muted'}"></span>
+                </div>
+            `;
+            participantsList.appendChild(localParticipant);
+            
+            // Add mock participants
+            const mockNames = ['Alex Johnson', 'Sam Wilson', 'Taylor Swift', 'Jamie Smith'];
+            mockNames.forEach((name, index) => {
+                const participant = document.createElement('div');
+                participant.className = 'participant-item';
+                const isAudioOn = index !== 1; // Sam is muted
+                
+                participant.innerHTML = `
+                    <div class="avatar" style="background: ${getUserColor(name)}">${name.charAt(0)}</div>
+                    <div class="participant-info">
+                        <div class="participant-name">${name}</div>
+                        <div class="participant-role">${isAudioOn ? 'Speaking' : 'Muted'}</div>
+                    </div>
+                    <div class="user-status">
+                        <span class="status-dot ${isAudioOn ? '' : 'muted'}"></span>
+                    </div>
+                `;
+                participantsList.appendChild(participant);
+            });
+        }
+
+        function updateParticipantCount() {
+            const count = videoGrid.querySelectorAll('.video-item').length;
+            participantCountSpan.textContent = `${count} participant${count !== 1 ? 's' : ''}`;
+        }
+
+        // ===== CHAT FUNCTIONALITY =====
+        function setupChat() {
+            // Load chat history for this meeting
+            const meetingChat = chatHistory.filter(msg => msg.meetingId === meetingId);
+            
+            // Clear and load messages
+            chatMessages.innerHTML = '';
+            meetingChat.forEach(addMessageToChat);
+            
+            // Add welcome message if no messages
+            if (meetingChat.length === 0) {
+                addMessageToChat({
+                    id: 'system',
+                    sender: 'System',
+                    text: 'Welcome to the meeting! Say hello to everyone.',
+                    time: new Date().toISOString(),
+                    type: 'system'
+                });
+            }
+        }
+
+        function addMessageToChat(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${message.sender === userName ? 'sent' : 'received'}`;
+            
+            const time = new Date(message.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                <div>${message.text}</div>
+                <div class="message-time">${message.sender === userName ? 'You' : message.sender} • ${time}</div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            
+            const message = {
+                id: Date.now(),
+                sender: userName,
+                text: text,
+                time: new Date().toISOString(),
+                meetingId: meetingId,
+                type: 'user'
+            };
+            
+            // Add to chat
+            addMessageToChat(message);
+            
+            // Save to history
+            chatHistory.push(message);
+            localStorage.setItem('meetflow_chat', JSON.stringify(chatHistory));
+            
+            // Clear input
+            chatInput.value = '';
+            
+            // In a real app, send via WebSocket
+            if (socket) {
+                socket.emit('chat-message', message);
+            }
+            
+            // Simulate responses
+            if (text.toLowerCase().includes('hello') || text.toLowerCase().includes('hi')) {
+                setTimeout(() => {
+                    const responses = [
+                        "Hello! 👋",
+                        "Hi there!",
+                        "Welcome to the meeting!"
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    
+                    const responseMessage = {
+                        id: Date.now() + 1,
+                        sender: 'Alex Johnson',
+                        text: randomResponse,
+                        time: new Date().toISOString(),
+                        meetingId: meetingId,
+                        type: 'user'
+                    };
+                    
+                    addMessageToChat(responseMessage);
+                }, 1000);
+            }
+        }
+
+        // ===== WHITEBOARD =====
+        function setupWhiteboard() {
+            whiteboardCanvas.width = whiteboardCanvas.offsetWidth;
+            whiteboardCanvas.height = whiteboardCanvas.offsetHeight;
+            whiteboardCtx = whiteboardCanvas.getContext('2d');
+            
+            // Set initial drawing style
+            whiteboardCtx.strokeStyle = currentColor;
+            whiteboardCtx.lineWidth = currentSize;
+            whiteboardCtx.lineCap = 'round';
+            whiteboardCtx.lineJoin = 'round';
+            
+            // Event listeners for drawing
+            whiteboardCanvas.addEventListener('mousedown', startDrawing);
+            whiteboardCanvas.addEventListener('mousemove', draw);
+            whiteboardCanvas.addEventListener('mouseup', stopDrawing);
+            whiteboardCanvas.addEventListener('mouseout', stopDrawing);
+            
+            // Touch support
+            whiteboardCanvas.addEventListener('touchstart', handleTouchStart);
+            whiteboardCanvas.addEventListener('touchmove', handleTouchMove);
+            whiteboardCanvas.addEventListener('touchend', stopDrawing);
+            
+            // Tool selection
+            document.querySelectorAll('[data-tool]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('[data-tool]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentTool = btn.dataset.tool;
+                });
+            });
+            
+            // Color picker
+            document.getElementById('drawColor').addEventListener('change', (e) => {
+                currentColor = e.target.value;
+                whiteboardCtx.strokeStyle = currentColor;
+                whiteboardCtx.fillStyle = currentColor;
+            });
+            
+            // Brush size
+            document.getElementById('drawSize').addEventListener('input', (e) => {
+                currentSize = e.target.value;
+                whiteboardCtx.lineWidth = currentSize;
+            });
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            [lastX, lastY] = getCoordinates(e);
+            
+            if (currentTool === 'pencil' || currentTool === 'eraser') {
+                whiteboardCtx.beginPath();
+                whiteboardCtx.moveTo(lastX, lastY);
+            }
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            
+            e.preventDefault();
+            const [x, y] = getCoordinates(e);
+            
+            switch (currentTool) {
+                case 'pencil':
+                    whiteboardCtx.strokeStyle = currentColor;
+                    whiteboardCtx.lineTo(x, y);
+                    whiteboardCtx.stroke();
+                    [lastX, lastY] = [x, y];
+                    break;
+                    
+                case 'eraser':
+                    whiteboardCtx.strokeStyle = '#FFFFFF';
+                    whiteboardCtx.lineTo(x, y);
+                    whiteboardCtx.stroke();
+                    [lastX, lastY] = [x, y];
+                    break;
+                    
+                case 'line':
+                    // Redraw canvas to show temporary line
+                    const tempCanvas = whiteboardCanvas.cloneNode(true);
+                    const tempCtx = tempCanvas.getContext('2d');
+                    tempCtx.drawImage(whiteboardCanvas, 0, 0);
+                    tempCtx.beginPath();
+                    tempCtx.moveTo(lastX, lastY);
+                    tempCtx.lineTo(x, y);
+                    tempCtx.strokeStyle = currentColor;
+                    tempCtx.lineWidth = currentSize;
+                    tempCtx.stroke();
+                    whiteboardCtx.clearRect(0, 0, whiteboardCanvas.width, whiteboardCanvas.height);
+                    whiteboardCtx.drawImage(tempCanvas, 0, 0);
+                    break;
+            }
+        }
+
+        function stopDrawing(e) {
+            if (!isDrawing) return;
+            
+            isDrawing = false;
+            
+            if (currentTool === 'line') {
+                const [x, y] = getCoordinates(e);
+                whiteboardCtx.beginPath();
+                whiteboardCtx.moveTo(lastX, lastY);
+                whiteboardCtx.lineTo(x, y);
+                whiteboardCtx.strokeStyle = currentColor;
+                whiteboardCtx.lineWidth = currentSize;
+                whiteboardCtx.stroke();
+            }
+            
+            whiteboardCtx.closePath();
+            
+            // In a real app, send drawing data to other participants
+            if (socket) {
+                const drawingData = {
+                    tool: currentTool,
+                    color: currentTool === 'eraser' ? '#FFFFFF' : currentColor,
+                    size: currentSize,
+                    points: [[lastX, lastY], getCoordinates(e)]
+                };
+                socket.emit('whiteboard-draw', drawingData);
+            }
+        }
+
+        function getCoordinates(e) {
+            if (e.type.includes('touch')) {
+                const rect = whiteboardCanvas.getBoundingClientRect();
+                return [
+                    e.touches[0].clientX - rect.left,
+                    e.touches[0].clientY - rect.top
+                ];
+            }
+            
+            const rect = whiteboardCanvas.getBoundingClientRect();
+            return [
+                e.clientX - rect.left,
+                e.clientY - rect.top
+            ];
+        }
+
+        function handleTouchStart(e) {
+            if (e.touches.length === 1) {
+                e.preventDefault();
+                startDrawing(e);
+            }
+        }
+
+        function handleTouchMove(e) {
+            if (e.touches.length === 1) {
+                e.preventDefault();
+                draw(e);
+            }
+        }
+
+        function clearWhiteboard() {
+            if (confirm('Clear the entire whiteboard?')) {
+                whiteboardCtx.clearRect(0, 0, whiteboardCanvas.width, whiteboardCanvas.height);
+                
+                // In a real app, notify other participants
+                if (socket) {
+                    socket.emit('whiteboard-clear');
+                }
+            }
+        }
+
+        // ===== SCHEDULING =====
+        function loadScheduledMeetings() {
+            // This would load from localStorage
+            console.log('Loaded scheduled meetings:', scheduledMeetings.length);
+        }
+
+        function scheduleMeeting() {
+            scheduleModal.classList.add('active');
+        }
+
+        function confirmSchedule() {
+            const title = document.getElementById('meetingTitle').value.trim();
+            const date = document.getElementById('meetingDate').value;
+            const duration = document.getElementById('meetingDuration').value;
+            const description = document.getElementById('meetingDescription').value.trim();
+            
+            if (!title || !date) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const meeting = {
+                id: generateMeetingId(),
+                title,
+                date,
+                duration: parseInt(duration),
+                description,
+                created: new Date().toISOString()
+            };
+            
+            scheduledMeetings.push(meeting);
+            localStorage.setItem('meetflow_scheduled', JSON.stringify(scheduledMeetings));
+            
+            scheduleModal.classList.remove('active');
+            clearScheduleForm();
+            
+            showNotification(`Meeting "${title}" scheduled successfully!`);
+        }
+
+        function clearScheduleForm() {
+            document.getElementById('meetingTitle').value = '';
+            document.getElementById('meetingDate').value = '';
+            document.getElementById('meetingDuration').value = '60';
+            document.getElementById('meetingDescription').value = '';
+        }
+
+        // ===== RECORDING =====
+        function toggleRecording() {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        }
+
+        function startRecording() {
+            isRecording = true;
+            recordingStartTime = Date.now();
+            recordingModal.classList.add('active');
+            
+            // Update recording timer
+            recordingInterval = setInterval(updateRecordingTimer, 1000);
+            
+            showNotification('Recording started');
+        }
+
+        function updateRecordingTimer() {
+            if (!recordingStartTime) return;
+            
+            const elapsed = Date.now() - recordingStartTime;
+            const hours = Math.floor(elapsed / 3600000);
+            const minutes = Math.floor((elapsed % 3600000) / 60000);
+            const seconds = Math.floor((elapsed % 60000) / 1000);
+            
+            document.getElementById('recordingTimer').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function stopRecording() {
+            isRecording = false;
+            recordingModal.classList.remove('active');
+            
+            if (recordingInterval) {
+                clearInterval(recordingInterval);
+                recordingInterval = null;
+            }
+            
+            // In a real app, this would stop MediaRecorder and save the file
+            const elapsed = Date.now() - recordingStartTime;
+            const duration = Math.floor(elapsed / 1000);
+            
+            showNotification(`Recording stopped. Duration: ${duration} seconds`);
+            
+            // Simulate download
+            setTimeout(() => {
+                if (confirm('Recording complete. Download the recording?')) {
+                    simulateDownload();
+                }
+            }, 500);
+        }
+
+        function simulateDownload() {
+            // Create a dummy file for demo
+            const content = `Meeting Recording - ${meetingId}\nDate: ${new Date().toLocaleString()}\nDuration: ${document.getElementById('recordingTimer').textContent}\nParticipants: ${participantCountSpan.textContent}`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `meeting-${meetingId}-${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ===== UI HELPERS =====
+        function updateUI() {
+            // Update user status dot
+            if (isAudioEnabled) {
+                userStatus.style.background = '#34A853';
+            } else {
+                userStatus.style.background = '#EA4335';
+            }
+            
+            // Update participant count
+            updateParticipantCount();
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="control-btn" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            // Style based on type
+            if (type === 'error') {
+                notification.style.background = 'var(--danger)';
+            } else if (type === 'success') {
+                notification.style.background = 'var(--secondary)';
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'slideOutRight 0.3s ease forwards';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        function getUserColor(name) {
+            const colors = ['#4285F4', '#34A853', '#EA4335', '#FBBC05', '#8E44AD', '#2ECC71'];
+            let hash = 0;
+            for (let i = 0; i < name.length; i++) {
+                hash = name.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return colors[Math.abs(hash) % colors.length];
+        }
+
+        function lightenColor(color, percent) {
+            const num = parseInt(color.replace('#', ''), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return `#${(0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1)}`;
+        }
+
+        function generateUserId() {
+            return 'user_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function generateMeetingId() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < 9; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+                if ((i + 1) % 3 === 0 && i < 8) result += '-';
+            }
+            return result;
+        }
+
+        // ===== EVENT LISTENERS =====
+        function setupEventListeners() {
+            // Media controls
+            toggleVideoBtn.addEventListener('click', toggleVideo);
+            toggleAudioBtn.addEventListener('click', toggleAudio);
+            toggleScreenShareBtn.addEventListener('click', toggleScreenShare);
+            
+            // Meeting controls
+            joinCallBtn.addEventListener('click', joinMeeting);
+            leaveCallBtn.addEventListener('click', leaveMeeting);
+            toggleChatBtn.addEventListener('click', () => chatPanel.classList.toggle('active'));
+            toggleSidebarBtn.addEventListener('click', () => sidebar.classList.toggle('active'));
+            
+            // Chat
+            sendMessageBtn.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+            
+            // Modals
+            document.getElementById('createNewMeeting').addEventListener('click', createNewMeeting);
+            document.getElementById('joinWithCode').addEventListener('click', joinWithCode);
+            document.getElementById('cancelJoin').addEventListener('click', () => joinModal.classList.remove('active'));
+            
+            // Whiteboard
+            toggleWhiteboardBtn.addEventListener('click', () => whiteboardContainer.classList.add('active'));
+            closeWhiteboardBtn.addEventListener('click', () => whiteboardContainer.classList.remove('active'));
+            clearWhiteboardBtn.addEventListener('click', clearWhiteboard);
+            
+            // Schedule meeting
+            document.getElementById('scheduleMeeting').addEventListener('click', scheduleMeeting);
+            document.getElementById('confirmSchedule').addEventListener('click', confirmSchedule);
+            document.getElementById('cancelSchedule').addEventListener('click', () => scheduleModal.classList.remove('active'));
+            
+            // Recording
+            document.getElementById('toggleRecording').addEventListener('click', toggleRecording);
+            document.getElementById('stopRecording').addEventListener('click', stopRecording);
+            
+            // Close chat
+            document.getElementById('closeChat').addEventListener('click', () => chatPanel.classList.remove('active'));
+            
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // Mute/unmute with M key
+                if (e.key === 'm' && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    toggleAudio();
+                }
+                
+                // Toggle video with V key
+                if (e.key === 'v' && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    toggleVideo();
+                }
+                
+                // Toggle chat with C key
+                if (e.key === 'c' && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    chatPanel.classList.toggle('active');
+                }
+                
+                // Leave call with Escape
+                if (e.key === 'Escape' && leaveCallBtn.style.display !== 'none') {
+                    leaveMeeting();
+                }
+            });
+            
+            // Resize whiteboard canvas when window resizes
+            window.addEventListener('resize', () => {
+                if (whiteboardContainer.classList.contains('active')) {
+                    whiteboardCanvas.width = whiteboardCanvas.offsetWidth;
+                    whiteboardCanvas.height = whiteboardCanvas.offsetHeight;
+                }
+            });
+        }
+
+        // Make functions available globally for inline event handlers
+        window.toggleVideo = toggleVideo;
+        window.toggleAudio = toggleAudio;
+        window.toggleScreenShare = toggleScreenShare;
+        window.joinMeeting = joinMeeting;
+        window.leaveMeeting = leaveMeeting;
+        window.sendMessage = sendMessage;
+        window.clearWhiteboard = clearWhiteboard;
+        window.toggleRecording = toggleRecording;
+        window.stopRecording = stopRecording;
+    </script>
+</body>
+</html>

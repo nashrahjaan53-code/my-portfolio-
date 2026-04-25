@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python OOP Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0B3D91, #FFFFFF, #FFD43B);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.95);
+            animation: containerEntrance 0.8s ease-out forwards;
+        }
+        
+        @keyframes containerEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            transform: translateY(-100%);
+            animation: slideDown 0.6s ease-out 0.3s forwards;
+        }
+        
+        @keyframes slideDown {
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        .presenter-front {
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-style: italic;
+            font-size: 0.9rem;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out 1s forwards;
+        }
+        
+        .slides-container {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .slides {
+            width: 700%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .slide {
+            width: 14.2857%;
+            height: 100%;
+            padding: 40px;
+            overflow-y: auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-title {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: slideInFromTop 0.7s ease-out 0.4s forwards;
+        }
+        
+        @keyframes slideInFromTop {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-content {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .slide-content > * {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .slide.active .slide-content > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide.active .slide-content > *:nth-child(1) { transition-delay: 0.2s; }
+        .slide.active .slide-content > *:nth-child(2) { transition-delay: 0.3s; }
+        .slide.active .slide-content > *:nth-child(3) { transition-delay: 0.4s; }
+        .slide.active .slide-content > *:nth-child(4) { transition-delay: 0.5s; }
+        .slide.active .slide-content > *:nth-child(5) { transition-delay: 0.6s; }
+        .slide.active .slide-content > *:nth-child(6) { transition-delay: 0.7s; }
+        
+        .code-container {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            transform: scale(0.98);
+            transition: transform 0.3s ease;
+        }
+        
+        .code-container:hover {
+            transform: scale(1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .keyword {
+            color: #f92672;
+        }
+        
+        .class-name {
+            color: #a6e22e;
+        }
+        
+        .function {
+            color: #e6db74;
+        }
+        
+        .comment {
+            color: #75715e;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background: #ecf0f1;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            background: #3498db;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: -100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .btn:hover::after {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .slide-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #bdc3c7;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .indicator::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: rgba(52, 152, 219, 0.2);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .indicator:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .indicator.active {
+            background: #3498db;
+            transform: scale(1.2);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2px 5px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .highlight:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .example-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            transform: translateX(-10px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .slide.active .example-box {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .inheritance-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin: 20px 0;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.5s ease 0.4s;
+        }
+        
+        .slide.active .inheritance-diagram {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .box {
+            padding: 15px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            margin: 10px;
+            width: 250px;
+            text-align: center;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .arrow {
+            font-size: 2rem;
+            color: #3498db;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .index-list {
+            list-style-type: none;
+            margin: 30px 0;
+        }
+        
+        .index-list li {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+            transition: all 0.3s;
+            cursor: pointer;
+            transform: translateX(-20px);
+            opacity: 0;
+        }
+        
+        .slide.active .index-list li {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .index-list li:nth-child(1) { transition: all 0.4s ease 0.2s; }
+        .index-list li:nth-child(2) { transition: all 0.4s ease 0.3s; }
+        .index-list li:nth-child(3) { transition: all 0.4s ease 0.4s; }
+        .index-list li:nth-child(4) { transition: all 0.4s ease 0.5s; }
+        .index-list li:nth-child(5) { transition: all 0.4s ease 0.6s; }
+        .index-list li:nth-child(6) { transition: all 0.4s ease 0.7s; }
+        
+        .index-list li:hover {
+            background: #e3f2fd;
+            transform: translateX(5px) !important;
+        }
+        
+        .conclusion-points {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            transform: translateX(-20px);
+            opacity: 0;
+            transition: all 0.5s ease 0.5s;
+        }
+        
+        .slide.active .conclusion-points {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .conclusion-points li {
+            margin: 10px 0;
+        }
+        
+        .thank-you {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 2rem;
+            color: #2c3e50;
+            font-weight: bold;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: thankYouAnim 1s ease-out 0.8s forwards;
+        }
+        
+        @keyframes thankYouAnim {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .presenter-name {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out 1.2s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .index-page {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .conclusion-page {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+            }
+            
+            .slide-title {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="header">
+            <h1>Python Object-Oriented Programming</h1>
+            <p>Classes, Objects, and Inheritance</p>
+            <div class="presenter-front">Presented by: Nashrah Khan</div>
+        </div>
+        
+        <div class="slides-container">
+            <div class="slides">
+                <!-- Slide 1: Index -->
+                <div class="slide index-page active">
+                    <h2 class="slide-title">Presentation Outline</h2>
+                    <div class="slide-content">
+                        <p>Welcome to the Python OOP Presentation. Today we will cover:</p>
+                        
+                        <ul class="index-list">
+                            <li onclick="goToSlide(1)">Introduction to Object-Oriented Programming</li>
+                            <li onclick="goToSlide(2)">Classes in Python</li>
+                            <li onclick="goToSlide(3)">Objects in Python</li>
+                            <li onclick="goToSlide(4)">Inheritance in Python</li>
+                            <li onclick="goToSlide(5)">Types of Inheritance</li>
+                            <li onclick="goToSlide(6)">Conclusion & Summary</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Slide 2: Introduction -->
+                <div class="slide">
+                    <h2 class="slide-title">Object-Oriented Programming in Python</h2>
+                    <div class="slide-content">
+                        <p>Object-Oriented Programming (OOP) is a programming paradigm that uses <span class="highlight">objects</span> and <span class="highlight">classes</span> to organize code.</p>
+                        
+                        <div class="example-box">
+                            <p>OOP helps in creating structured and reusable code by organizing related properties and behaviors into individual objects.</p>
+                        </div>
+                        
+                        <p>Key principles of OOP:</p>
+                        <ul>
+                            <li><strong>Encapsulation</strong>: Bundling data and methods within a class</li>
+                            <li><strong>Abstraction</strong>: Hiding complex implementation details</li>
+                            <li><strong>Inheritance</strong>: Creating new classes from existing ones</li>
+                            <li><strong>Polymorphism</strong>: Using a unified interface for different data types</li>
+                        </ul>
+                        
+                        <p>Python is a fully object-oriented language where everything is an object.</p>
+                    </div>
+                </div>
+                
+                <!-- Slide 3: Classes -->
+                <div class="slide">
+                    <h2 class="slide-title">Classes in Python</h2>
+                    <div class="slide-content">
+                        <p>A <span class="highlight">class</span> is a blueprint for creating objects. It defines attributes (data) and methods (functions) that the created objects will have.</p>
+                        
+                        <div class="code-container">
+                            <pre><span class="keyword">class</span> <span class="class-name">Car</span>:
+    <span class="comment"># Class attribute</span>
+    wheels = 4
+    
+    <span class="comment"># Initializer / Instance attributes</span>
+    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, name, year):
+        <span class="keyword">self</span>.name = name
+        <span class="keyword">self</span>.year = year
+    
+    <span class="comment"># Instance method</span>
+    <span class="keyword">def</span> <span class="function">description</span>(<span class="keyword">self</span>):
+        <span class="keyword">return</span> <span class="class-name">f"</span>{<span class="keyword">self</span>.name}<span class="class-name"> was made in </span>{<span class="keyword">self</span>.year}<span class="class-name">"</span>
+    
+    <span class="comment"># Another instance method</span>
+    <span class="keyword">def</span> <span class="function">drive</span>(<span class="keyword">self</span>, speed):
+        <span class="keyword">return</span> <span class="class-name">f"</span>{<span class="keyword">self</span>.name}<span class="class-name"> is driving at </span>{speed}<span class="class-name">"</span></pre>
+                        </div>
+                        
+                        <p>In this example:</p>
+                        <ul>
+                            <li><code>wheels</code> is a class attribute</li>
+                            <li><code>__init__</code> is a special method that initializes new instances</li>
+                            <li><code>description</code> and <code>drive</code> are instance methods</li>
+                            <li><code>self</code> represents the instance of the class</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Slide 4: Objects -->
+                <div class="slide">
+                    <h2 class="slide-title">Objects in Python</h2>
+                    <div class="slide-content">
+                        <p>An <span class="highlight">object</span> is an instance of a class. When a class is defined, it's a blueprint, and objects are created from that blueprint.</p>
+                        
+                        <div class="code-container">
+                            <pre><span class="comment"># Create instances of the Car class</span>
+car1 = <span class="class-name">Car</span>(<span class="class-name">"Brezza"</span>, 2020)
+car2 = <span class="class-name">Car</span>(<span class="class-name">"Renault Duster"</span>, 2023)
+
+<span class="comment"># Access instance attributes</span>
+print(<span class="class-name">f"</span>{car1.name}<span class="class-name"> was made in </span>{car1.year}<span class="class-name">"</span>)
+<span class="comment"># Output: Brezza was made in 2022.</span>
+
+<span class="comment"># Call instance methods</span>
+print(car1.description())
+<span class="comment"># Output: Brezza was made in 2022</span>
+
+print(car2.drive(<span class="class-name">"120 km/h"</span>))
+<span class="comment"># Output: Renault Duster is driving at 120 km/h</span>
+
+<span class="comment"># Access class attribute</span>
+print(<span class="class-name">f"All cars have </span>{car1.wheels}<span class="class-name"> wheels"</span>)
+<span class="comment"># Output: All cars have 4 wheels</span></pre>
+                        </div>
+                        
+                        <div class="example-box">
+                            <p>Each object (Brezza, Renault Duster) has its own attributes (like name, year) but they share common properties (like 4 wheels) and methods (drive, description).</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 5: Inheritance -->
+                <div class="slide">
+                    <h2 class="slide-title">Inheritance in Python</h2>
+                    <div class="slide-content">
+                        <p><span class="highlight">Inheritance</span> allows a class to inherit attributes and methods from another class. The new class is called a derived (or child) class, and the class from which it inherits is called a base (or parent) class.</p>
+                        
+                        <div class="inheritance-diagram">
+                            <div class="box">Parent Class (Base)</div>
+                            <div class="arrow">↓</div>
+                            <div class="box">Child Class (Derived)<br>Inherits all features</div>
+                        </div>
+                        
+                        <div class="code-container">
+                            <pre><span class="comment"># Parent class</span>
+<span class="keyword">class</span> <span class="class-name">Car</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, name, year):
+        <span class="keyword">self</span>.name = name
+        <span class="keyword">self</span>.year = year
+    
+    <span class="keyword">def</span> <span class="function">drive</span>(<span class="keyword">self</span>, speed):
+        <span class="keyword">return</span> <span class="class-name">f"</span>{<span class="keyword">self</span>.name}<span class="class-name"> is driving at </span>{speed}<span class="class-name">"</span>
+
+<span class="comment"># Child class (inherits from Car)</span>
+<span class="keyword">class</span> <span class="class-name">ElectricCar</span>(<span class="class-name">Car</span>):
+    <span class="keyword">def</span> <span class="function">charge</span>(<span class="keyword">self</span>):
+        <span class="keyword">return</span> <span class="class-name">f"</span>{<span class="keyword">self</span>.name}<span class="class-name"> is charging"</span>
+
+<span class="comment"># Create an ElectricCar object</span>
+tesla = <span class="class-name">ElectricCar</span>(<span class="class-name">"Tesla "</span>, 2025)
+print(tesla.drive(<span class="class-name">"100 km/h"</span>))  <span class="comment"># Inherited method</span>
+<span class="comment"># Output:Tesla Model S is driving at 100 km/h</span>
+
+print(tesla.charge())  <span class="comment"># Child class method</span>
+<span class="comment"># Output:  Tesla Model S  is charging</span></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 6: Types of Inheritance -->
+                <div class="slide">
+                    <h2 class="slide-title">Types of Inheritance</h2>
+                    <div class="slide-content">
+                        <p>Python supports several types of inheritance:</p>
+                        
+                        <ol>
+                            <li><strong>Single Inheritance</strong>: A child class inherits from one parent class</li>
+                            <li><strong>Multiple Inheritance</strong>: A child class inherits from multiple parent classes</li>
+                            <li><strong>Multilevel Inheritance</strong>: A child class inherits from a parent which itself inherits from another parent</li>
+                            <li><strong>Hierarchical Inheritance</strong>: Multiple child classes inherit from a single parent</li>
+                            <li><strong>Hybrid Inheritance</strong>: A combination of two or more types of inheritance</li>
+                        </ol>
+                        
+                        <div class="code-container">
+                            <pre><span class="comment"># Multiple Inheritance Example</span>
+<span class="keyword">class</span> <span class="class-name">Vehicle</span>:
+    <span class="keyword">def</span> <span class="function">__init__
+
+        
+    </span>(<span class="keyword">self</span>, name):
+        <span class="keyword">self</span>.name = name
+
+<span class="keyword">class</span> <span class="class-name">Electric</span>:
+    <span class="keyword">def</span> <span class="function">charge</span>(<span class="keyword">self</span>):
+        <span class="keyword">return</span> <span class="class-name">f"</span>{<span class="keyword">self</span>.name}<span class="class-name"> is charging"</span>
+
+<span class="comment"># ElectricCar inherits from both Vehicle and Electric</span>
+<span class="keyword">class</span> <span class="class-name">ElectricCar</span>(<span class="class-name">Vehicle</span>, <span class="class-name">Electric</span>):
+    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, name, range):
+        <span class="keyword">super</span>().__init__(name)
+        <span class="keyword">self</span>.range = range
+
+<span class="comment"># Create an ElectricCar object</span>
+my_car = <span class="class-name">ElectricCar</span>(<span class="class-name">"Nissan Leaf"</span>, 364)
+print(my_car.charge())  <span class="comment"># Method from Electric class</span>
+<span class="comment"># Output: Nissan Leaf is charging</span>
+
+print(<span class="class-name">f"</span>{my_car.name}<span class="class-name"> has a range of </span>{my_car.range}<span class="class-name"> km"</span>)
+<span class="comment"># Output: Nissan Leaf has a range of 364 km</span></pre>
+                        </div>
+                        
+                        <div class="example-box">
+                            <p>Inheritance promotes code reusability and establishes relationships between classes.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 7: Conclusion -->
+                <div class="slide conclusion-page">
+                    <h2 class="slide-title">Conclusion & Summary</h2>
+                    <div class="slide-content">
+                        <p>Object-Oriented Programming in Python provides a powerful way to structure code and create reusable, maintainable applications.</p>
+                        
+                        <div class="conclusion-points">
+                            <h3>Key Takeaways:</h3>
+                            <ul>
+                                <li>OOP helps in organizing code using <strong>classes</strong> and <strong>objects</strong></li>
+                                <li>Classes act as blueprints for creating objects with specific attributes and methods</li>
+                                <li>Inheritance allows creating new classes based on existing ones, promoting code reuse</li>
+                                <li>Python supports multiple types of inheritance for flexible code design</li>
+                                <li>OOP principles make code more modular, easier to maintain and extend</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="example-box">
+                            <p>Remember: Practice is key to mastering OOP concepts. Try creating your own classes and experiment with different types of inheritance relationships.</p>
+                        </div>
+                        
+                        <div class="thank-you">
+                            Thank You!
+                        </div>
+                        
+                        <div class="presenter-name">
+                            Nashrah Khan
+                        </div>
+                        
+                        <p style="text-align: center; margin-top: 20px;">Questions?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn" id="prev-btn" disabled>Previous</button>
+            
+            <div class="slide-indicators">
+                <div class="indicator active" data-slide="0"></div>
+                <div class="indicator" data-slide="1"></div>
+                <div class="indicator" data-slide="2"></div>
+                <div class="indicator" data-slide="3"></div>
+                <div class="indicator" data-slide="4"></div>
+                <div class="indicator" data-slide="5"></div>
+                <div class="indicator" data-slide="6"></div>
+            </div>
+            
+            <button class="btn" id="next-btn">Next</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelector('.slides');
+            const slideElements = document.querySelectorAll('.slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const totalSlides = 7;
+            let currentSlide = 0;
+            
+            // Function to update slide position
+            function updateSlide() {
+                slides.style.transform = `translateX(-${currentSlide * (100/totalSlides)}%)`;
+                
+                // Update slide active states
+                slideElements.forEach((slide, index) => {
+                    if (index === currentSlide) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+                
+                // Update indicators
+                indicators.forEach((indicator, index) => {
+                    if (index === currentSlide) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+                
+                // Update buttons
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === totalSlides - 1;
+            }
+            
+            // Next button event
+            nextBtn.addEventListener('click', function() {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            });
+            
+            // Previous button event
+            prevBtn.addEventListener('click', function() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            });
+            
+            // Indicator click events
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    currentSlide = parseInt(this.getAttribute('data-slide'));
+                    updateSlide();
+                });
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            });
+            
+            // Function to go to a specific slide
+            window.goToSlide = function(slideIndex) {
+                currentSlide = slideIndex;
+                updateSlide();
+            };
+            
+            // Initialize first slide
+            updateSlide();
+        });
+    </script>
+</body>
+</html>

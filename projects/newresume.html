@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashier CV - V-Mart Application</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .cv-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1a6fc4 0%, #0d4d8c 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            background: #f0f8ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: #1a6fc4;
+        }
+        
+        .header-text h1 {
+            font-size: 2.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .header-text h2 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 25px 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            color: #1a6fc4;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f5fa;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            font-size: 1.2rem;
+        }
+        
+        /* Objective Section */
+        .objective {
+            background-color: #f9fcff;
+        }
+        
+        .highlight {
+            color: #1a6fc4;
+            font-weight: 600;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .skill-category h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .skill-category h3 i {
+            color: #1a6fc4;
+        }
+        
+        .skill-list {
+            list-style-type: none;
+        }
+        
+        .skill-list li {
+            margin-bottom: 7px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .skill-list li:before {
+            content: "▸";
+            color: #1a6fc4;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Experience & Education */
+        .timeline-item {
+            margin-bottom: 22px;
+            padding-left: 20px;
+            border-left: 2px solid #e0e0e0;
+            position: relative;
+        }
+        
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #1a6fc4;
+            left: -7px;
+            top: 5px;
+        }
+        
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .timeline-date {
+            color: #1a6fc4;
+            font-weight: 500;
+        }
+        
+        .timeline-subtitle {
+            color: #666;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+        
+        /* BCA Focus Section */
+        .bca-focus {
+            background: #f0f8ff;
+        }
+        
+        .qualities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .quality-item {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            min-width: 200px;
+            border-left: 4px solid #1a6fc4;
+        }
+        
+        .quality-item h4 {
+            color: #1a6fc4;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Print Button */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            background: #1a6fc4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background: #145ca0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #1a6fc4;
+            border: 2px solid #1a6fc4;
+        }
+        
+        .btn-outline:hover {
+            background: #f0f8ff;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+            
+            .timeline-header {
+                flex-direction: column;
+            }
+            
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .cv-card {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .actions {
+                display: none;
+            }
+            
+            .btn {
+                display: none;
+            }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cv-card">
+            <!-- Header Section -->
+            <header class="header">
+                <div class="profile-img">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="header-text">
+                    <h1>Nashrah Khan</h1>
+                    <h2>BCA Student & Cashier Applicant</h2>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 6006261613 </span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>knashrah864@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span> Srinagar, Jammu & Kashmir</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Objective Section -->
+            <section class="section objective">
+                <h2 class="section-title">
+                    <i class="fas fa-bullseye"></i>
+                    Professional Objective
+                </h2>
+                <p>As a dedicated <span class="highlight">BCA 3rd Semester student</span>, I'm seeking a cashier position at V-Mart Srinagar to apply my strong numerical abilities, technical skills, and customer service orientation. My education has equipped me with <span class="highlight">problem-solving capabilities</span> and attention to detail that would be valuable in ensuring accurate transactions and excellent customer experiences.</p>
+            </section>
+            
+            <!-- BCA Advantage Section -->
+            <section class="section bca-focus">
+                <h2 class="section-title">
+                    <i class="fas fa-laptop-code"></i>
+                    BCA Skills Advantage
+                </h2>
+                <p>My Computer Applications studies provide me with technical competencies that are highly beneficial in a modern retail environment:</p>
+                <div class="qualities">
+                    <div class="quality-item">
+                        <h4><i class="fas fa-calculator"></i> Numerical Accuracy</h4>
+                        <p>Strong calculation and analytical skills from programming and mathematics courses</p>
+                    </div>
+                    <div class="quality-item">
+                        <h4><i class="fas fa-desktop"></i> Technical Aptitude</h4>
+                        <p>Quick learner of POS systems and retail software applications</p>
+                    </div>
+                    <div class="quality-item">
+                        <h4><i class="fas fa-tasks"></i> Problem-Solving</h4>
+                        <p>Systematic approach to resolving issues developed through coding projects</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Skills Section -->
+            <section class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    Skills & Qualifications
+                </h2>
+                <div class="skills-container">
+                    <div class="skill-category">
+                        <h3><i class="fas fa-cash-register"></i> Cashier Skills</h3>
+                        <ul class="skill-list">
+                            <li>Accurate cash handling & transaction processing</li>
+                            <li>Point of Sale (POS) system operation</li>
+                            <li>Payment processing (cash, card, UPI)</li>
+                            <li>Cash drawer balancing</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3><i class="fas fa-comments"></i> Customer Service</h3>
+                        <ul class="skill-list">
+                            <li>Friendly and professional communication</li>
+                            <li>Problem-solving and conflict resolution</li>
+                            <li>Product knowledge and assistance</li>
+                            <li>Patient and attentive approach</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3><i class="fas fa-laptop"></i> Technical Skills</h3>
+                        <ul class="skill-list">
+                            <li>BCA technical foundation</li>
+                            <li>Quick learner of new systems</li>
+                            <li>Basic computer operations</li>
+                            <li>Inventory management basics</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3><i class="fas fa-user-check"></i> Personal Attributes</h3>
+                        <ul class="skill-list">
+                            <li>Punctual and reliable</li>
+                            <li>Attention to detail</li>
+                            <li>Team player</li>
+                            <li>Adaptable to fast-paced environments</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Education Section -->
+            <section class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Education
+                </h2>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">Bachelor of Computer Applications (BCA)</div>
+                        <div class="timeline-date">2024 - Present</div>
+                    </div>
+                    <div class="timeline-subtitle">Iqbal Institute of Technology and Management (I.I.T.M), Hyderpora Srinagar</div>
+                    <p>Currently in 3rd semester. Developing technical, analytical, and problem-solving skills applicable to modern retail systems.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">Higher Secondary Education</div>
+                        <div class="timeline-date">2022 - 2024</div>
+                    </div>
+                    <div class="timeline-subtitle">Government Girls Higer Secondary School Amirakadal Srinagar</div>
+                    <p>Completed with Medical stream, developing strong analytical and scientific reasoning skills.</p>
+                </div>
+            </section>
+            
+            <!-- Strengths Section -->
+            <section class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-award"></i>
+                    Key Strengths for Cashier Role
+                </h2>
+                <div class="skills-container">
+                    <div class="skill-category">
+                        <h3><i class="fas fa-brain"></i> Cognitive Abilities</h3>
+                        <ul class="skill-list">
+                            <li>Strong numerical calculation skills</li>
+                            <li>Attention to detail in transactions</li>
+                            <li>Quick mental math abilities</li>
+                            <li>Problem-solving mindset</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3><i class="fas fa-users"></i> Interpersonal Skills</h3>
+                        <ul class="skill-list">
+                            <li>Clear communication with customers</li>
+                            <li>Patient with diverse customer needs</li>
+                            <li>Team collaboration</li>
+                            <li>Professional demeanor</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Availability Section -->
+            <section class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    Availability
+                </h2>
+                <p>Available for part-time . Flexible to work evenings and weekends to accommodate academic schedule. Can start immediately.</p>
+            </section>
+        </div>
+        
+        <div class="actions">
+           
+            <button class="btn btn-outline" onclick="downloadPDF()">
+                <i class="fas fa-download"></i>
+                Download as PDF
+            </button>
+        </div>
+        
+        <div class="footer">
+            
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript for interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to elements when they come into view
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Apply initial styles and observe sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.opacity = 0;
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(section);
+            });
+            
+            // Animate quality items with a slight delay
+            document.querySelectorAll('.quality-item').forEach((item, index) => {
+                item.style.opacity = 0;
+                item.style.transform = 'translateX(-20px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                item.style.transitionDelay = (index * 0.1) + 's';
+                
+                setTimeout(() => {
+                    observer.observe(item);
+                }, 300);
+            });
+        });
+        
+        // PDF download simulation
+        function downloadPDF() {
+            alert("In a real application, this would download your CV as a PDF. For now, please use the Print function and save as PDF.");
+        }
+    </script>
+</body>
+</html>

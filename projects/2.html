@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY Resume</title>
+    <body>
+        <form>
+            <div style="margin-bottom: 20px;">
+                <label for="login-email" style="display: block; margin-bottom: 5px; font-weight: bold; color: #5D2906;">Email Address</label>
+                <input type="email" id="login-email" name="login-email" style="width: 100%; padding: 10px; border: 1px solid #ddd; font-family: 'Times New Roman', serif; font-size: 1em;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label for="login-password" style="display: block; margin-bottom: 5px; font-weight: bold; color: #5D2906;">Password</label>
+                <input type="password" id="login-password" name="login-password" style="width: 100%; padding: 10px; border: 1px solid #ddd; font-family: 'Times New Roman', serif; font-size: 1em;">
+            </div>
+            
+            <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <input type="checkbox" id="remember" name="remember" style="margin-right: 10px;">
+                    <label for="remember">Remember me</label>
+                </div>
+                <a href="#" style="color: #8B4513; text-decoration: none;">Forgot password?</a>
+            </div>
+            
+            <button type="submit" style="background-color: #8B4513; color: white; border: none; padding: 12px 25px; font-size: 1.1em; cursor: pointer; font-family: 'Times New Roman', serif; width: 100%; margin-bottom: 15px;">Login</button>
+            
+            <p style="text-align: center; margin-bottom: 0;">Not a member? <a href="#register" style="color: #8B4513; text-decoration: none; font-weight: bold;" onclick="document.getElementById('login-modal').style.display='none';">Register here</a></p>
+        </form>
+    </body>
+
+</head>

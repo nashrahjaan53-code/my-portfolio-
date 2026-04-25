@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Fashion Authenticator | NFT Verification</title>
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #00ff88;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .blockchain-ui {
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 2px solid #00ff88;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(0, 255, 136, 0.05);
+        }
+        
+        .nft-card {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #00ff88;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .blockchain-canvas {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            border: 1px solid #00ff88;
+            margin: 20px 0;
+        }
+        
+        .verification-result {
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .authentic {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid #00ff88;
+        }
+        
+        .fake {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff0000;
+            color: #ff0000;
+        }
+        
+        .blockchain-chain {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 20px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 10px;
+        }
+        
+        .block {
+            min-width: 100px;
+            padding: 10px;
+            background: #000;
+            border: 1px solid #00ff88;
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="blockchain-ui">
+        <h1>🔗 Blockchain Fashion Authenticator</h1>
+        <p>Verify luxury items using blockchain NFT technology</p>
+        
+        <div class="blockchain-canvas" id="blockchain-canvas"></div>
+        
+        <div class="nft-card">
+            <div style="flex: 1;">
+                <h3>👜 Hermès Birkin Bag #NFT2024</h3>
+                <p>Token ID: 0x8a3c...f2b1</p>
+                <p>Block: 1,845,623</p>
+                <p>Owner: 0x4f2c...9d8e</p>
+                <div class="verification-result authentic">
+                    ✅ AUTHENTIC: Verified on Ethereum Blockchain
+                </div>
+            </div>
+            <button onclick="scanItem()" style="padding: 10px 20px; background: #00ff88; color: #000; border: none; cursor: pointer;">
+                SCAN NEW ITEM
+            </button>
+        </div>
+        
+        <div class="blockchain-chain">
+            <div class="block">Block #1845620</div>
+            <div class="block">Block #1845621</div>
+            <div class="block">Block #1845622</div>
+            <div class="block">Block #1845623</div>
+            <div class="block">Block #1845624</div>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <h3>🛡️ Anti-Counterfeit Features:</h3>
+            <ul>
+                <li>NFT Digital Twin for each physical item</li>
+                <li>Smart Contract Verification</li>
+                <li>Ownership History Tracking</li>
+                <li>QR Code + NFC Chip Integration</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Blockchain Visualization with 3D
+        const canvas = document.getElementById('blockchain-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth/canvas.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        
+        // Create blockchain blocks
+        const blocks = [];
+        for(let i = 0; i < 10; i++) {
+            const geometry = new THREE.BoxGeometry(1, 1, 1);
+            const material = new THREE.MeshStandardMaterial({ 
+                color: i % 2 === 0 ? 0x00ff88 : 0x008855,
+                emissive: 0x003322,
+                metalness: 0.8
+            });
+            const block = new THREE.Mesh(geometry, material);
+            block.position.x = i * 2 - 9;
+            block.position.y = Math.sin(i) * 2;
+            scene.add(block);
+            blocks.push(block);
+        }
+        
+        // Create connecting lines (blockchain chain)
+        const lineGeometry = new THREE.BufferGeometry();
+        const points = [];
+        blocks.forEach(block => {
+            points.push(block.position.x, block.position.y, block.position.z);
+        });
+        lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0x00ff88 });
+        const blockchainChain = new THREE.Line(lineGeometry, lineMaterial);
+        scene.add(blockchainChain);
+        
+        // Add floating data particles
+        const particleCount = 100;
+        const particles = new THREE.BufferGeometry();
+        const particlePositions = new Float32Array(particleCount * 3);
+        
+        for(let i = 0; i < particleCount * 3; i++) {
+            particlePositions[i] = (Math.random() - 0.5) * 20;
+        }
+        
+        particles.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        const particleMaterial = new THREE.PointsMaterial({
+            color: 0x00ff88,
+            size: 0.1,
+            transparent: true
+        });
+        
+        const particleSystem = new THREE.Points(particles, particleMaterial);
+        scene.add(particleSystem);
+        
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0x00ff88, 1);
+        directionalLight.position.set(5, 5, 5);
+        scene.add(directionalLight);
+        
+        camera.position.z = 15;
+        
+        // Animation
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            blocks.forEach((block, i) => {
+                block.rotation.x += 0.01;
+                block.rotation.y += 0.01;
+                block.position.y = Math.sin(Date.now() * 0.001 + i) * 2;
+            });
+            
+            particleSystem.rotation.y += 0.002;
+            
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+        
+        // Simulate item scanning
+        function scanItem() {
+            const results = [
+                { name: "Gucci Dionysus Bag", status: "authentic", owner: "0x3a4f...7c2d" },
+                { name: "Rolex Submariner", status: "authentic", owner: "0x8b9e...1f3a" },
+                { name: "Louis Vuitton Neverfull", status: "fake", owner: "Unknown" }
+            ];
+            
+            const result = results[Math.floor(Math.random() * results.length)];
+            
+            // Show scanning animation
+            const card = document.querySelector('.nft-card');
+            card.innerHTML = `
+                <div style="flex: 1;">
+                    <h3>🔍 Scanning: ${result.name}</h3>
+                    <div class="verification-result ${result.status === 'authentic' ? 'authentic' : 'fake'}">
+                        ${result.status === 'authentic' ? '✅ AUTHENTIC' : '❌ COUNTERFEIT DETECTED'}
+                    </div>
+                    <p>${result.status === 'authentic' ? `Owner: ${result.owner}` : 'WARNING: This item is not registered on blockchain'}</p>
+                    <p>${result.status === 'authentic' ? 'Blockchain verification successful!' : 'Reported to authorities'}</p>
+                </div>
+                <button onclick="scanItem()" style="padding: 10px 20px; background: #00ff88; color: #000; border: none; cursor: pointer;">
+                    SCAN ANOTHER ITEM
+                </button>
+            `;
+        }
+    </script>
+</body>
+</html>

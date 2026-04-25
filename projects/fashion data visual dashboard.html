@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Analytics Dashboard | Real-time Insights</title>
+    <style>
+        body {
+            margin: 0;
+            background: #0a192f;
+            color: #e6f1ff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .dashboard-header {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+            border-radius: 15px;
+            border: 1px solid #233554;
+        }
+        
+        .viz-container {
+            background: rgba(17, 34, 64, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #233554;
+            backdrop-filter: blur(10px);
+        }
+        
+        .viz-large {
+            grid-column: span 8;
+            grid-row: span 2;
+            height: 500px;
+        }
+        
+        .viz-medium {
+            grid-column: span 4;
+            height: 240px;
+        }
+        
+        .viz-small {
+            grid-column: span 3;
+            height: 200px;
+        }
+        
+        .metric-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #64ffda;
+            margin: 10px 0;
+        }
+        
+        .metric-label {
+            color: #8892b0;
+            font-size: 14px;
+        }
+        
+        .trend-up {
+            color: #64ffda;
+        }
+        
+        .trend-down {
+            color: #ff6b6b;
+        }
+        
+        .data-controls {
+            grid-column: span 12;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .control-btn {
+            padding: 10px 20px;
+            background: #233554;
+            color: #e6f1ff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: #64ffda;
+            color: #0a192f;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="dashboard-header">
+            <h1>📊 Fashion Intelligence Dashboard</h1>
+            <p>Real-time analytics and predictive insights powered by AI</p>
+        </div>
+        
+        <div class="viz-container viz-large" id="main-viz">
+            <h3>📈 Sales & Trend Analysis</h3>
+            <canvas id="trends-canvas"></canvas>
+        </div>
+        
+        <div class="viz-container viz-medium">
+            <h3>👥 Customer Demographics</h3>
+            <div class="metric-value">18-34</div>
+            <div class="metric-label">Primary Age Group</div>
+            <div style="margin-top: 20px;">
+                <div>👩 Women: 65%</div>
+                <div>👨 Men: 30%</div>
+                <div>👤 Other: 5%</div>
+            </div>
+        </div>
+        
+        <div class="viz-container viz-medium">
+            <h3>🔥 Trending Products</h3>
+            <div id="trending-list">
+                <div>1. Smart Jacket</div>
+                <div>2. AR Glasses</div>
+                <div>3. 3D Printed Shoes</div>
+                <div>4. LED Dress</div>
+            </div>
+        </div>
+        
+        <div class="viz-container viz-small">
+            <h3>📱 Mobile Sales</h3>
+            <div class="metric-value">73%</div>
+            <div class="metric-label">Of total revenue</div>
+            <div class="trend-up">↑ 12% this month</div>
+        </div>
+        
+        <div class="viz-container viz-small">
+            <h3>📦 Inventory</h3>
+            <div class="metric-value">2,450</div>
+            <div class="metric-label">Items in stock</div>
+            <div class="trend-down">↓ 8% from last month</div>
+        </div>
+        
+        <div class="viz-container viz-small">
+            <h3>⭐ Customer Rating</h3>
+            <div class="metric-value">4.8</div>
+            <div class="metric-label">Out of 5.0</div>
+            <div>★★★★★</div>
+        </div>
+        
+        <div class="viz-container viz-small">
+            <h3>🚚 Delivery Speed</h3>
+            <div class="metric-value">1.2 days</div>
+            <div class="metric-label">Average delivery time</div>
+            <div class="trend-up">↑ Faster than average</div>
+        </div>
+        
+        <div class="data-controls">
+            <button class="control-btn" onclick="updateData('real')">Real-time Data</button>
+            <button class="control-btn" onclick="updateData('predictive')">Predictive Analytics</button>
+            <button class="control-btn" onclick="updateData('comparison')">Year Comparison</button>
+            <button class="control-btn" onclick="exportData()">Export Report</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // 3D Data Visualization Dashboard
+        const canvas = document.getElementById('trends-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth/canvas.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ 
+            canvas: canvas,
+            antialias: true,
+            alpha: true 
+        });
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        
+        // Create 3D bar chart
+        const bars = [];
+        const dataPoints = [25, 40, 35, 50, 45, 60, 55, 70, 65, 80];
+        
+        dataPoints.forEach((value, i) => {
+            const height = value * 0.05;
+            const geometry = new THREE.BoxGeometry(0.8, height, 0.8);
+            const material = new THREE.MeshStandardMaterial({ 
+                color: new THREE.Color(`hsl(${value * 3}, 70%, 50%)`),
+                metalness: 0.5,
+                roughness: 0.2
+            });
+            const bar = new THREE.Mesh(geometry, material);
+            bar.position.x = i * 1.2 - 5.4;
+            bar.position.y = height / 2;
+            scene.add(bar);
+            bars.push({ mesh: bar, targetHeight: height });
+        });
+        
+        // Create connecting lines
+        const lineGeometry = new THREE.BufferGeometry();
+        const linePoints = [];
+        bars.forEach(bar => {
+            linePoints.push(bar.mesh.position.x, bar.mesh.position.y + bar.mesh.geometry.parameters.height/2, bar.mesh.position.z);
+        });
+        lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePoints, 3));
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0x64ffda, transparent: true, opacity: 0.5 });
+        const trendLine = new THREE.Line(lineGeometry, lineMaterial);
+        scene.add(trendLine);
+        
+        // Add floating data points
+        const pointCount = 50;
+        const pointsGeometry = new THREE.BufferGeometry();
+        const pointsPositions = new Float32Array(pointCount * 3);
+        
+        for(let i = 0; i < pointCount * 3; i += 3) {
+            pointsPositions[i] = (Math.random() - 0.5) * 15;
+            pointsPositions[i + 1] = Math.random() * 5;
+            pointsPositions[i + 2] = (Math.random() - 0.5) * 15;
+        }
+        
+        pointsGeometry.setAttribute('position', new THREE.BufferAttribute(pointsPositions, 3));
+        const pointsMaterial = new THREE.PointsMaterial({
+            color: 0x64ffda,
+            size: 0.05,
+            transparent: true,
+            opacity: 0.6
+        });
+        
+        const dataPointsMesh = new THREE.Points(pointsGeometry, pointsMaterial);
+        scene.add(dataPointsMesh);
+        
+        // Add lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0x64ffda, 1);
+        directionalLight.position.set(5, 5, 5);
+        scene.add(directionalLight);
+        
+        const backLight = new THREE.DirectionalLight(0x0066ff, 0.5);
+        backLight.position.set(-5, -5, -5);
+        scene.add(backLight);
+        
+        camera.position.set(0, 5, 10);
+        camera.lookAt(0, 0, 0);
+        
+        // Update data visualization
+        function updateData(mode) {
+            let newData;
+            
+            switch(mode) {
+                case 'real':
+                    newData = dataPoints.map(() => Math.random() * 50 + 30);
+                    break;
+                case 'predictive':
+                    newData = dataPoints.map((_, i) => 40 + Math.sin(i * 0.5) * 20 + Math.random() * 10);
+                    break;
+                case 'comparison':
+                    newData = dataPoints.map((_, i) => 30 + i * 5 + Math.random() * 15);
+                    break;
+            }
+            
+            // Animate bars to new heights
+            bars.forEach((bar, i) => {
+                bar.targetHeight = newData[i] * 0.05;
+                bar.mesh.material.color.setHSL(newData[i] / 100, 0.7, 0.5);
+            });
+            
+            // Update metric displays
+            updateMetrics(newData);
+        }
+        
+        function updateMetrics(data) {
+            const avg = data.reduce((a, b) => a + b, 0) / data.length;
+            const max = Math.max(...data);
+            const min = Math.min(...data);
+            
+            // Update trending list
+            const trending = document.getElementById('trending-list');
+            trending.innerHTML = `
+                <div>1. Revenue: $${(avg * 1000).toFixed(0)}</div>
+                <div>2. Peak: $${(max * 1000).toFixed(0)}</div>
+                <div>3. Growth: ${((max - min) / min * 100).toFixed(1)}%</div>
+                <div>4. Trend: ${avg > 50 ? '📈 Rising' : '📉 Stabilizing'}</div>
+            `;
+        }
+        
+        function exportData() {
+            // Create a data URL of the visualization
+            renderer.render(scene, camera);
+            const dataURL = canvas.toDataURL('image/png');
+            
+            // Trigger download
+            const link = document.createElement('a');
+            link.download = 'fashion-analytics-report.png';
+            link.href = dataURL;
+            link.click();
+            
+            // Show notification
+            alert('📊 Report exported successfully!');
+        }
+        
+        // Animation
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Animate bars to target heights
+            bars.forEach(bar => {
+                const currentHeight = bar.mesh.scale.y;
+                const targetScale = bar.targetHeight / (bar.mesh.geometry.parameters.height / 2);
+                bar.mesh.scale.y += (targetScale - currentHeight) * 0.1;
+                bar.mesh.position.y = bar.mesh.scale.y * (bar.mesh.geometry.parameters.height / 2) / 2;
+            });
+            
+            // Rotate data points
+            dataPointsMesh.rotation.y += 0.005;
+            
+            // Update trend line
+            const positions = trendLine.geometry.attributes.position.array;
+            bars.forEach((bar, i) => {
+                positions[i * 3 + 1] = bar.mesh.position.y + bar.mesh.geometry.parameters.height/2 * bar.mesh.scale.y;
+            });
+            trendLine.geometry.attributes.position.needsUpdate = true;
+            
+            // Rotate camera slowly
+            camera.position.x = Math.sin(Date.now() * 0.0005) * 10;
+            camera.position.z = Math.cos(Date.now() * 0.0005) * 10;
+            camera.lookAt(0, 2, 0);
+            
+            renderer.render(scene, camera);
+        }
+        
+        // Initialize
+        updateData('real');
+        animate();
+        
+        // Handle resize
+        window.addEventListener('resize', () => {
+            camera.aspect = canvas.clientWidth / canvas.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        });
+    </script>
+</body>
+</html>

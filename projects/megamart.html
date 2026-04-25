@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaMart Retail — Executive Business Insights</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f1b3d 0%, #1a2b5c 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(15, 27, 61, 0.9);
+            border-bottom: 2px solid #2a3e7a;
+            z-index: 10;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            color: #4cc9f0;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #4cc9f0, #4361ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .slide-nav {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            background: rgba(67, 97, 238, 0.2);
+            border: 1px solid #4361ee;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #4361ee;
+            transform: scale(1.1);
+        }
+        
+        .slide-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+        .slides-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px 40px;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            pointer-events: none;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+        
+        .slide-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            background: linear-gradient(90deg, #f72585, #4361ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #f72585, #4361ee);
+            border-radius: 2px;
+        }
+        
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 20px;
+            max-width: 900px;
+        }
+        
+        .slide-subtitle {
+            font-size: 20px;
+            color: #b8c1ec;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .bullet-point {
+            margin-bottom: 20px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        .bullet-point::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4cc9f0;
+        }
+        
+        .key-insight {
+            background: rgba(67, 97, 238, 0.15);
+            border-left: 4px solid #f72585;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 30px;
+        }
+        
+        .key-insight h3 {
+            color: #f72585;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .slide-1 {
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .slide-1 .slide-title {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+        
+        .presenter-info {
+            font-size: 18px;
+            color: #b8c1ec;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(67, 97, 238, 0.3);
+        }
+        
+        .objective-box {
+            background: rgba(76, 201, 240, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 40px;
+            max-width: 800px;
+            border: 1px solid rgba(76, 201, 240, 0.3);
+        }
+        
+        .objective-box h3 {
+            color: #4cc9f0;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(67, 97, 238, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(67, 97, 238, 0.15);
+        }
+        
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: #4cc9f0;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f72585;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #b8c1ec;
+        }
+        
+        .recommendations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .recommendation-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            border-top: 4px solid #4cc9f0;
+            transition: all 0.3s ease;
+        }
+        
+        .recommendation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .rec-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #f72585;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.2), rgba(247, 37, 133, 0.2));
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+            border: 1px solid rgba(67, 97, 238, 0.3);
+        }
+        
+        .conclusion-box h3 {
+            color: #4cc9f0;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .slide-counter {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-size: 14px;
+            color: #b8c1ec;
+            z-index: 5;
+        }
+        .bg-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(67, 97, 238, 0.05);
+        } 
+        .bg-circle-1 {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            right: -150px;
+        } 
+        .bg-circle-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            left: -100px;
+            background: rgba(247, 37, 133, 0.05);
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }  
+        .animate-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        @media (max-width: 1024px) {
+            .slide-title {
+                font-size: 36px;
+            }
+            
+            .slide-1 .slide-title {
+                font-size: 46px;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+            
+            .slide {
+                padding: 20px;
+            }
+            
+            .slide-title {
+                font-size: 32px;
+            }
+            
+            .slide-1 .slide-title {
+                font-size: 36px;
+            }
+            
+            .stats-container,
+            .recommendations-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide-counter {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="logo-text">MegaMart Retail</div>
+            </div>
+            
+            <div class="slide-nav">
+                <button class="nav-btn" id="prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="slide-indicator">
+                    <span id="current-slide">1</span> / <span id="total-slides">8</span>
+                </div>
+                <button class="nav-btn" id="next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="slides-container">
+            <div class="slide active" id="slide-1">
+                <div class="slide-content">
+                    <h1 class="slide-title">MegaMart Retail — Executive Business Insights</h1>
+                    <div class="slide-subtitle">
+                        Prepared by: Junior Data Analyst
+                    </div>
+                    
+                    <div class="objective-box">
+                        <h3><i class="fas fa-bullseye"></i> Presentation Objective</h3>
+                        <p>Present key insights and actionable recommendations derived from sales, customer, product, and operations data. This presentation summarizes the most critical findings from the MegaMart analytics project and translates them into clear business actions for management decision-making.</p>
+                    </div>
+                    
+                    <div class="presenter-info">
+                        <p><i class="fas fa-calendar-alt"></i> Data Analysis Period: Q1-Q3 2023</p>
+                        <p><i class="fas fa-database"></i> Data Sources: Sales, Customer, Product, Operations</p>
+                    </div>
+                </div>
+                <div class="bg-elements">
+                    <div class="bg-circle bg-circle-1"></div>
+                    <div class="bg-circle bg-circle-2"></div>
+                </div>
+            </div>
+            <div class="slide" id="slide-2">
+                <div class="slide-content">
+                    <h2 class="slide-title">Revenue & Sales Performance Overview</h2>
+                    
+                    <div class="bullet-point animate-in">
+                        MegaMart demonstrates stable and growing revenue performance across months, with clear peaks during specific periods.
+                    </div>
+                    
+                    <div class="bullet-point animate-in">
+                        These peaks indicate seasonality, likely driven by promotions, festivals, and high-demand shopping cycles.
+                    </div>
+                    
+                    <div class="bullet-point animate-in">
+                        A small group of cities contributes a significant portion of total revenue. These high-performing cities also show stronger average order values, making them priority markets for sustained growth and deeper customer engagement.
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-value">+15.2%</div>
+                            <div class="stat-label">Revenue Growth (YoY)</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-city"></i>
+                            </div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">High-Performing Cities</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Peak Seasons Identified</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-value">+22%</div>
+                            <div class="stat-label">AOV in Top Cities</div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-insight">
+                        <h3><i class="fas fa-lightbulb"></i> Key Insight</h3>
+                        <p>Revenue growth is strong but concentrated. Optimizing high-performing cities while improving performance in emerging markets can unlock additional growth.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" id="slide-3">
+                <div class="slide-content">
+                    <h2 class="slide-title">Customer Behavior & Value</h2>
+                    
+                    <div class="bullet-point animate-in">
+                        Customer analytics reveal that a relatively small segment of customers generates a disproportionately high share of total revenue.
+                    </div>
+                    
+                    <div class="bullet-point animate-in">
+                        These high-value customers exhibit frequent purchases and higher average order values.
+                    </div>
+                    
+                    <div class="bullet-point animate-in">
+                        At the same time, a notable number of customers fall into the churn-risk category, having remained inactive for more than 180 days. This signals potential revenue loss if proactive retention measures are not implemented.
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="stat-value">18%</div>
+                            <div class="stat-label">Customers Drive 60% Revenue</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div class="stat-value">23%</div>
+                            <div class="stat-label">Customers at Churn Risk</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="stat-value">4.2x</div>
+                            <div class="stat-label">Higher AOV (High-Value)</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stat-value">65%</div>
+                            <div class="stat-label">Higher Retention Cost for New</div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-insight">
+                        <h3><i class="fas fa-lightbulb"></i> Key Insight</h3>
+                        <p>Retaining existing high-value customers and reactivating inactive customers is more cost-effective than acquiring new ones.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" id="slide-4">
+                <div class="slide-content">
+                    <h2 class="slide-title">Product & Category Performance</h2>
+                    
+                    <div class="bullet-point animate-in">
+                        Product analysis shows that a limited number of categories and brands drive the majority of sales and revenue.
+                    </div>
+                    
+                    <div class="bullet-point animate-in">
+                        These top-performing products should remain consistently available and prominently promoted.
+                    </div>
+                    
+                    <div class="bullet-point animate-in">
+                        Conversely, several SKUs show very low or zero sales, indicating inefficiencies in the product catalog. Maintaining these products increases inventory and operational costs without meaningful returns.
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-value">12%</div>
+                            <div class="stat-label">Categories Drive 68% Revenue</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <div class="stat-value">350+</div>
+                            <div class="stat-label">Low/No-Sales SKUs</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="stat-value">42%</div>
+                            <div class="stat-label">Inventory Cost on Low Performers</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Top Performing Brands</div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-insight">
+                        <h3><i class="fas fa-lightbulb"></i> Key Insight</h3>
+                        <p>Focusing on high-performing categories while optimizing or removing low-performing SKUs can significantly improve profitability.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" id="slide-5">
+                <div class="slide-content">
+                    <h2 class="slide-title">Payment, Orders & Risk Areas</h2>
+                    
+                    <div class="bullet-point animate-in">
+                        Digital payment methods such as UPI and cards dominate completed orders and contribute more reliably to revenue.
+                    </div>
+                    
+                    <div class="bullet-point animate-in">
+                        Cash on Delivery (COD), while popular, shows a higher rate of cancellations.
+                    </div>
+                    
+                    <div class="bullet-point animate-in">
+                        Order funnel analysis highlights that even small reductions in cancellations and returns can result in meaningful revenue gains without additional marketing spend.
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="stat-value">72%</div>
+                            <div class="stat-label">Orders via Digital Payment</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-value">28%</div>
+                            <div class="stat-label">Orders via COD</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="stat-value">3.2x</div>
+                            <div class="stat-label">Higher Cancellation (COD)</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="stat-value">+5.7%</div>
+                            <div class="stat-label">Revenue Gain if COD ↓15%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-insight">
+                        <h3><i class="fas fa-lightbulb"></i> Key Insight</h3>
+                        <p>Encouraging prepaid payments can directly reduce cancellations and stabilize revenue.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" id="slide-6">
+                <div class="slide-content">
+                    <h2 class="slide-title">Customer Support & Experience</h2>
+                    
+                    <div class="bullet-point animate-in">
+                        Support ticket analysis identifies recurring issue categories that represent consistent customer pain points.
+                    </div>
+                    
+                    <div class="bullet-point animate-in">
+                        While many tickets are resolved efficiently, a noticeable portion exceeds acceptable resolution timelines.
+                    </div>
+                    
+                    <div class="bullet-point animate-in">
+                        Delays in resolution and uneven workload distribution among agents may negatively impact customer satisfaction and long-term loyalty.
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="stat-value">1.2k</div>
+                            <div class="stat-label">Avg. Monthly Tickets</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Recurring Issue Categories</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-value">18%</div>
+                            <div class="stat-label">Tickets Exceed SLA</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="stat-value">35%</div>
+                            <div class="stat-label">Uneven Agent Workload</div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-insight">
+                        <h3><i class="fas fa-lightbulb"></i> Key Insight</h3>
+                        <p>Improving SLA adherence and addressing recurring issues can enhance customer trust and reduce churn.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" id="slide-7">
+                <div class="slide-content">
+                    <h2 class="slide-title">Actionable Recommendations</h2>
+                    <div class="slide-subtitle">Manager Takeaways for Immediate Implementation</div>
+                    
+                    <div class="recommendations-container">
+                        <div class="recommendation-card">
+                            <div class="rec-number">1</div>
+                            <h3>Promote Prepaid Payments</h3>
+                            <p>Implement discounts and cashback incentives for prepaid orders to reduce COD cancellations and stabilize revenue.</p>
+                            <div class="stat-label">Expected Impact: +5-7% revenue stability</div>
+                        </div>
+                        
+                        <div class="recommendation-card">
+                            <div class="rec-number">2</div>
+                            <h3>Customer Reactivation Campaigns</h3>
+                            <p>Launch targeted campaigns for churn-risk customers using personalized offers based on purchase history.</p>
+                            <div class="stat-label">Expected Impact: Reactivate 15-20% at-risk customers</div>
+                        </div>
+                        
+                        <div class="recommendation-card">
+                            <div class="rec-number">3</div>
+                            <h3>Focus on High-Performing Cities</h3>
+                            <p>Prioritize inventory, marketing, and expansion efforts in high-revenue and high-AOV cities for maximum ROI.</p>
+                            <div class="stat-label">Expected Impact: +10-12% growth in priority markets</div>
+                        </div>
+                        
+                        <div class="recommendation-card">
+                            <div class="rec-number">4</div>
+                            <h3>Optimize Product Catalog</h3>
+                            <p>Discontinue or reposition low-performing SKUs to reduce inventory costs and focus on high-margin products.</p>
+                            <div class="stat-label">Expected Impact: 8-10% reduction in inventory costs</div>
+                        </div>
+                        
+                        <div class="recommendation-card">
+                            <div class="rec-number">5</div>
+                            <h3>Strengthen Customer Support</h3>
+                            <p>Improve SLA monitoring, balance agent workloads, and address recurring issues to enhance customer satisfaction.</p>
+                            <div class="stat-label">Expected Impact: 25% faster resolution times</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" id="slide-8">
+                <div class="slide-content">
+                    <h2 class="slide-title">Business Impact & Conclusion</h2>
+                    
+                    <div class="conclusion-box">
+                        <h3><i class="fas fa-rocket"></i> Strategic Implementation Benefits</h3>
+                        <div class="bullet-point">
+                            Implementing these recommendations can lead to improved revenue stability, higher customer retention, better operational efficiency, and enhanced customer satisfaction.
+                        </div>
+                        
+                        <div class="bullet-point">
+                            This data-driven approach ensures that MegaMart Retail can make informed decisions, minimize risks, and position itself for sustainable long-term growth.
+                        </div>
+                        
+                        <div class="stats-container" style="margin-top: 30px;">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </div>
+                                <div class="stat-value">12-18%</div>
+                                <div class="stat-label">Potential Revenue Increase</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-value">20-25%</div>
+                                <div class="stat-label">Higher Customer Retention</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="stat-value">15-20%</div>
+                                <div class="stat-label">Operational Efficiency Gain</div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-smile"></i>
+                                </div>
+                                <div class="stat-value">30-35%</div>
+                                <div class="stat-label">CSAT Improvement</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-insight" style="margin-top: 40px;">
+                        <h3><i class="fas fa-flag-checkered"></i> End of Presentation</h3>
+                        <p>Thank you for your attention. Let's discuss how MegaMart Retail can implement these insights for sustainable growth and competitive advantage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-counter">
+            Slide <span id="counter-current">1</span> of <span id="counter-total">8</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+            const currentSlideElement = document.getElementById('current-slide');
+            const totalSlidesElement = document.getElementById('total-slides');
+            const counterCurrent = document.getElementById('counter-current');
+            const counterTotal = document.getElementById('counter-total');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            let currentSlideIndex = 0;
+            totalSlidesElement.textContent = totalSlides;
+            counterTotal.textContent = totalSlides;
+            function updateSlide() {
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                slides[currentSlideIndex].classList.add('active');
+                currentSlideElement.textContent = currentSlideIndex + 1;
+                counterCurrent.textContent = currentSlideIndex + 1;
+                const bulletPoints = slides[currentSlideIndex].querySelectorAll('.bullet-point');
+                bulletPoints.forEach((point, index) => {
+                    point.classList.remove('animate-in');
+                    setTimeout(() => {
+                        point.classList.add('animate-in');
+                    }, 100 * index);
+                });
+            }
+            function nextSlide() {
+                currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+                updateSlide();
+            }
+            function prevSlide() {
+                currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+                updateSlide();
+            }
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+            });
+            updateSlide();
+            document.querySelector('.slides-container').addEventListener('click', function(e) {
+                if (e.target.closest('.key-insight, .stat-card, .recommendation-card, .objective-box')) {
+                    return;
+                }
+                const slideWidth = this.clientWidth;
+                const clickX = e.clientX;
+                
+                if (clickX < slideWidth / 2) {
+                    prevSlide();
+                } else {
+                    nextSlide();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

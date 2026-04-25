@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Classical Book Nook</title>
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #f5f5f0;
+            padding: 40px;
+            max-width: 400px;
+            width: 90%;
+            border: 5px solid #8B4513;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #8B4513;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body style="font-family: 'Times New Roman', serif; background-color: #f5f5f0; color: #333; margin: 0; padding: 0;">
+    <header style="background-color: #8B4513; padding: 20px 0; text-align: center; border-bottom: 5px solid #5D2906;">
+        <h1 style="color: #FFD700; font-size: 2.5em; margin: 0; letter-spacing: 3px;">The Classical Book Nook</h1>
+        <nav style="margin-top: 15px;">
+            <a href="#featured" style="color: #FFD700; text-decoration: none; margin: 0 15px; font-size: 1.1em;">Featured</a>
+            <a href="#collections" style="color: #FFD700; text-decoration: none; margin: 0 15px; font-size: 1.1em;">Collections</a>
+            <a href="#about" style="color: #FFD700; text-decoration: none; margin: 0 15px; font-size: 1.1em;">About</a>
+            <a href="#register" style="color: #FFD700; text-decoration: none; margin: 0 15px; font-size: 1.1em;">Register</a>
+            <a href="#" onclick="document.getElementById('login-modal').style.display='flex'; return false;" style="color: #FFD700; text-decoration: none; margin: 0 15px; font-size: 1.1em;">Login</a>
+        </nav>
+    </header>
+
+    <section style="background-image: url('corner.bookstore.jpg'); height: 500px; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative;">
+        <div style="background-color: rgba(139, 69, 19, 0.8); padding: 30px; max-width: 600px; text-align: center;">
+            <h2 style="color: #FFD700; font-size: 2em; margin-top: 0;">Discover Timeless Literature</h2>
+            <p style="color: white; font-size: 1.2em;">Journey through centuries of masterful storytelling with our curated collection of classical works.</p>
+        </div>
+    </section>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <a href="#" class="close-modal" onclick="document.getElementById('login-modal').style.display='none'; return false;">×</a>
+            <h2 style="text-align: center; color: #8B4513; margin-top: 0; font-size: 1.8em;">Member Login</h2>
+            <form>
+                <div style="margin-bottom: 20px;">
+                    <label for="login-email" style="display: block; margin-bottom: 5px; font-weight: bold; color: #5D2906;">Email Address</label>
+                    <input type="email" id="login-email" name="login-email" style="width: 100%; padding: 10px; border: 1px solid #ddd; font-family: 'Times New Roman', serif; font-size: 1em;">
+                </div>
+                < div style="margin-bottom: 20px;">
+                    <label for="login-password" style="display: block; margin-bottom: 5px; font-weight: bold; color: #5D2906;">Password</label>
+                    <input type="password" id="login-password" name="login-password" style="width: 100%; padding: 10px; border: 1px solid #ddd; font-family: 'Times New Roman', serif; font-size: 1em;">
+                </div>
+                <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <input type="checkbox" id="remember" name="remember" style="margin-right: 10px;">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" style="color: #8B4513; text-decoration: none;">Forgot password?</a>
+                </div>
+                <button type="submit" style="background-color: #8B4513; color: white; border: none; padding: 12px 25px; font-size: 1.1em; cursor: pointer; font-family: 'Times New Roman', serif; width: 100%; margin-bottom: 15px;">Login</button>
+                <p style="text-align: center; margin-bottom: 0;">Not a member? <a href="#register" style="color: #8B4513; text-decoration: none; font-weight: bold;" onclick="document.getElementById('login-modal').style.display='none';">Register here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <section id="featured" style="padding: 50px 10%; background-color: #fff; border-bottom: 1px solid #ddd;">
+        <h2 style="text-align: center; font-size: 2em; color: #8B4513; border-bottom: 2px solid #8B4513; padding-bottom: 10px; display: inline-block; margin: 0 auto 30px; width: fit-content;">Featured Masterpiece</h2>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px;">
+            <div style="flex: 1; min-width: 300px;">
+                <img src="3bba6fad-1fa6-4e6d-885c-0cd04a705348.jpg" alt="Pride and Prejudice" style="width: 100%; max-width: 400px; border: 5px solid #8B4513; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <h3 style="color: #5D2906; font-size: 1.8em; margin-top: 0;">The Idiot</h3>
+                <h4 style="color: #8B4513; font-size: 1.3em; font-weight: normal;">By Fyodor Dostoevsky</h4>
+                <p style="font-size: 1.1em; line-height: 1.6;">The Idiot was published in 1868–1869. It was first serialized (published in parts) in the Russian journal The Russian Messenger (Русский вестник). Serialization: January 1868 – February 1869. First full book edition: 1869 (in Russian, obviously). Dostoevsky wrote it while living abroad in Europe, struggling with debt and his own epilepsy—which is why Prince Myshkin’s condition feels so personal.<br> Fun fact: He wrote it after Crime and Punishment (1866) and before Demons (1871) and The Brothers Karamazov (1880). So it’s part of his big, philosophical late-period works.</p>
+                <p style="font-style: italic; color: #666;">"It is better to be unhappy and know the worst, than to be happy in a fool's paradise."</p>
+                <table style="width: 100%; margin-top: 20px; border-collapse: collapse;">
+                    <tr>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #ddd; font-weight: bold;">Published:</td>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">1868-1869</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #ddd; font-weight: bold;">Pages:</td>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">432</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #ddd; font-weight: bold;">Genre:</td>
+                        <td style="padding: 8px 0; border-bottom: 1px solid #ddd;">Classical, Satire</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="collections" style="padding: 50px 10%; background-color: #f5f5f0;">
+        <h2 style="text-align: center; font-size: 2em; color: #8B4513; border-bottom: 2px solid #8B4513; padding-bottom: 10px; display: inline-block; margin: 0 auto 30px; width: fit-content;">Our Collections</h2>
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-bottom: 20px;">
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="It girl 🎀.jpg" alt="Fyodor Dostoyevsky" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Fyodor Dostoyevsky</h3>
+                    <p style="font-size: 0.9em;">Russian novelist known for psychological depth in works like Crime and Punishment.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="sp.jpg" alt="Sylvia Plath" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Sylvia Plath</h3>
+                    <p style="font-size: 0.9em;">American poet and novelist, best known for The Bell Jar and Ariel.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="im just a girl🎀.jpg" alt="Franz Kafka" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Franz Kafka</h3>
+                    <p style="font-size: 0.9em;">German-language writer known for The Metamorphosis and The Trial.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="The Ancient's Book of Magic - The Hermetic Library Blog.jpg" alt="Ancient Epics" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Ancient Epics</h3>
+                    <p style="font-size: 0.9em;">Homer's Odyssey, Virgil's Aeneid, and other foundational works.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="f and d.jpg" alt="Fiction vs Drama" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Fiction vs Drama</h3>
+                    <p style="font -size: 0.9em;">Explore the differences between these two literary forms.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="shaks.jpg" alt="Shakespeare" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Shakespeare</h3>
+                    <p style="font-size: 0.9em;">The complete works of William Shakespeare.</p>
+                </div>
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-bottom: 20px;">
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="ja.jpg" alt="Jane Austen" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Jane Austen</h3>
+                    <p style="font-size: 0.9em;">English novelist known for Pride and Prejudice, Emma.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="Charles Dickens and the Spirit of Christmas.jpg" alt="Charles Dickens" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Charles Dickens</h3>
+                    <p style="font-size: 0.9em;">Great Expectations, A Tale of Two Cities, and more.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="Anton Chekhov.jpg" alt="Russian Literature" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Anton Chekhov</h3>
+                    <p style="font-size: 0.9em;">Russian playwright and short-story writer.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="F_ Scott Fitzgerald's High School Photo.jpg" alt="F SCOTT" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Francis Scott Key Fitzgerald</h3>
+                    <p style="font-size: 0.9em;">American novelist, essayist, and short story writer.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="markm.jpg" alt="Victorian Era" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Mark Manson</h3>
+                    <p style="font-size: 0.9em;">American self-help author and blogger.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="Alex Michaelides’s new book, ‘The Fury,’ is Agatha Christie- style fun - The Boston Globe.jpg" alt="alex" style ="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Alex Michaelides</h3>
+                    <p style="font-size: 0.9em;">British Cypriot author and screenwriter.</p>
+                </div>
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; margin-bottom: 20px;">
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="Watch Her Fall by Erin Kelly.11.jpeg" alt="American Classics" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">American Classics</h3>
+                    <p style="font-size: 0.9em;">Melville, Twain, Fitzgerald, and Hemingway.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="Then she was goneLisa Jewell.jpeg" alt="Gothic Fiction" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Gothic Fiction</h3>
+                    <p style="font-size: 0.9em;">Mary Shelley, Bram Stoker, and Lisa Jewell.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="book.12.jpeg" alt="Philosophy" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Philosophy</h3>
+                    <p style="font-size: 0.9em;">From Plato to Nietzsche.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="book.7.jpeg" alt="Modernist Lit" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">Modernist Lit</h3>
+                    <p style="font-size: 0.9em;">Joyce, Woolf, Faulkner, and others.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="French Literature" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5D2906; font-size: 1.1em;">French Literature</h3>
+                    <p style="font-size: 0.9em;">Proust, Flaubert, Hugo, and more.</p>
+                </div>
+            </div>
+            <div style="background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <img src="book.4.jpeg" alt="Literary Criticism" style="width: 100%; height: 200px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h3 style="margin-top: 0; color: #5 D2906; font-size: 1.1em;">Literary Criticism</h3>
+                    <p style="font-size: 0.9em;">Critical works analyzing literature.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" style="padding: 50px 10%; background-color: #f5f5f0;">
+        <h2 style="text-align: center; font-size: 2em; color: #8B4513; border-bottom: 2px solid #8B4513; padding-bottom: 10px; display: inline-block; margin: 0 auto 30px; width: fit-content;">Join Our Literary Community</h2>
+        <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 1px solid #ddd;">
+            <form>
+                <div style="margin-bottom: 20px;">
+                    <label for="name" style="display: block; margin-bottom: 5px; font-weight: bold; color: #5D2906;">Full Name</label>
+                    <input type="text" id="name" name="name" style="width: 100%; padding: 10px; border: 1px solid #ddd; font-family: 'Times New Roman', serif; font-size: 1em;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label for="email" style="display: block; margin-bottom: 5px; font-weight: bold; color: #5D2906;">Email Address</label>
+                    <input type="email" id="email" name="email" style="width: 100%; padding: 10px; border: 1px solid #ddd; font-family: 'Times New Roman', serif; font-size: 1em;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label for="password" style="display: block; margin-bottom: 5px; font-weight: bold; color: #5D2906;">Password</label>
+                    <input type="password" id="password" name="password" style="width: 100%; padding: 10px; border: 1px solid #ddd; font-family: 'Times New Roman', serif; font-size: 1em;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label for="interests" style="display: block; margin-bottom: 5px; font-weight: bold; color: #5D2906;">Literary Interests</label>
+                    <select id="interests" name="interests" style="width: 100%; padding: 10px; border: 1px solid #ddd; font-family: 'Times New Roman', serif; font-size: 1em;">
+                        <option value="">Select your interests...</option>
+                        <option value="classics">19th Century Classics</option>
+                        <option value="epics">Ancient Epics</option>
+                        <option value="shakespeare">Shakespeare</option>
+                        <option value="poetry">Poetry</option>
+                        <option value="philosophy">Philosophy</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #5D2906;">Membership Type</label>
+                    <div>
+                        <input type="radio" id="basic" name="membership" value="basic" style="margin-right: 10px;">
+                        <label for="basic" style="margin-right: 20px;">Basic (Free)</label>
+                        <input type="radio" id="premium" name="membership" value="premium" style="margin-right: 10px;">
+                        <label for="premium">Premium (₹199/month)</label>
+                    </div>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <input type="checkbox" id="newsletter" name="newsletter" style="margin-right: 10px;">
+                    <label for="newsletter">Subscribe to our monthly newsletter</label>
+                </div>
+                <button type="submit" style="background-color: #8B4513; color: white; border: none; padding: 12px 25px; font-size: 1.1em; cursor: pointer; font-family: 'Times New Roman', serif; width: 100%;">Register Now</button>
+                <p style="text-align: center; margin-top: 20px; margin-bottom: 0;">Already have an account? <a href="#" style="color: #8B4513; text-decoration: none; font-weight: bold;" onclick="document.getElementById('login-modal').style.display='flex';">Login here</a></p>
+            </form>
+        </div>
+    </section>
+    <footer style="background-color: #5D2906; color: #FFD700; text-align: center; padding: 30px 0;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p style="margin: 0 0 20px 0; font-size: 1.1em;">"A reader lives a thousand lives before he dies. The man who never reads lives only one." - George R.R. Martin</p>
+            <p style="margin: 0; font-size: 0.9em;">© 2025 The Classical Book Nook. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
